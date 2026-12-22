@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="반복 제어 주체가 하네스에 실행 요청과 피드백을 전달하며 하네스가 산출물과 관찰 근거를 반환합니다. 반복 제어 주체는 계속, 완료, 중단을 결정합니다. 실행 종료 후 운영 팀은 실패 원인을 분석하고 승인된 설정 개선을 다음 업무에 반영합니다.">
+<defs><marker id="fig03-01-arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect id="fig03-01-title-box" x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text x="480" y="47" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B">하네스와 루프는 결과를 주고받습니다</text>
+<text x="480" y="89" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569">반복 정책과 실행 체계의 책임 배치 예</text>
+<rect id="fig03-01-control" x="40" y="155" width="330" height="120" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M41 167 Q41 156 52 156 H358 Q369 156 369 167 V199 H41 Z" fill="#0284C7"/>
+<text x="205.0" y="184" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">반복 제어 주체</text>
+<text x="205.0" y="228" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">검증 후 계속, 완료, 중단</text>
+<rect id="fig03-01-harness" x="590" y="155" width="330" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M591 167 Q591 156 602 156 H908 Q919 156 919 167 V199 H591 Z" fill="#0284C7"/>
+<text x="755.0" y="184" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">하네스 실행 체계</text>
+<text x="755.0" y="228" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">도구, 자료, 권한, 기록</text>
+<path id="fig03-01-request" d="M370 185 H590" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig03-01-arrow)"/>
+<text x="480" y="174" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">실행 요청 및 피드백</text>
+<path id="fig03-01-result" d="M590 245 H370" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig03-01-arrow)"/>
+<text x="480" y="234" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">산출물과 관찰 근거</text>
+<rect id="fig03-01-improve" x="315" y="350" width="330" height="85" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="480.0" y="386.5" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">운영 팀의 사후 개선</text>
+<text x="480.0" y="422.5" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">원인 분석 및 변경 승인</text>
+<path id="fig03-01-analysis" d="M205 275 V392 H315" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig03-01-arrow)" stroke-dasharray="7 5"/>
+<text x="246" y="379" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">종료 후</text>
+<path id="fig03-01-change" d="M645 392 H755 V275" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig03-01-arrow)" stroke-dasharray="7 5"/>
+<text x="702" y="379" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">설정 개선</text>
+</svg>
