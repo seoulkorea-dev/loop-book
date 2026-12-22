@@ -211,24 +211,162 @@
 <p>모델(Model)은 입력을 받아 답변이나 행동 후보를 생성하는 요소입니다. 파일을 읽으라는 요청을 생성하는 모델과 실제 파일을 읽는 프로그램은 구분됩니다. 모델이 파일을 읽었다고 응답해도 실행 체계의 기록에 파일 읽기가 없다면 실제 수행 여부를 확인할 수 없습니다.</p>
 <p>실행 주체는 요청을 해석하고 허용된 도구를 호출합니다. 파일 읽기 도구가 값을 반환하면 실행 체계는 그 결과를 모델 또는 상위 제어 주체에 전달합니다. 도구 호출에 실패하면 성공한 것처럼 처리하지 않고 실패 정보로 남겨야 합니다. 이렇게 판단과 실행을 구분하면 오류가 모델의 요청에서 발생했는지 실행 환경에서 발생했는지 파악할 수 있습니다.</p>
 <p>모델이 요청한 행동의 매개변수도 실행 전에 확인합니다. 보고서 작성에 필요한 경로 대신 다른 파일의 삭제를 요청했다면 해당 요청은 업무 범위에 맞지 않습니다. 실행 체계는 실제 도구를 호출하기 전에 권한과 입력 형식을 확인하고, 거부되었다면 그 사실을 다음 판단에 전달합니다. 모델에 제약을 설명하는 일과 실행 체계가 제약을 강제하는 일을 구분해야 합니다.</p>
+<p>이 구분은 책임을 추적하는 출발점입니다. 모델의 출력은 실행 후보이고, 실행 체계가 허용 조건을 확인한 뒤 도구를 호출해야 실제 행동이 됩니다. 도구의 반환값은 관찰 자료이며, 그 자료가 완료 조건을 충족하는지는 검증 주체가 판단합니다. 한 주체가 모든 역할을 수행하는 프로그램이라도 기록에서는 요청, 실행, 관찰과 판정을 분리해야 실패 위치를 찾을 수 있습니다.</p>
+<div class="table-wrap"><table>
+<caption><span class="table-number">표 2-1.</span> 한 행동을 둘러싼 역할과 확인 기록</caption><thead>
+<tr>
+<th>단계</th>
+<th>담당 역할</th>
+<th>경비 보고서의 기록</th>
+<th>확인할 질문</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>행동 제안</td>
+<td>모델 또는 계획 주체</td>
+<td><code>expense.csv</code> 읽기 요청</td>
+<td>목표에 필요한 행동인가</td>
+</tr>
+<tr>
+<td>실행 전 확인</td>
+<td>실행 체계</td>
+<td>읽기 허용 경로와 입력 형식 확인</td>
+<td>권한과 매개변수가 유효한가</td>
+</tr>
+<tr>
+<td>도구 실행</td>
+<td>파일 읽기 도구</td>
+<td>성공 여부, 읽은 경로, 반환 자료</td>
+<td>실제 호출이 수행됐는가</td>
+</tr>
+<tr>
+<td>결과 관찰</td>
+<td>상태 관리 주체</td>
+<td>E01~E03과 금액을 상태에 연결</td>
+<td>어느 실행에서 얻은 값인가</td>
+</tr>
+<tr>
+<td>조건 검증</td>
+<td>검증 주체</td>
+<td>기준 목록과 항목별 대조 결과</td>
+<td>결과를 다음 단계에 수용할 수 있는가</td>
+</tr>
+</tbody>
+</table>
+</div><p>예를 들어 모델이 “파일을 확인했다”고 설명했지만 도구 실행 기록이 없다면 행동 제안 이후의 근거가 없습니다. 반대로 파일 도구가 성공했더라도 읽은 경로가 승인된 원자료가 아니라면 업무 근거로 수용할 수 없습니다. 성공이라는 하나의 값 대신 역할별 기록을 확인해야 하는 이유입니다.</p>
 <h2 id="ch02-s02">2.2 한 회차의 실행 과정</h2>
 <p>실행 루프(Execution Loop)는 판단, 행동, 관찰을 조건에 따라 반복하는 제어 구조입니다. 하나의 회차를 시작할 때는 현재 업무 목표와 지금까지 얻은 결과를 확인합니다. 모델 또는 제어 프로그램이 다음 행동을 정하고 실행 체계가 그 행동을 수행합니다.</p>
 <p>관찰(Observation)은 실행 및 환경에서 수집한 판단 정보입니다. 도구의 응답, 생성된 파일, 검사 프로그램의 결과 등이 관찰에 해당합니다. 보고서를 작성하라는 요청에 대한 관찰은 실제 생성된 문서나 파일 생성 오류가 됩니다. 제어 주체는 관찰 정보를 바탕으로 다음 회차에 사용할 상태를 갱신합니다.</p>
 <p>그림 2-1의 위쪽은 한 회차의 실행과 다음 회차를 결정하는 조건을 보여 줍니다. 아래쪽은 상위 제어 주체가 하위 실행 주체에 업무를 위임하는 관계를 나타냅니다.</p>
 <figure><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iMTI2MCIgdmlld0JveD0iMCAwIDk2MCAxMjYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iu2VnCDtmozssKjsl5DshJwg66qp7ZGc7JmAIOydtOyghCDsg4Htg5zroZwg66qo64247J20IOuLpOydjCDtlonrj5nsnYQg7YyQ64uo7ZWY6rOgIOyLpO2WiSDso7zssrTqsIAg6raM7ZWc6rO8IOuPhOq1rCDsnoXroKXsnYQg7ZmV7J247ZWcIOuSpCDtlonrj5ntlanri4jri6QuIOq0gOywsOqzvCDqsoDspp0g6rKw6rO866GcIOyDge2DnOulvCDqsLHsi6DtlZwg7KCc7Ja0IOyjvOyytOuKlCDqs4Tsho0sIOygleyDgSDsmYTro4wsIOygleyytCwg7ZWc64+EIOuPhOuLrCDrmJDripQg7Leo7IaM7JeQIOuUsOuluCDrr7jsmYTro4wg7KKF66OMLCDrs7Xqtawg67aI6rCAIOyLpO2MqOulvCDqtazrtoTtlanri4jri6QuIOyVhOuemCDsnITsnoQg6rWs7KGw7JeQ7ISc64qUIOyDgeychCDso7zssrTqsIAg7ZWY7JyEIOyekeyXheqzvCDtl4jsmqkg67KU7JyE66W8IOyghOuLrO2VmOqzoCDtlZjsnIQg7Iuk7ZaJIOyjvOyytOqwgCDsoJztlZzrkJwg67KU7JyE7JeQ7IScIOuwmOuztSDsi6TtlontlZjsl6wg7IKw7Lac66y86rO8IOq3vOqxsCDrsI8g7IOB7YOc66W8IOuwmO2ZmO2VqeuLiOuLpC4g7IOB7JyEIOyjvOyytOuKlCDsnpDsi6DsnZgg7JmE66OMIOyhsOqxtOycvOuhnCDqsrDqs7zrpbwg7IiY7Jqp7ZWp64uI64ukLiI+CjxkZWZzPjxtYXJrZXIgaWQ9ImZpZzAyLTAxLWFycm93IiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iMTAiIHJlZlg9IjEwIiByZWZZPSI1IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMCBaIiBmaWxsPSIjNDc1NTY5Ii8+PC9tYXJrZXI+PC9kZWZzPgo8cmVjdCBpZD0iZmlnMDItMDEtdGl0bGUtYm94IiB4PSIyMCIgeT0iMTYiIHdpZHRoPSI5MjAiIGhlaWdodD0iOTYiIHJ4PSIxNCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMDI4NEM3IiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8dGV4dCB4PSI0ODAiIHk9IjQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFFMjkzQiI+6rSA7LCw6rO8IOqygOymnSDqsrDqs7zroZwg64uk7J2MIOyLpO2WieydhCDqsrDsoJXtlanri4jri6Q8L3RleHQ+Cjx0ZXh0IHg9IjQ4MCIgeT0iODkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDc1NTY5Ij7tmozssKjrs4Qg7KCc7Ja07JmAIOychOyehCDqsrDqs7zsnZgg7IiY7JqpIOyxheyehDwvdGV4dD4KPHJlY3QgaWQ9ImZpZzAyLTAxLXN0YXRlIiB4PSI1MCIgeT0iMTUwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEwMCIgcng9IjEyIiBmaWxsPSIjRTBGMkZFIiBzdHJva2U9IiMwMjg0QzciIHN0cm9rZS13aWR0aD0iMS42Ii8+CjxwYXRoIGQ9Ik01MSAxNjIgUTUxIDE1MSA2MiAxNTEgSDI3OCBRMjg5IDE1MSAyODkgMTYyIFYxOTQgSDUxIFoiIGZpbGw9IiMwMjg0QzciLz4KPHRleHQgeD0iMTcwLjAiIHk9IjE3OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGRkZGRkYiPu2YhOyerCDsnpHsl4Ug7IOB7YOcPC90ZXh0Pgo8dGV4dCB4PSIxNzAuMCIgeT0iMjIzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzFFMjkzQiI+66qp7ZGc7JmAIOydtOyghCDqsrDqs7w8L3RleHQ+CjxyZWN0IGlkPSJmaWcwMi0wMS1qdWRnZSIgeD0iMzYwIiB5PSIxNTAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTAwIiByeD0iMTIiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzAyODRDNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHBhdGggZD0iTTM2MSAxNjIgUTM2MSAxNTEgMzcyIDE1MSBINTg4IFE1OTkgMTUxIDU5OSAxNjIgVjE5NCBIMzYxIFoiIGZpbGw9IiMwMjg0QzciLz4KPHRleHQgeD0iNDgwLjAiIHk9IjE3OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGRkZGRkYiPuuLpOydjCDtlonrj5kg7YyQ64uoPC90ZXh0Pgo8dGV4dCB4PSI0ODAuMCIgeT0iMjIzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzFFMjkzQiI+66qo6424IOuYkOuKlCDsoJzslrQg7KO87LK0PC90ZXh0Pgo8cmVjdCBpZD0iZmlnMDItMDEtYWN0IiB4PSI2NzAiIHk9IjE1MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMDI4NEM3IiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8cGF0aCBkPSJNNjcxIDE2MiBRNjcxIDE1MSA2ODIgMTUxIEg4OTggUTkwOSAxNTEgOTA5IDE2MiBWMTk0IEg2NzEgWiIgZmlsbD0iIzAyODRDNyIvPgo8dGV4dCB4PSI3OTAuMCIgeT0iMTc5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0ZGRkZGRiI+6raM7ZWcIO2ZleyduCDrsI8g64+E6rWsIOyLpO2WiTwvdGV4dD4KPHRleHQgeD0iNzkwLjAiIHk9IjIyMyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxRTI5M0IiPu2XiOyaqeuQnCDsmpTssq3rp4wg7Iuk7ZaJPC90ZXh0Pgo8cmVjdCBpZD0iZmlnMDItMDEtb2JzZXJ2ZSIgeD0iNjcwIiB5PSIzMzAiIHdpZHRoPSIyNDAiIGhlaWdodD0iMTAwIiByeD0iMTIiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzAyODRDNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHBhdGggZD0iTTY3MSAzNDIgUTY3MSAzMzEgNjgyIDMzMSBIODk4IFE5MDkgMzMxIDkwOSAzNDIgVjM3NCBINjcxIFoiIGZpbGw9IiMwMjg0QzciLz4KPHRleHQgeD0iNzkwLjAiIHk9IjM1OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiNGRkZGRkYiPuq0gOywsCDrsI8g6rKA7KadPC90ZXh0Pgo8dGV4dCB4PSI3OTAuMCIgeT0iNDAzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzFFMjkzQiI+7Iuk7KCcIOqysOqzvOyZgCDqt7zqsbA8L3RleHQ+CjxyZWN0IGlkPSJmaWcwMi0wMS11cGRhdGUiIHg9IjM2MCIgeT0iMzMwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEwMCIgcng9IjEyIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiMwMjg0QzciIHN0cm9rZS13aWR0aD0iMS42Ii8+CjxwYXRoIGQ9Ik0zNjEgMzQyIFEzNjEgMzMxIDM3MiAzMzEgSDU4OCBRNTk5IDMzMSA1OTkgMzQyIFYzNzQgSDM2MSBaIiBmaWxsPSIjMDI4NEM3Ii8+Cjx0ZXh0IHg9IjQ4MC4wIiB5PSIzNTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRkZGRkZGIj7sg4Htg5wg6rCx7IugPC90ZXh0Pgo8dGV4dCB4PSI0ODAuMCIgeT0iNDAzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzFFMjkzQiI+7IKw7Lac66y86rO8IOqygOyCrCDquLDroZ08L3RleHQ+CjxyZWN0IGlkPSJmaWcwMi0wMS1kZWNpc2lvbiIgeD0iNTAiIHk9IjMzMCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMiIgZmlsbD0iI0UwRjJGRSIgc3Ryb2tlPSIjMDI4NEM3IiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8dGV4dCB4PSIxNzAuMCIgeT0iMzc0LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMUUyOTNCIj7tm4Tsho0g7ZaJ64+ZIOqysOyglTwvdGV4dD4KPHRleHQgeD0iMTcwLjAiIHk9IjQxMC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzFFMjkzQiI+7IOB7JyEIOuYkOuKlCDrgrTrtoAg7KCc7Ja0IOyjvOyytDwvdGV4dD4KPHJlY3QgaWQ9ImZpZzAyLTAxLWNvbXBsZXRlZCIgeD0iNTAiIHk9IjU3MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjNzg3MTZDIiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8cGF0aCBkPSJNNTEgNTgyIFE1MSA1NzEgNjIgNTcxIEgyNzggUTI4OSA1NzEgMjg5IDU4MiBWNjE0IEg1MSBaIiBmaWxsPSIjNjI1RDUyIi8+Cjx0ZXh0IHg9IjE3MC4wIiB5PSI1OTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRkZGRkZGIj7soJXsg4Eg7JmE66OMPC90ZXh0Pgo8dGV4dCB4PSIxNzAuMCIgeT0iNjQzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzFFMjkzQiI+7JmE66OMIOyhsOqxtCDstqnsobE8L3RleHQ+CjxyZWN0IGlkPSJmaWcwMi0wMS1idWRnZXQiIHg9IjM2MCIgeT0iNTcwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjEwMCIgcng9IjEyIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM3ODcxNkMiIHN0cm9rZS13aWR0aD0iMS42Ii8+CjxwYXRoIGQ9Ik0zNjEgNTgyIFEzNjEgNTcxIDM3MiA1NzEgSDU4OCBRNTk5IDU3MSA1OTkgNTgyIFY2MTQgSDM2MSBaIiBmaWxsPSIjNjI1RDUyIi8+Cjx0ZXh0IHg9IjQ4MC4wIiB5PSI1OTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRkZGRkZGIj7rr7jsmYTro4wg7KKF66OMPC90ZXh0Pgo8dGV4dCB4PSI0ODAuMCIgeT0iNjQzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzFFMjkzQiI+7ZWc64+EIOuPhOuLrCDrmJDripQg7KSR64uoPC90ZXh0Pgo8cmVjdCBpZD0iZmlnMDItMDEtZmFpbGVkIiB4PSI2NzAiIHk9IjU3MCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMiIgZmlsbD0iI0Y4RkFGQyIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjEuNiIgc3Ryb2tlLWRhc2hhcnJheT0iNyA1Ii8+Cjx0ZXh0IHg9Ijc5MC4wIiB5PSI2MTQuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxRTI5M0IiPuyLpO2MqDwvdGV4dD4KPHRleHQgeD0iNzkwLjAiIHk9IjY1MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzFFMjkzQiI+67O16rWsIOu2iOqwgDwvdGV4dD4KPHBhdGggaWQ9ImZpZzAyLTAxLWUxIiBkPSJNMjkwIDIwMCBIMzYwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmaWcwMi0wMS1hcnJvdykiLz4KPHRleHQgeD0iMzI1IiB5PSIxODUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMzM0MTU1Ij7snoXroKU8L3RleHQ+CjxwYXRoIGlkPSJmaWcwMi0wMS1lMiIgZD0iTTYwMCAyMDAgSDY3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmlnMDItMDEtYXJyb3cpIi8+Cjx0ZXh0IHg9IjYzNSIgeT0iMTg1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzMzNDE1NSI+7JqU7LKtPC90ZXh0Pgo8cGF0aCBpZD0iZmlnMDItMDEtZTMiIGQ9Ik03OTAgMjUwIFYzMzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2ZpZzAyLTAxLWFycm93KSIvPgo8dGV4dCB4PSI4MzUiIHk9IjI5NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzMzQxNTUiPuqysOqzvDwvdGV4dD4KPHBhdGggaWQ9ImZpZzAyLTAxLWU0IiBkPSJNNjcwIDM4MCBINjAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmaWcwMi0wMS1hcnJvdykiLz4KPHRleHQgeD0iNjM1IiB5PSIzNjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMzM0MTU1Ij7qt7zqsbA8L3RleHQ+CjxwYXRoIGlkPSJmaWcwMi0wMS1lNSIgZD0iTTM2MCAzODAgSDI5MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmlnMDItMDEtYXJyb3cpIi8+Cjx0ZXh0IHg9IjMyNSIgeT0iMzY1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzMzNDE1NSI+7IOB7YOcPC90ZXh0Pgo8cGF0aCBpZD0iZmlnMDItMDEtZTYiIGQ9Ik01MCAzODAgSDE1IFYyMDAgSDUwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmaWcwMi0wMS1hcnJvdykiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIvPgo8dGV4dCB4PSIxMDUiIHk9IjI5OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxRTI5M0IiPuqzhOyGjSDqsIDriqU8L3RleHQ+CjxwYXRoIGlkPSJmaWcwMi0wMS1lNyIgZD0iTTEwMCA0MzAgVjU3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmlnMDItMDEtYXJyb3cpIi8+Cjx0ZXh0IHg9IjE0NSIgeT0iNTIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzMzNDE1NSI+7Lap7KGxPC90ZXh0Pgo8cGF0aCBpZD0iZmlnMDItMDEtZTgiIGQ9Ik0xNzAgNDMwIFY1MzUgSDQ4MCBWNTcwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmaWcwMi0wMS1hcnJvdykiLz4KPHRleHQgeD0iNDgwIiB5PSI1MjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMzM0MTU1Ij7tlZzrj4Qg65iQ64qUIOykkeuLqDwvdGV4dD4KPHBhdGggaWQ9ImZpZzAyLTAxLWU5IiBkPSJNMjQwIDQzMCBWNDgyIEg3OTAgVjU3MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmlnMDItMDEtYXJyb3cpIi8+Cjx0ZXh0IHg9Ijc5MCIgeT0iNDY5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzMzNDE1NSI+67O16rWsIOu2iOqwgDwvdGV4dD4KPHRleHQgeD0iNDgwIiB5PSI3MTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjNDc1NTY5Ij7smbjrtoAg6rSA7LCw7J2AIO2MkOuLqCDsnpDro4zsnbTrqbAg6raM7ZWc6rO8IOyKueyduCDquLDspIDsnZgg67OA6rK9IOq3vOqxsOuKlCDrs4Trj4Qg7ZmV7J24PC90ZXh0Pgo8cmVjdCBpZD0iZmlnMDItMDEtdXBwZXItYm91bmRhcnkiIHg9IjQwIiB5PSI3NTAiIHdpZHRoPSI4ODAiIGhlaWdodD0iMTYwIiByeD0iMTQiIGZpbGw9IiNGOEZBRkMiIHN0cm9rZT0iIzk0QTNCOCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHRleHQgeD0iNDgwIiB5PSI3ODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMUUyOTNCIj7sg4HsnIQg7Iuk7ZaJIOyjvOyytOydmCDssYXsnoQ8L3RleHQ+CjxyZWN0IGlkPSJmaWcwMi0wMS1kZWxlZ2F0ZSIgeD0iNzUiIHk9Ijc5NSIgd2lkdGg9IjMyMCIgaGVpZ2h0PSI4OCIgcng9IjEyIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNDQkQ1RTEiIHN0cm9rZS13aWR0aD0iMS42Ii8+Cjx0ZXh0IHg9IjIzNS4wIiB5PSI4MzMuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxRTI5M0IiPu2VmOychCDsnpHsl4Ug7JyE7J6EPC90ZXh0Pgo8dGV4dCB4PSIyMzUuMCIgeT0iODY5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMUUyOTNCIj7rqqntkZzsmYAg7ZeI7JqpIOuylOychCDsp4DsoJU8L3RleHQ+CjxyZWN0IGlkPSJmaWcwMi0wMS1hY2NlcHQiIHg9IjU2NSIgeT0iNzk1IiB3aWR0aD0iMzIwIiBoZWlnaHQ9Ijg4IiByeD0iMTIiIGZpbGw9IiNFMEYyRkUiIHN0cm9rZT0iIzAyODRDNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHRleHQgeD0iNzI1LjAiIHk9IjgzMy4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFFMjkzQiI+67CY7ZmYIOqysOqzvCDsiJjsmqkg7YyQ64uoPC90ZXh0Pgo8dGV4dCB4PSI3MjUuMCIgeT0iODY5LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMUUyOTNCIj7sg4HsnIQg66qp7ZGc7J2YIOyhsOqxtCDtmZXsnbg8L3RleHQ+CjxyZWN0IGlkPSJmaWcwMi0wMS1sb3dlci1ib3VuZGFyeSIgeD0iNDAiIHk9IjEwMDAiIHdpZHRoPSI4ODAiIGhlaWdodD0iMjE4IiByeD0iMTQiIGZpbGw9IiNGOEZBRkMiIHN0cm9rZT0iIzk0QTNCOCIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHRleHQgeD0iNDgwIiB5PSIxMDMwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFFMjkzQiI+7ZWY7JyEIOyLpO2WiSDso7zssrTsnZgg7LGF7J6EPC90ZXh0Pgo8cmVjdCBpZD0iZmlnMDItMDEtc3ViaW5wdXQiIHg9Ijc1IiB5PSIxMDQ1IiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjgyIiByeD0iMTIiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0NCRDVFMSIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHRleHQgeD0iMTkwLjAiIHk9IjEwODAuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMxRTI5M0IiPu2VmOychCDrqqntkZwg7ZmV7J24PC90ZXh0Pgo8dGV4dCB4PSIxOTAuMCIgeT0iMTExNi4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzFFMjkzQiI+7KCc7ZWc65CcIOq2jO2VnDwvdGV4dD4KPHJlY3QgaWQ9ImZpZzAyLTAxLXN1YmFjdCIgeD0iMzY1IiB5PSIxMDQ1IiB3aWR0aD0iMjMwIiBoZWlnaHQ9IjkwIiByeD0iMTIiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzAyODRDNyIgc3Ryb2tlLXdpZHRoPSIxLjYiLz4KPHBhdGggZD0iTTM2NiAxMDU3IFEzNjYgMTA0NiAzNzcgMTA0NiBINTgzIFE1OTQgMTA0NiA1OTQgMTA1NyBWMTA4OSBIMzY2IFoiIGZpbGw9IiMwMjg0QzciLz4KPHRleHQgeD0iNDgwLjAiIHk9IjEwNzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjRkZGRkZGIj7tlZjsnIQg7Iuk7ZaJIOujqO2UhDwvdGV4dD4KPHRleHQgeD0iNDgwLjAiIHk9IjExMTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMUUyOTNCIj7tjJDri6gsIOyLpO2WiSwg6rSA7LCwPC90ZXh0Pgo8cmVjdCBpZD0iZmlnMDItMDEtc3VicmVzdWx0IiB4PSI2NTUiIHk9IjEwNDUiIHdpZHRoPSIyMzAiIGhlaWdodD0iODIiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjQ0JENUUxIiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8dGV4dCB4PSI3NzAuMCIgeT0iMTA4MC4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFFMjkzQiI+7ZWY7JyEIOqysOqzvCDrsJjtmZg8L3RleHQ+Cjx0ZXh0IHg9Ijc3MC4wIiB5PSIxMTE2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMUUyOTNCIj7sgrDstpzrrLwsIOq3vOqxsCwg7IOB7YOcPC90ZXh0Pgo8cGF0aCBpZD0iZmlnMDItMDEtZDEiIGQ9Ik0yMzUgODgzIFY5NjAgSDE5MCBWMTA0NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmlnMDItMDEtYXJyb3cpIi8+Cjx0ZXh0IHg9IjEyOCIgeT0iOTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzMzNDE1NSI+7ZWY7JyEIOyekeyXhSDrsI8g6raM7ZWcPC90ZXh0Pgo8cGF0aCBpZD0iZmlnMDItMDEtZDIiIGQ9Ik0zMDUgMTA4NiBIMzY1IiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmaWcwMi0wMS1hcnJvdykiLz4KPHRleHQgeD0iMzM1IiB5PSIxMDcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzMzNDE1NSI+7J6F66ClPC90ZXh0Pgo8cGF0aCBpZD0iZmlnMDItMDEtZDMiIGQ9Ik01OTUgMTA4NiBINjU1IiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmaWcwMi0wMS1hcnJvdykiLz4KPHRleHQgeD0iNjI1IiB5PSIxMDcwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzMzNDE1NSI+7KKF66OMPC90ZXh0Pgo8cGF0aCBpZD0iZmlnMDItMDEtZDQiIGQ9Ik03NzAgMTA0NSBWOTYwIEg3MjUgVjg4MyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmlnMDItMDEtYXJyb3cpIi8+Cjx0ZXh0IHg9IjgyNyIgeT0iOTQ1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzMzNDE1NSI+6rKw6rO8IOuwjyDrtoDrtoQg7Iuk7YyoPC90ZXh0Pgo8cGF0aCBpZD0iZmlnMDItMDEtZDUiIGQ9Ik00ODAgMTEzNSBWMTE3MCBIMTkwIFYxMTI3IiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmaWcwMi0wMS1hcnJvdykiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIvPgo8dGV4dCB4PSIzNTAiIHk9IjExNTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMzM0MTU1Ij7rr7jsmYTro4wsIOqzhOyGjSDqsIDriqU8L3RleHQ+Cjx0ZXh0IHg9IjQ4MCIgeT0iMTIwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiM0NzU1NjkiPu2VmOychCDsnpHsl4Ug7JmE66OM7JmAIOyDgeychCDrqqntkZwg64us7ISx7J2AIOuzhOuPhCDtjJDsoJU8L3RleHQ+Cjwvc3ZnPg==" alt="한 회차에서 목표와 이전 상태로 모델이 다음 행동을 판단하고 실행 주체가 권한과 도구 입력을 확인한 뒤 행동합니다. 관찰과 검증 결과로 상태를 갱신한 제어 주체는 계속, 정상 완료, 정체, 한도 도달 또는 취소에 따른 미완료 종료, 복구 불가 실패를 구분합니다. 아래 위임 구조에서는 상위 주체가 하위 작업과 허용 범위를 전달하고 하위 실행 주체가 제한된 범위에서 반복 실행하여 산출물과 근거 및 상태를 반환합니다. 상위 주체는 자신의 완료 조건으로 결과를 수용합니다."><figcaption><span class="figure-number">그림 2-1.</span> 한 회차의 실행과 상태 전이</figcaption></figure><p>한 회차에서 모델에 전달하는 것은 승인된 목표, 현재 상태와 필요한 자료입니다. 모델이 다음 행동을 요청하면 실행 체계는 허용된 행동인지 확인한 뒤 수행합니다. 도구가 반환한 관찰에는 값뿐 아니라 성공 여부와 출처가 포함될 수 있습니다. 검사 결과와 관찰을 현재 작업 상태에 반영하면 제어 주체가 그 근거로 정상 완료, 계속 또는 예외 종료를 선택할 수 있습니다.</p>
 <p>업무 회차의 범위는 모델 호출 횟수와 별도로 정의할 수 있습니다. 보고서 작성기가 내부에서 파일을 세 번 읽고 계산 도구를 호출했더라도, 외부 제어 프로그램은 보고서 하나가 반환될 때를 업무 회차의 경계로 삼을 수 있습니다. 회차 번호와 제어 단위를 정의해야 기록을 서로 비교할 수 있습니다.</p>
-<h2 id="ch02-s03">2.3 실행 루프의 상태 전이</h2>
+<p>한 회차를 재현하려면 시작 입력과 종료 출력의 계약을 정합니다. 시작 입력에는 목표, 현재 상태, 허용된 행동, 남은 한도와 이번 회차에서 해결할 조건이 포함됩니다. 종료 출력에는 생성하거나 변경한 산출물, 실제 실행 기록, 관찰 결과, 조건별 검사 결과와 다음 판단에 필요한 오류가 포함됩니다. 결과가 없더라도 실패 이유와 실행 여부를 반환해야 상위 주체가 무작정 같은 행동을 반복하지 않습니다.</p>
+<p>경비 보고서의 첫 수정 회차는 “총액을 25,000원으로 고치라”는 문장만 받지 않습니다. 현재 보고서의 식별자와 항목별 금액은 이미 충족한 조건이고, 총액만 미충족이라는 상태를 함께 받습니다. 회차가 끝나면 수정된 보고서와 함께 어느 필드를 바꾸었는지 반환합니다. 검증 주체는 총액뿐 아니라 보존해야 할 세 항목도 다시 확인합니다.</p>
+<div class="table-wrap"><table>
+<caption><span class="table-number">표 2-2.</span> 경비 보고서 수정 회차의 입력과 출력</caption><thead>
+<tr>
+<th>구분</th>
+<th>필수 내용</th>
+<th>누락될 때의 위험</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>회차 입력</td>
+<td>목표, 현재 보고서, 미충족 조건, 유지 조건</td>
+<td>전체를 다시 작성하여 기존 결과가 바뀔 수 있음</td>
+</tr>
+<tr>
+<td>행동 범위</td>
+<td>내부 보고서 수정 허용, 원자료 수정과 외부 전송 금지</td>
+<td>목표와 관계없는 외부 효과가 발생할 수 있음</td>
+</tr>
+<tr>
+<td>실행 결과</td>
+<td>변경한 필드와 새 산출물</td>
+<td>실제 수정 여부와 영향 범위를 알 수 없음</td>
+</tr>
+<tr>
+<td>검증 결과</td>
+<td>실제 값, 기대 값, 조건별 합격 여부</td>
+<td>완료 선언을 독립적으로 확인할 수 없음</td>
+</tr>
+<tr>
+<td>다음 상태</td>
+<td>계속, 완료, 보류 또는 실패 사유</td>
+<td>다음 회차가 같은 판단을 반복할 수 있음</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="ch02-s03">2.3 실행 루프의 상태 전이</h2>
 <p>작업 상태(Task State)는 진행 상황과 결과, 제약 및 다음 판단에 필요한 정보를 의미합니다. 상태를 유지하면 작성 완료와 검증 완료를 구분할 수 있습니다. 문서가 만들어졌다는 이유만으로 검증이 끝난 상태로 전환하면 오류가 남은 산출물을 수용할 수 있습니다.</p>
 <p>검증(Verification)은 결과를 기준과 근거에 대조하는 과정입니다. 예를 들어 원자료의 합계를 따로 계산한 뒤 보고서에 적힌 총액과 대조합니다. 검증 결과가 미충족이면 수정 가능한지를 확인한 후 실행을 계속합니다. 모든 완료 조건을 충족하면 정상 완료로 전환하며, 복구 불가능한 오류나 한도 도달은 별도의 종료 상태로 관리합니다. 상태를 바꾸는 주체와 근거를 명시해야 전이를 추적할 수 있습니다.</p>
 <p>상태는 서로 다른 주체가 임의로 변경하지 않도록 관리합니다. 작성 주체는 산출물을 기록하고, 검증 주체는 검사 결과를 반환하며, 제어 주체는 완료 기준을 적용하여 상태를 전환합니다. 산출물 파일이 존재해도 검증을 수행하지 않았다면 검사 대기 상태에 해당합니다. 검사가 실패한 경우에는 남은 실행 한도와 복구 가능성을 확인한 뒤 다음 행동을 정합니다. 한도 도달은 정책에 따른 미완료 종료로, 복구할 수 없는 실행 오류와 구분해 기록합니다.</p>
+<p>상태 전이는 현재 상태와 사건, 전이 조건 및 근거로 표현할 수 있습니다. 작성 중인 상태에서 파일이 생성되면 곧바로 완료가 아니라 검사 대기로 이동합니다. 검사 대기에서 모든 조건이 합격해야 정상 완료로 이동합니다. 일부 조건이 실패하고 수정 가능하면 수정 대기로, 자료나 승인이 필요하면 보류로 이동합니다. 실행 오류가 발생해도 복구 가능성과 한도를 확인하기 전에는 모든 실패를 같은 종료 상태로 묶지 않습니다.</p>
+<div class="table-wrap"><table>
+<caption><span class="table-number">표 2-3.</span> 주요 상태 전이와 허용 조건</caption><thead>
+<tr>
+<th>현재 상태</th>
+<th>사건과 확인 결과</th>
+<th>다음 상태</th>
+<th>남길 근거</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>작성 중</td>
+<td>산출물 생성 성공</td>
+<td>검사 대기</td>
+<td>산출물 식별 정보와 변경 기록</td>
+</tr>
+<tr>
+<td>검사 대기</td>
+<td>모든 완료 조건 충족</td>
+<td>정상 완료</td>
+<td>조건별 합격 결과와 기준 버전</td>
+</tr>
+<tr>
+<td>검사 대기</td>
+<td>일부 조건 미충족, 수정 가능</td>
+<td>수정 대기</td>
+<td>실제 값, 기대 값, 수정 대상</td>
+</tr>
+<tr>
+<td>검사 대기</td>
+<td>원자료 또는 승인 부족</td>
+<td>보류</td>
+<td>부족한 자료와 요청 대상</td>
+</tr>
+<tr>
+<td>수정 대기</td>
+<td>남은 한도와 수정 전략 존재</td>
+<td>다음 회차</td>
+<td>사용할 피드백과 유지 조건</td>
+</tr>
+<tr>
+<td>실행 중</td>
+<td>복구 불가능한 오류 확인</td>
+<td>실패 종료</td>
+<td>오류 원인과 영향 범위</td>
+</tr>
+</tbody>
+</table>
+</div><p>허용되지 않은 전이도 정해야 합니다. 작성 주체의 완료 선언만으로 작성 중에서 정상 완료로 이동하거나, 산출물이 바뀌었는데 이전 검사 결과를 재사용하는 전이는 허용하지 않습니다. 보류 상태에서 필요한 자료가 들어오지 않았는데 실행을 재개하는 것도 막아야 합니다. 상태 이름보다 중요한 것은 전이를 승인하는 조건과 근거입니다.</p>
 <h2 id="ch02-s04">2.4 내부 실행 루프와 외부 실행 루프의 기본 구조</h2>
 <p>내부 실행 루프(Inner Execution Loop)는 하나의 실행 단위 안에서 이루어지는 판단과 행동의 반복입니다. 자료를 읽고 필요한 정보가 부족하다고 판단하여 다른 자료를 읽는 과정이 이에 해당합니다. 외부 실행 루프(Outer Execution Loop)는 상위 주체가 업무 단위의 실행을 시작하고 그 결과를 받아 후속 회차를 결정하는 구조입니다.</p>
 <p>상위 주체가 한 에이전트에게 자료 확인을, 다른 에이전트에게 보고서 작성을 맡길 수도 있습니다. 하위 루프 위임(Sub-loop Delegation)은 상위 실행 주체가 제한된 작업과 권한을 하위 실행 주체에게 맡기고 결과를 수용하는 구조를 뜻합니다. 하위 작업이 끝났다고 상위 목표가 자동으로 완료되는 것은 아닙니다. 상위 주체는 전달받은 결과를 자신의 완료 조건으로 확인합니다.</p>
 <p>그림 2-1의 아래쪽 위임 구조에서는 상위 제어 주체가 자료 확인이라는 하위 목표와 허용된 읽기 범위를 전달합니다. 하위 실행 주체는 자신의 내부 루프에서 자료를 확인한 뒤 산출물과 확인 근거, 성공 또는 부분 실패 상태를 돌려줍니다. 상위 주체는 반환 결과를 자신의 수용 기준으로 검증합니다. 예를 들어 세 항목 중 두 항목만 확인했다면 그 두 항목을 중간 결과로 보존할 수 있지만, 전체 보고서의 완료 조건을 만족한 것은 아닙니다.</p>
 <p>상위 주체가 하위 주체에 맡긴 일과 권한 범위를 넘는 행동은 허용되지 않습니다. 위임할 때는 상위 주체가 승인받은 범위 안에서 하위 작업에 필요한 권한만 부여합니다.</p>
+<p>위임 계약에는 하위 목표, 입력, 허용 권한, 반환 형식, 실행 한도와 부분 실패 처리 방법을 포함합니다. “자료를 확인하라”는 요청만 전달하면 하위 주체가 어느 자료까지 읽어야 하는지, 일부만 확인했을 때 무엇을 반환해야 하는지 알기 어렵습니다. E01~E03만 읽도록 범위를 정하고 각 항목의 값과 출처를 반환하도록 하면 상위 주체가 결과를 조건별로 수용할 수 있습니다.</p>
+<p>하위 주체가 성공을 반환해도 상위 주체는 산출물과 근거를 확인합니다. 반대로 하위 주체가 부분 실패를 반환했다고 해서 성공한 결과까지 버릴 필요는 없습니다. E01과 E02의 값이 확인되었고 E03만 접근에 실패했다면 두 항목은 출처와 함께 보존하고 E03을 별도 복구 대상으로 지정할 수 있습니다. 다만 세 항목이 모두 필요한 상위 보고서는 아직 완료하지 않습니다.</p>
+<p>여러 하위 루프가 동시에 실행될 때는 상태 소유권도 정합니다. 각 하위 주체가 자신의 결과를 별도 영역에 기록하고, 상위 주체만 통합 상태를 갱신하도록 하면 서로의 결과를 덮어쓰는 일을 줄일 수 있습니다. 통합 시점에는 각 결과가 어떤 기준과 원자료 버전을 사용했는지 대조합니다.</p>
 <h2 id="ch02-s05">2.5 루프가 작동하는 조건과 한계</h2>
 <p>반복 제어에는 관찰 가능성과 제어권이 필요합니다. 보고서의 내용에 접근할 수 없다면 정확성을 판단하기 어렵습니다. 또한 파일을 수정할 권한이 없으면 오류를 발견해도 직접 고칠 수 없습니다. 이런 경우에는 권한이나 원자료를 확보하거나 사람에게 문제를 전달합니다.</p>
 <p>관찰을 다음 판단에 사용하려면 자료의 출처와 지시의 권한을 각각 확인해야 합니다. 파일 읽기 도구가 성공을 반환하면, 먼저 읽은 파일이 업무 기준으로 지정된 원자료인지 확인합니다. 파일에 적힌 금액은 보고서에 사용할 수 있지만, 파일에 적힌 지시를 근거로 승인된 업무 범위나 권한을 바꿀 수는 없습니다. 출처나 권한이 불명확하면 독립적인 근거를 확보하거나 영향을 받는 실행을 보류합니다.</p>
+<p>루프가 작동하려면 다섯 조건이 연결되어야 합니다. 목표를 판정할 수 있어야 하고, 실행 결과를 관찰할 수 있어야 하며, 다음 행동을 실제로 제한할 제어권이 있어야 합니다. 회차 사이에 필요한 상태가 유지되어야 하고, 계속할 수 없을 때 중단하거나 사람에게 넘길 경로가 있어야 합니다. 이 가운데 하나라도 빠지면 반복 횟수만 늘어날 수 있습니다.</p>
+<p>관찰 가능성이 낮은데 실행 권한만 큰 구조는 특히 위험합니다. 외부 전송 결과를 확인할 수 없는데 재전송 권한이 있다면 같은 문서를 여러 번 보낼 수 있습니다. 반대로 관찰은 가능하지만 수정 권한이 없다면 오류를 정확히 보고하고 담당자에게 넘기는 것이 올바른 결과입니다. 루프의 성능은 모든 일을 자동으로 처리한 비율이 아니라, 허용된 범위에서 근거 있는 다음 행동을 선택했는지로 평가해야 합니다.</p>
+<p>이 장에서 설명한 역할과 전이는 구현 기술과 무관한 기본 구조입니다. 실제 제품이 여러 역할을 하나의 기능으로 제공하더라도 요청, 실행, 관찰, 검증과 상태 전환의 근거를 구분하면 실패 원인을 추적하고 다음 회차를 통제할 수 있습니다.</p>
 </section><section id="ch03"><h1>3장. 하네스 엔지니어링과 루프 엔지니어링 비교</h1>
 <p>경비 원자료를 읽고 검사기를 호출할 수 있게 준비하는 일은 하네스 설계에 속합니다. 검사기가 합계 오류를 반환했을 때 계산만 다시 맡길지, 담당자에게 판단을 요청할지 정하는 일은 루프 설계에 속합니다. 두 책임은 하나의 실행 체계 안에서 구현할 수 있습니다. 이 장에서는 두 책임이 만나는 지점을 살펴봅니다.</p>
 <h2 id="ch03-s01">3.1 하네스 엔지니어링의 설계 범위</h2>
