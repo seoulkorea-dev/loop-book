@@ -85,6 +85,6 @@
 <path id="fig02-01-d4" d="M770 1045 V960 H725 V883" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig02-01-arrow)"/>
 <text x="827" y="945" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">결과 및 부분 실패</text>
 <path id="fig02-01-d5" d="M480 1135 V1170 H190 V1127" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig02-01-arrow)" stroke-dasharray="7 5"/>
-<text x="350" y="1156" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">하위 반복 조건 충족</text>
+<text x="350" y="1156" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">미완료, 계속 가능</text>
 <text x="480" y="1200" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569">하위 작업 완료와 상위 목표 달성은 별도 판정</text>
 </svg>

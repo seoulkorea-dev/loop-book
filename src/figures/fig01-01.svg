@@ -1,51 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="1110" viewBox="0 0 960 1110" role="img" aria-label="목표와 완료 조건, 권한 및 한도를 확인한 후 허용된 행동을 수행한다. 결과를 관찰하고 검증하여 상태를 기록하고 제어 정책으로 다음 행동을 정한다. 조건 충족은 정상 완료, 미충족이며 실행 가능하면 검증 근거를 전달하여 행동을 반복, 승인이나 자료가 필요하면 판단 요청, 실행 한도 소진은 미완료 종료, 복구 불가능한 오류는 실패로 분기한다.">
-  <defs><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L10 6 L1 11 Z" fill="#475569"/></marker></defs>
+  <defs><marker id="fig01-01-arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L10 6 L1 11 Z" fill="#475569"/></marker></defs>
   <rect x="0" y="0" width="960" height="1110" fill="#FFFFFF"/>
-  <rect id="title-box" x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+  <rect id="fig01-01-title-box" x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
   <text x="480" y="54" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="26" font-weight="700" fill="#2B2A26">검증 결과에 따라 다음 행동을 결정합니다</text>
   <text x="480" y="86" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#475569">목표와 완료 조건, 실행 권한 및 한도에 따른 반복 제어</text>
-  <g id="input">
+  <g id="fig01-01-input">
     <rect x="290" y="148" width="380" height="104" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
     <rect x="290" y="148" width="380" height="38" rx="10" fill="#0284C7"/><rect x="290" y="175" width="380" height="11" fill="#0284C7"/>
     <text x="480" y="175" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">목표와 실행 조건 설정</text>
     <text x="480" y="213" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">완료 조건, 권한 및 한도 확인</text>
     <text x="480" y="237" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">실행 가능한 업무 시작</text>
   </g>
-  <g id="action">
+  <g id="fig01-01-action">
     <rect x="290" y="294" width="380" height="86" rx="10" fill="white" stroke="#0284C7" stroke-width="1.6"/>
     <rect x="290" y="294" width="380" height="38" rx="10" fill="#0284C7"/><rect x="290" y="321" width="380" height="11" fill="#0284C7"/>
     <text x="480" y="321" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">허용된 행동 수행</text>
     <text x="480" y="359" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">보고서 작성 또는 대상 수정</text>
   </g>
-  <g id="verify">
+  <g id="fig01-01-verify">
     <rect x="290" y="422" width="380" height="110" rx="10" fill="white" stroke="#0284C7" stroke-width="1.6"/>
     <rect x="290" y="422" width="380" height="38" rx="10" fill="#0284C7"/><rect x="290" y="449" width="380" height="11" fill="#0284C7"/>
     <text x="480" y="449" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">결과 관찰과 검증</text>
     <text x="480" y="487" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">실행 결과 및 오류 확인</text>
     <text x="480" y="511" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">완료 조건, 원자료와 대조</text>
   </g>
-  <g id="state">
+  <g id="fig01-01-state">
     <rect x="290" y="574" width="380" height="110" rx="10" fill="white" stroke="#0284C7" stroke-width="1.6"/>
     <rect x="290" y="574" width="380" height="38" rx="10" fill="#0284C7"/><rect x="290" y="601" width="380" height="11" fill="#0284C7"/>
     <text x="480" y="601" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">업무 상태 기록</text>
     <text x="480" y="639" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">결과, 충족 및 미충족 조건</text>
     <text x="480" y="663" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">남은 실행 한도</text>
   </g>
-  <g id="decision">
+  <g id="fig01-01-decision">
     <rect x="290" y="726" width="380" height="90" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
     <text x="480" y="762" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="22" font-weight="700" fill="#2B2A26">다음 행동 결정</text>
     <text x="480" y="791" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">검증 결과와 제어 정책에 따른 판단</text>
   </g>
-  <g fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#arrow)">
-    <path id="e-input-action" d="M480 252 V294"/>
-    <path id="e-action-verify" d="M480 380 V422"/>
-    <path id="e-verify-state" d="M480 532 V574"/>
-    <path id="e-state-decision" d="M480 684 V726"/>
-    <path id="e-repeat" d="M290 771 H24 V337 H290"/>
-    <path id="e-complete" d="M340 816 V850 H42 V970"/>
-    <path id="e-wait" d="M430 816 V878 H282 V970"/>
-    <path id="e-limit" d="M530 816 V878 H512 V970"/>
-    <path id="e-failure" d="M620 816 V850 H752 V970"/>
+  <g fill="none" stroke="#475569" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#fig01-01-arrow)">
+    <path id="fig01-01-e-input-action" d="M480 252 V294"/>
+    <path id="fig01-01-e-action-verify" d="M480 380 V422"/>
+    <path id="fig01-01-e-verify-state" d="M480 532 V574"/>
+    <path id="fig01-01-e-state-decision" d="M480 684 V726"/>
+    <path id="fig01-01-e-repeat" d="M290 771 H24 V337 H290"/>
+    <path id="fig01-01-e-complete" d="M340 816 V850 H42 V970"/>
+    <path id="fig01-01-e-wait" d="M430 816 V878 H282 V970"/>
+    <path id="fig01-01-e-limit" d="M530 816 V878 H512 V970"/>
+    <path id="fig01-01-e-failure" d="M620 816 V850 H752 V970"/>
   </g>
   <text x="155" y="516" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="700" fill="#2B2A26">조건 미충족, 실행 가능</text>
   <text x="155" y="546" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#475569">검증 근거와</text>
@@ -57,27 +57,27 @@
     <text x="595" y="905" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="700" fill="#2B2A26">한도 소진</text>
     <text x="835" y="905" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="700" fill="#2B2A26">복구 불가</text>
   </g>
-  <g id="completed">
+  <g id="fig01-01-completed">
     <rect x="20" y="970" width="210" height="102" rx="10" fill="white" stroke="#78716C" stroke-width="1.6"/>
     <rect x="20" y="970" width="210" height="38" rx="10" fill="#625D52"/><rect x="20" y="997" width="210" height="11" fill="#625D52"/>
     <text x="125" y="997" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">정상 완료</text>
     <text x="125" y="1034" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">모든 완료 조건</text>
     <text x="125" y="1058" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">충족, 결과 수용</text>
   </g>
-  <g id="wait">
+  <g id="fig01-01-wait">
     <rect x="260" y="970" width="210" height="102" rx="10" fill="white" stroke="#CBD5E1" stroke-width="1.6"/>
     <text x="365" y="997" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="22" font-weight="700" fill="#2B2A26">판단 요청</text>
     <text x="365" y="1034" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">업무 보류</text>
     <text x="365" y="1058" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">응답 대기</text>
   </g>
-  <g id="limit">
+  <g id="fig01-01-limit">
     <rect x="490" y="970" width="210" height="102" rx="10" fill="white" stroke="#78716C" stroke-width="1.6"/>
     <rect x="490" y="970" width="210" height="38" rx="10" fill="#625D52"/><rect x="490" y="997" width="210" height="11" fill="#625D52"/>
     <text x="595" y="997" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">미완료 종료</text>
     <text x="595" y="1034" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">미충족 조건과</text>
     <text x="595" y="1058" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">종료 사유 기록</text>
   </g>
-  <g id="failure">
+  <g id="fig01-01-failure">
     <rect x="730" y="970" width="210" height="102" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/>
     <text x="835" y="997" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="22" font-weight="700" fill="#2B2A26">실패</text>
     <text x="835" y="1034" text-anchor="middle" font-family="Pretendard, 'Noto Sans CJK KR', 'Malgun Gothic', sans-serif" font-size="20" font-weight="400" fill="#2B2A26">오류와</text>
