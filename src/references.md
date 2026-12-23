@@ -14,4 +14,5 @@
 
 9. Fielding, R., Nottingham, M., & Reschke, J. (2022). *HTTP Semantics*, RFC 9110, §9.2.2. <https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2>
 10. Python Software Foundation. *Python 3.13 — os.replace*. <https://docs.python.org/3.13/library/os.html#os.replace>
-
+11. LangChain. *Persistence*. LangGraph 공식 문서. <https://docs.langchain.com/oss/python/langgraph/persistence> (확인일: 2026-12-23)
+12. Anthropic (2026-01-09). *Demystifying evals for AI agents*. <https://www.anthropic.com/research/demystifying-evals-for-ai-agents>
