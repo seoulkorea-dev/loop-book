@@ -3,7 +3,7 @@
 <rect id="fig02-01-title-box" x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <text x="480" y="47" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B">관찰과 검증 결과로 다음 실행을 결정합니다</text>
 <text x="480" y="89" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569">회차별 제어와 위임 결과의 수용 책임</text>
-<rect id="fig02-01-state" x="50" y="150" width="240" height="100" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<rect id="fig02-01-state" x="50" y="150" width="240" height="100" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
 <path d="M51 162 Q51 151 62 151 H278 Q289 151 289 162 V194 H51 Z" fill="#0284C7"/>
 <text x="170.0" y="179" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">현재 작업 상태</text>
 <text x="170.0" y="223" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">목표와 이전 결과</text>
@@ -57,7 +57,7 @@
 <text x="790" y="469" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">복구 불가</text>
 <text x="480" y="712" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569">외부 관찰은 판단 자료이며 권한과 승인 기준의 변경 근거는 별도 확인</text>
 <rect id="fig02-01-upper-boundary" x="40" y="750" width="880" height="160" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
-<text x="480" y="780" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">상위 실행 주체의 책임</text>
+<text x="60" y="780" text-anchor="start" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">상위 실행 주체의 책임</text>
 <rect id="fig02-01-delegate" x="75" y="795" width="320" height="88" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
 <text x="235.0" y="833.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">하위 작업 위임</text>
 <text x="235.0" y="869.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">목표와 허용 범위 지정</text>
@@ -65,7 +65,7 @@
 <text x="725.0" y="833.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">반환 결과 수용 판단</text>
 <text x="725.0" y="869.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">상위 목표의 조건 확인</text>
 <rect id="fig02-01-lower-boundary" x="40" y="1000" width="880" height="218" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/>
-<text x="480" y="1030" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">하위 실행 주체의 책임</text>
+<text x="60" y="1030" text-anchor="start" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">하위 실행 주체의 책임</text>
 <rect id="fig02-01-subinput" x="75" y="1045" width="230" height="82" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
 <text x="190.0" y="1080.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">하위 목표 확인</text>
 <text x="190.0" y="1116.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">제한된 권한</text>
@@ -76,7 +76,7 @@
 <rect id="fig02-01-subresult" x="655" y="1045" width="230" height="82" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
 <text x="770.0" y="1080.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">하위 결과 반환</text>
 <text x="770.0" y="1116.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">산출물, 근거, 상태</text>
-<path id="fig02-01-d1" d="M235 883 V960 H190 V1045" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig02-01-arrow)"/>
+<path id="fig02-01-d1" d="M235 883 V960 H290 V1045" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig02-01-arrow)"/>
 <text x="128" y="945" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">하위 작업 및 권한</text>
 <path id="fig02-01-d2" d="M305 1086 H365" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig02-01-arrow)"/>
 <text x="335" y="1070" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">입력</text>

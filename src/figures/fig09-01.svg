@@ -17,13 +17,13 @@
 <rect id="fig09-01-decide" x="350" y="470" width="260" height="90" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
 <text x="480.0" y="509.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">후속 실행 판단</text>
 <text x="480.0" y="545.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">복구, 한도, 승인</text>
-<rect id="fig09-01-wait" x="25" y="470" width="240" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
-<text x="145.0" y="509.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">승인 대기</text>
-<text x="145.0" y="545.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">승인 후 재개</text>
-<rect id="fig09-01-stop" x="700" y="435" width="235" height="100" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
-<path d="M701 447 Q701 436 712 436 H923 Q934 436 934 447 V479 H701 Z" fill="#625D52"/>
-<text x="817.5" y="464" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">미완료 종료</text>
-<text x="817.5" y="508" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">정체, 한도, 취소</text>
+<rect id="fig09-01-wait" x="25" y="470" width="220" height="90" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="135.0" y="509.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">승인 대기</text>
+<text x="135.0" y="545.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">승인 후 재개</text>
+<rect id="fig09-01-stop" x="710" y="435" width="225" height="100" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
+<path d="M711 447 Q711 436 722 436 H923 Q934 436 934 447 V479 H711 Z" fill="#625D52"/>
+<text x="822.5" y="464" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">미완료 종료</text>
+<text x="822.5" y="508" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">정체, 한도, 취소</text>
 <rect id="fig09-01-failure" x="700" y="600" width="235" height="90" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="817.5" y="639.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B">실패</text>
 <text x="817.5" y="675.0" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B">복구 불가</text>
@@ -36,15 +36,15 @@
 <text x="655" y="337" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">충족</text>
 <path id="fig09-01-r3" d="M480 395 V470" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig09-01-arrow)"/>
 <text x="540" y="440" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">미충족</text>
-<path id="fig09-01-r4" d="M350 515 H265" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig09-01-arrow)"/>
-<text x="307" y="499" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">승인 필요</text>
-<path id="fig09-01-r5" d="M610 492 H700" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig09-01-arrow)"/>
-<text x="655" y="480" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">중단 조건</text>
+<path id="fig09-01-r4" d="M350 515 H245" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig09-01-arrow)"/>
+<text x="297" y="499" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">승인 필요</text>
+<path id="fig09-01-r5" d="M610 492 H710" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig09-01-arrow)"/>
+<text x="660" y="480" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">중단 조건</text>
 <path id="fig09-01-r6" d="M610 540 H655 V645 H700" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig09-01-arrow)"/>
 <text x="779" y="583" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">복구 불가</text>
 <path id="fig09-01-r7" d="M480 560 V685" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig09-01-arrow)"/>
 <text x="548" y="631" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">계속 가능</text>
 <path id="fig09-01-r8" d="M350 735 H15 V190 H350" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig09-01-arrow)"/>
-<path id="fig09-01-r9" d="M145 470 V350 H350" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig09-01-arrow)" stroke-dasharray="7 5"/>
+<path id="fig09-01-r9" d="M135 470 V350 H350" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig09-01-arrow)" stroke-dasharray="7 5"/>
 <text x="245" y="337" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">승인 후 조건 재확인</text>
 <text x="175" y="720" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155">다음 회차 실행</text></svg>
