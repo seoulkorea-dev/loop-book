@@ -1,0 +1,97 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>루프 엔지니어링 — 저자 검토용</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header><h1>루프 엔지니어링</h1><p>Loop Engineering</p><p>AI 에이전트의 반복 실행과 통제·검증 실무 가이드</p><p>저자 검토용</p></header><nav><strong>목차</strong><ul><li><a href="../chapters/author.html">저자 소개 — 인정우</a></li><li><a href="../chapters/prologue.html">시작하며 — 에이전트는 왜 일을 끝내지 못하는가</a></li><li><a href="../chapters/ch01.html">1장. 루프 엔지니어링이란 무엇인가</a></li><li><a href="../chapters/ch02.html">2장. 에이전트의 실행 루프와 작동 원리</a></li><li><a href="../chapters/ch03.html">3장. 하네스 엔지니어링과 루프 엔지니어링 비교</a></li><li><a href="../chapters/ch04.html">4장. 실행 루프의 유형과 설계 패턴</a></li><li><a href="../chapters/ch05.html">5장. 목표와 완료 조건의 설계</a></li><li><a href="../chapters/ch06.html">6장. 작업 상태와 실행의 연속성</a></li><li><a href="../chapters/ch07.html">7장. 검증과 피드백 루프의 설계</a></li><li><a href="../chapters/ch08.html">8장. 실패 분석과 복구 전략</a></li><li><a href="../chapters/ch09.html">9장. 반복의 제어와 종료</a></li><li><a href="../chapters/ch10.html">10장. 루프 엔지니어링 구현과 실습</a></li><li><a href="../chapters/ch11.html">11장. 실행 루프의 평가와 최적화</a></li><li><a href="../chapters/epilogue.html">마치며 — 목표를 달성하는 에이전트</a></li><li><a href="../appendix/appendix.html">부록. 실습 코드와 설계 템플릿</a></li><li><a href="../appendix/references.html">참고 문헌 및 기술 자료</a></li></ul></nav><p><a href="../index.html">전체 목차</a></p><section id="ch04"><h1>4장. 실행 루프의 유형과 설계 패턴</h1>
+<p>반복이 필요하다고 판단했다면 다음 선택은 무엇을 어느 시점에 반복할 것인가입니다. 도구 호출마다 판단하는 구조와 완성된 산출물을 평가하여 고치는 구조는 처리 비용과 실패 범위가 다릅니다. 이 장에서는 업무의 불확실성이 나타나는 지점에 따라 패턴을 선택합니다.</p>
+<h2 id="ch04-s01">4.1 실행 루프를 분류하는 기준</h2>
+<p>반복 단위는 도구 호출 하나일 수도 있고 보고서 전체를 작성하는 업무 단위일 수도 있습니다. 제어 주체는 모델을 호출하는 실행 체계, 별도의 검토 프로그램, 상위 업무 제어 프로그램 등이 될 수 있습니다. 각 주체가 관찰하는 정보의 종류와 다음 행동을 선택하는 방식도 패턴을 구분하는 기준입니다.</p>
+<p>Claude Code 팀은 2026년 6월 발표에서 루프를 네 가지 유형으로 설명합니다. 작업을 시작하는 계기, 작업을 멈추는 조건, 제품에서 사용하는 기능, 적합한 업무를 기준으로 구분합니다. [<a href="../appendix/references.html#ref-14">14</a>] 다음 분류는 Claude Code의 사용 관점이며 모든 제품에 공통으로 적용되는 표준 유형은 아닙니다.</p>
+<p>턴 기반 루프(Turn-based Loop)는 사람이 요청을 보내고 결과를 검토한 뒤 다음 요청을 결정하는 방식입니다. 한 턴 안에서 에이전트는 여러 도구를 사용할 수 있지만, 턴을 계속 이어갈 필요가 있는지는 사람이 판단합니다. 일회성 변경이나 요구가 명확하지 않아 대화하면서 조정해야 하는 업무에 적합합니다.</p>
+<p>목표 기반 루프(Goal-based Loop)는 명시한 완료 조건이 아직 충족되지 않았을 때 제품이 후속 턴을 시작하도록 하는 방식입니다. Claude Code와 Codex는 모두 목표 관련 기능을 제공하지만 목표의 저장 범위, 계속 실행의 조건과 한도의 관리 방법이 다릅니다. [<a href="../appendix/references.html#ref-15">15</a>, <a href="../appendix/references.html#ref-19">19</a>] 테스트나 데이터 대조처럼 완료 조건을 관찰할 수 있는 업무에서 가치를 얻기 쉽습니다.</p>
+<p>시간 기반 루프(Time-based Loop)는 일정한 시간이나 제품이 선택한 대기 시간 이후 다시 실행합니다. 풀 리퀘스트(Pull Request, PR)의 상태나 지속적 통합(Continuous Integration, CI) 결과처럼 외부 상태가 바뀌는 업무를 확인할 때 적합합니다. 변화가 없는데 짧은 간격으로 계속 실행하면 비용이 증가하므로 속도 요구와 호출 비용을 함께 고려합니다.</p>
+<p>선제 대응형 루프(Proactive Loop)는 일정이나 지원되는 이벤트에 맞춰 작업을 시작하고, 개별 업무는 해당 목표와 정책에 따라 마무리하는 방식입니다. 처리할 신규 업무가 들어오는 흐름을 운영 대상으로 삼습니다. 반복 실행을 시작하는 상위 예약과 한 건을 끝내는 목표 제어를 구분해야 합니다.</p>
+<p>이 책이 이어서 설명하는 판단과 행동, 재계획, 검증 중심, 외부 반복은 실행 구조를 분석하기 위한 패턴입니다. 제품이 실행을 시작하는 조건을 설명하는 네 유형과 다른 분류 축입니다. 예를 들어 목표 기반 기능으로 시작한 업무가 내부에서는 판단과 행동을 반복하면서 필요하면 별도 검증 프로그램의 결과를 사용할 수 있습니다.</p>
+<p>선택의 기준은 다음 행동을 미리 확정할 수 있는 정도입니다. 작업 순서가 고정되어 있다면 순차 워크플로를 먼저 검토합니다. 특정 단계의 정보로 후속 경로가 바뀐다면 조건 분기나 동적 행동 선택이 필요할 수 있습니다. 모든 단계에 모델을 두기보다 불확실한 단계에만 판단을 배치할 수 있습니다.</p>
+<p>판단과 행동의 단위, 계획을 변경하는 단위, 산출물을 검증하는 단위가 서로 다르므로 여러 패턴을 하나의 실행 구조에 결합할 수 있습니다. 먼저 실행 결과를 얻는 단위를 구분하고, 그 단위 안에서 또는 밖에서 누가 후속 행동을 선택하는지를 확인합니다.</p>
+<h2 id="ch04-s02">4.2 판단과 행동을 연결하는 루프</h2>
+<p>판단과 행동을 연결하는 구조에서는 모델 또는 제어 주체가 다음 행동을 선택하고 환경의 응답을 받아 다시 판단합니다. ReAct(Reasoning and Acting)는 언어 모델이 추론과 환경에 대한 행동을 번갈아 생성하도록 하는 접근으로 Yao 등의 연구에서 제시되었습니다. [<a href="../appendix/references.html#ref-4">4</a>] 이 책에서는 그 구조를 이해하기 위한 개념으로 소개하며, 모델의 내부 추론을 관찰하거나 저장해야 한다는 뜻으로 사용하지 않습니다.</p>
+<p>자료를 탐색하는 에이전트는 검색 결과에서 필요한 근거가 부족한지 판단하여 추가 검색이나 원문 확인을 요청할 수 있습니다. 이미 확정된 경로를 읽는 기능과 읽을 자료 자체를 결정하는 기능은 구분합니다.</p>
+<p>이 구조의 설계 대상은 매 단계의 행동 후보를 만드는 입력, 허용 가능한 도구의 집합, 관찰 결과의 전달 형식입니다. 하나의 관찰에서 여러 행동 후보가 나올 수 있으므로 반드시 다음 행동을 결정할 수 있도록 관찰에 업무상 의미가 있는 정보를 포함합니다. 단순히 호출 성공 여부만 반환하면 원하는 자료를 찾았는지 판단하기 어렵습니다.</p>
+<p>판단과 행동을 연결하는 구조는 자료 탐색처럼 다음 단계가 이전 결과에 의존하는 업무에 적합합니다. 반면 수행 순서가 이미 확정된 계산이나 형식 변환이라면 매 단계에서 모델의 행동을 선택하게 하는 것보다 정해진 절차를 실행하는 방식이 비용과 결과의 일관성 측면에서 유리할 수 있습니다.</p>
+<p>구현 시에는 도구별 요청 스키마와 관찰 스키마를 정합니다. 관찰에는 결과의 출처, 호출 식별자, 성공 또는 오류 유형을 포함합니다. 새 결과가 없는 호출을 반복하는 경우를 제한하고, 도구 호출이 끝나지 않더라도 제어 주체가 업무 한도를 초과하지 않도록 합니다. 모델의 자유로운 행동 선택이 필요한 경우에도 실제 호출의 권한 검사와 자원 제한은 실행 체계에 남깁니다.</p>
+<h2 id="ch04-s03">4.3 계획과 실행을 분리하는 루프</h2>
+<p>복수 단계로 이루어진 업무에서는 전체 실행 순서를 먼저 계획할 수 있습니다. 보고서의 원자료 확인, 항목별 정리, 총액 계산, 문서 작성이라는 순서를 정한 뒤 실행합니다. 작업 중 한 자료의 형식이 예상과 다르다는 사실을 발견하면 계획에 자료 변환 단계를 추가할 수 있습니다.</p>
+<p>재계획(Replanning)은 관찰 결과에 따라 계획을 갱신하는 과정입니다. 일시적인 오류로 파일 읽기에 실패해 같은 단계와 방법으로 다시 읽는 것은 재시도입니다. 파일 형식이 달라 기존 읽기 단계가 유효하지 않다면, 자료 변환 단계를 추가하고 이후 작업 순서를 조정합니다. 이 경우에는 계획 자체가 바뀝니다. 계획을 별도로 관리하면 이미 완료한 작업과 변경해야 할 작업을 구분하기 쉬워집니다. 단순한 업무에서는 계획을 생성하고 갱신하는 비용이 오히려 부담이 될 수 있습니다.</p>
+<p>계획은 수행할 작업의 목록만으로 구성하지 않습니다. 각 단계의 입력, 산출물, 다음 단계의 진입 조건을 정의해야 실행 중에 계획을 변경할 때 영향 범위를 파악할 수 있습니다. 단계가 실패하면 그 결과를 사용하는 후속 단계가 무엇인지 확인하고, 실패한 부분과 의존 단계의 계획을 갱신합니다. 이미 완료한 결과가 새로운 입력 조건에서도 유효하다면 다시 실행하지 않습니다.</p>
+<p>계획을 변경할 수 있는 범위도 정해야 합니다. 목표와 필수 조건은 그대로 유지한 채 수행 순서나 방법을 바꾸는 재계획과, 목표나 권한 자체를 바꾸는 업무 변경은 구분합니다. 후자의 경우에는 승인된 기준을 새로 확보해야 합니다.</p>
+<p>계획을 자료 구조로 관리한다면 단계마다 식별자, 선행 단계와 완료 조건을 둡니다. 재계획은 실패한 단계와 그 결과에 의존하는 후속 단계의 유효성을 다시 판단하는 과정입니다. 독립된 완료 단계는 보존합니다. 실행 전에 모든 의존 관계와 분기를 확정할 수 있다면 재계획 기능을 추가하는 대신 일반 워크플로의 조건 분기로 처리할 수 있습니다.</p>
+<h2 id="ch04-s04">4.4 검증 및 개선 중심의 루프</h2>
+<p>생성한 결과를 평가하여 수정하는 구조는 문서 작성처럼 품질을 확인해야 하는 업무에 사용할 수 있습니다. 자기 검토(Self-review)는 생성 주체가 자신이 작성한 결과를 평가하는 과정입니다. 보고서를 작성한 모델이 문장을 읽고 누락된 설명을 찾는 경우입니다.</p>
+<p>별도 검토 주체 또는 근거를 활용하는 방식도 있습니다. 합계 검증 프로그램이 원자료 금액을 다시 더해 보고서 수치와 비교하는 구조가 이에 해당합니다. 생성 주체와 검토 주체를 분리하더라도 결과가 반드시 정확하다고 할 수는 없습니다. 검토자가 어떤 근거로 판단하는지가 중요합니다. 평가자가 생성 결과에 대한 의견을 반환하고 생성 주체가 그 의견을 바탕으로 결과를 개선하는 평가자-개선자 패턴(Evaluator-Optimizer)은 이러한 구조의 사례입니다. [<a href="../appendix/references.html#ref-5">5</a>]</p>
+<p>자기 검토와 별도 검토는 서로 다른 근거를 활용할 때 보완 관계를 형성합니다. 자기 검토에서는 작성한 문장의 누락을 찾아낼 수 있습니다. 별도 계산기는 작성 주체의 설명에 의존하지 않고 원자료 금액을 더합니다. 다만 같은 잘못된 원자료를 두 주체가 사용한다면 판단 결과가 같더라도 정확성을 보장하지는 않습니다.</p>
+<p>평가자-개선자 구조의 적용 여부는 반복에 의해 평가 결과가 실제로 개선될 수 있는지에 달려 있습니다. 평가 대상과 기준을 분리할 수 있고 평가 결과가 구체적인 변경 요청으로 바뀔 수 있을 때 활용 가치가 높습니다. [<a href="../appendix/references.html#ref-5">5</a>] 제어 주체는 검토 의견을 받으면 먼저 해당 의견이 승인된 완료 조건에 해당하는지 확인합니다. 이후 개선 주체에게 변경할 대상과 유지해야 할 조건을 함께 전달합니다.</p>
+<p>평가자가 단순한 점수만 반환하는 방식은 수정할 부분을 찾기 어렵습니다. 기준별 근거와 판단할 수 없는 항목을 구분해 반환하도록 설계하면 개선 방향을 좁힐 수 있습니다. 평가자의 정확성도 별도로 시험해야 하며, 검증 프로그램으로 판정할 수 있는 값은 모델 평가로 대체할 이유가 없습니다.</p>
+<h2 id="ch04-s05">4.5 외부 반복 실행 패턴</h2>
+<p>외부 제어 프로그램은 하나의 에이전트 실행을 시작하고 종료된 실행에서 산출물과 기록을 확보할 수 있습니다. 그 결과를 확인하여 다음 회차를 요청하는 구조에서는 개별 실행과 상위 반복의 경계가 분명합니다. 새 회차에서도 필요한 자료와 기존 결과를 읽을 수 있도록 상태를 유지해야 합니다.</p>
+<p>제품 기능이 보편화되기 전의 초기 Ralph 실험은 셸(Shell)에서 에이전트를 반복 호출하고 저장소에 남은 작업 결과를 다음 회차에서 다시 이용한다는 점에 의의가 있습니다. [<a href="../appendix/references.html#ref-6">6</a>] 하지만 긴 작업을 제어하기 위해서는 실행 결과의 보존, 사용자가 설정한 목표와 실행 한도, 잘못된 수정으로부터의 복구 정책을 추가해야 합니다. 특히 고정된 반복문이 여러 오류에 동일한 대응을 하는 구조라면 업무가 끝났는데도 계속 실행하거나 일시적인 실패에 과도하게 반응할 수 있습니다.</p>
+<p>제품의 내장 반복 기능은 이러한 문제 중 일부에 대한 실행 수단을 제공합니다. 사용자가 해야 할 설계는 사라지지 않습니다. 내장 기능이 제공하는 완료 조건과 중단 신호, 환경과 상태 보존 범위가 업무의 필수 요구를 충족하는지 확인한 뒤 직접 구현할 부분을 정합니다. [<a href="../appendix/references.html#ref-15">15</a>, <a href="../appendix/references.html#ref-16">16</a>, <a href="../appendix/references.html#ref-19">19</a>]</p>
+<p>외부 반복의 설계에는 실행마다 새 프로세스를 시작하는 방식과 기존 실행 상태를 재개하는 방식이 모두 포함될 수 있습니다. 새로운 실행을 시작할 경우에는 최신 작업 상태, 이전 결과와 미충족 조건을 명시적으로 전달합니다. 기존 실행을 재개하는 경우에는 이전 실행의 식별자와 복원 지점이 유효한지 확인합니다. 어떤 방식이든 상태를 잃어버린 채 동일한 업무 요청만 전달하면 상위 반복은 처음 실행을 되풀이할 수 있습니다.</p>
+<p>외부 반복 제어 프로그램은 에이전트의 호출 결과를 업무 단위로 수집할 수 있다는 장점이 있습니다. 다만 내부에서 이미 관리하고 있는 회차 한도나 상태를 다시 관리할 경우 이중 제어가 발생할 수 있습니다. 내부 실행의 책임과 외부에서 추가할 책임을 구분하여 필요한 기능만 배치합니다.</p>
+<p>외부 실행을 구현하려면 프로세스의 반환 코드, 산출물 위치, 상태 식별자, 사용한 자원 및 실패 유형을 읽는 인터페이스부터 정의합니다. 반환 코드가 0이어도 업무 검사에서 불합격할 수 있으므로 상위 제어 주체가 산출물을 다시 확인합니다. 기존 실행기가 필요한 상태와 재개 기능을 제공하면 별도 반복 프로세스를 만들지 않고 기존 실행기를 사용할 수 있습니다.</p>
+<h2 id="ch04-s06">4.6 패턴 선택과 조합의 기본 관점</h2>
+<p>패턴을 선택할 때는 무엇을 반복할지, 누가 다음 행동을 결정할지, 어떤 관찰 정보가 판단 근거가 되는지를 먼저 정합니다. 표 4-1은 이 기준으로 대표 구조를 비교합니다.</p>
+<div class="table-wrap"><table>
+<caption><span class="table-number">표 4-1.</span> 대표 실행 루프 비교</caption><thead>
+<tr>
+<th>패턴</th>
+<th>반복 단위</th>
+<th>제어 주체</th>
+<th>관찰 근거와 후속 행동</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>판단과 행동</td>
+<td>도구 호출</td>
+<td>실행 체계</td>
+<td>도구 결과를 보고 다음 도구 선택</td>
+</tr>
+<tr>
+<td>계획과 실행</td>
+<td>계획 단계</td>
+<td>계획 담당</td>
+<td>단계 결과와 환경 변화에 따라 계획 갱신</td>
+</tr>
+<tr>
+<td>검증과 개선</td>
+<td>산출물 수정</td>
+<td>작성 및 검토 담당</td>
+<td>검사 결과에 따라 수정 대상 선택</td>
+</tr>
+<tr>
+<td>외부 반복</td>
+<td>에이전트 실행</td>
+<td>상위 제어 주체</td>
+<td>산출물과 기록을 바탕으로 다음 실행 결정</td>
+</tr>
+</tbody>
+</table>
+</div><p>표의 패턴은 모델에 더 많은 자율성을 주기 위한 단계별 성숙도 모델이 아닙니다. 선택하려는 패턴이 어떤 불확실성을 해결하는지 확인합니다. 복합 구조에서는 계획 변경이 산출물 검사 기준까지 임의로 바꾸지 않도록 책임 경계를 명시합니다. 위임은 작업을 나누는 방식이며, 각각의 실행 단위에는 표에 제시한 패턴 중 적절한 구조를 적용할 수 있습니다.</p>
+<p>선택 과정에서는 결과를 관찰할 수 있는 시점부터 확인합니다. 도구의 응답을 받자마자 다음 행동을 변경해야 한다면 판단과 행동 구조를 적용할 수 있습니다. 여러 단계의 순서와 의존 관계가 중요하다면 계획 단위로 관리하고, 산출물의 실제 품질을 검사할 수 있는 업무라면 검증과 개선을 별도로 구성합니다. 긴 업무를 여러 실행 단위로 나누어 재개해야 할 때는 상위 제어와 외부 반복을 검토합니다.</p>
+<p>패턴은 경쟁 관계가 아니라 서로 다른 설계 문제에 대한 선택입니다. 하나의 시스템이 여러 패턴을 결합하더라도 각 구조의 입력과 반환 결과, 제어 주체를 식별할 수 있어야 합니다. 이 장에서는 구조 선택의 원리를 다루며, 실행 한도와 예외 정책을 결합하는 구체적인 방법은 9장에서 다룹니다.</p>
+<p>선택한 패턴의 유효성은 단순한 대안과 비교해 확인합니다. 고정 순서 실행으로 처리할 수 있는 부분, 단일 모델 호출로 가능한 부분, 결과 평가 후 수정해야 하는 부분을 구분하고 각 경계에서 추가 호출이 실제로 필요한 이유를 기록합니다. 이렇게 하면 설계 패턴의 조합이 복잡성 자체를 목적으로 삼지 않게 됩니다.</p>
+<h3>트리아지와 반복 제어의 연결</h3>
+<p>트리아지(Triage)는 들어오는 업무를 확인해 우선순위와 적절한 처리 경로를 정하는 절차입니다. 분류 결과에 따라 담당자가 직접 판단할 업무, 자동으로 검사할 업무, 목표 기반 실행에 맡길 업무, 자료를 추가로 요청할 업무가 달라집니다. 루프의 유형이 아니라 업무를 실행 대상으로 선정하는 활동입니다. Anthropic의 루프 안내는 반복적으로 들어오는 버그 보고와 이슈 분류를 선제 대응형 활용 대상으로 다루며, OpenAI도 Codex의 자동화 도입 사례로 일일 이슈 트리아지와 CI 실패 요약을 소개했습니다. [<a href="../appendix/references.html#ref-14">14</a>, <a href="../appendix/references.html#ref-21">21</a>]</p>
+<p>트리아지를 설계할 때는 유입 자료의 식별자, 제목과 본문, 상태, 분류 라벨, 기존 업무와의 관련성 및 변경 시각을 확인하는 단계부터 정의합니다. 같은 이슈가 수정되었거나 이미 다른 업무와 중복된다면 그 관계를 기록합니다. 이후 긴급도, 영향 범위, 재현 가능성, 보안 및 권한 요구에 따라 처리 경로를 결정합니다. 정보가 부족한 경우에는 담당자에게 필요한 자료를 요청하고, 문제를 재현할 수 있는 경우에는 범위가 제한된 목표를 정의하여 수정 업무로 전달할 수 있습니다.</p>
+<p>실행 계층에는 트리아지 결과 전체를 그대로 넘기는 대신 수행할 일과 그 경계를 전달해야 합니다. 예를 들어 결함 이슈를 발견했을 때 수정 가능한 파일, 재현 절차, 통과해야 할 테스트, 보존할 기존 기능, PR 작성 여부와 승인 범위를 지정합니다. 단순 분류에는 저장소 수정 권한이 필요하지 않으며, 중요한 변경의 병합이나 배포는 별도의 승인으로 남겨 둡니다.</p>
+<p>신규 이슈를 주기적으로 조회하거나 지원되는 이벤트로 받아들이는 방식은 유입을 처리하는 제어이고, 개별 이슈를 수정해 검사를 통과시키는 것은 목표 기반 제어입니다. 상태를 기록하지 않으면 같은 이슈가 여러 회차에 반복 등록될 수 있으므로 이슈 식별자와 처리 상태를 안정적으로 연결해야 합니다. 제품이 지원하는 예약 및 이벤트 조건은 환경과 권한에 따라 확인합니다. [<a href="../appendix/references.html#ref-16">16</a>, <a href="../appendix/references.html#ref-17">17</a>, <a href="../appendix/references.html#ref-20">20</a>]</p>
+<p>단계별 통계도 분리합니다. 새로 관찰한 업무 수, 중복 제외 수, 담당자에게 이관한 수, 목표 조건을 충족한 수를 구분하면 단순히 실행 횟수를 늘린 것이 실제 처리 효율에 기여했는지 판단할 수 있습니다.</p>
+</section><script>(()=>{
+function metrics(c){const r=document.createRange();r.selectNodeContents(c);let rs=[...r.getClientRects()].filter(x=>x.width>0&&x.height>0);return {lines:new Set(rs.map(x=>Math.round(x.top/3))).size,overflow:c.scrollWidth>c.clientWidth+1};}
+function measure(c){const old=c.style.whiteSpace;c.style.whiteSpace='nowrap';const probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;width:max-content';probe.innerHTML=c.innerHTML;c.append(probe);const s=getComputedStyle(c),w=probe.getBoundingClientRect().width+parseFloat(s.paddingLeft)+parseFloat(s.paddingRight)+2;probe.remove();c.style.whiteSpace=old;return Math.ceil(w);}
+function layout(){window.tableLayoutEvidence=[];for(const t of document.querySelectorAll('table')){let caption=t.caption.textContent,rows=[...t.rows],n=rows[0].cells.length,total=t.parentElement.clientWidth;let old=t.querySelector('colgroup');if(old)old.remove();let group=document.createElement('colgroup');for(let i=0;i<n;i++)group.append(document.createElement('col'));t.insertBefore(group,t.tHead||t.tBodies[0]);t.style.tableLayout='fixed';t.style.width='100%';let short=/표 (10-3|11-1)\./.test(caption),cats=short?[...Array(n).keys()]:/표 6-2\./.test(caption)?[0,1]:[0];let mins=Array.from({length:n},(_,i)=>Math.max(...rows.map(r=>measure(r.cells[i]))));
+const set=widths=>{[...group.children].forEach((col,i)=>col.style.width=`${widths[i]/total*100}%`);};
+const result=()=>rows.flatMap(r=>[...r.cells].map((c,i)=>({col:i,cell:c.textContent,...metrics(c),width:Math.round(c.getBoundingClientRect().width)})));
+let equal=Array(n).fill(total/n),widths,mode,trial;set(equal);trial=result();const equalOK=short&&cats.every(i=>mins[i]<=equal[i]+1)&&!trial.some(x=>x.overflow||x.lines>1);if(equalOK){widths=equal;mode='equal';}else{let catSum=cats.reduce((a,i)=>a+mins[i],0);if(short&&catSum<=total){widths=mins.map(x=>x+(total-catSum)/n);mode='all-category-minimum';}else{let desc=[...Array(n).keys()].filter(i=>!cats.includes(i));let remaining=total-catSum;if(!desc.length||remaining<desc.length*36){widths=equal;mode='insufficient-width';}else{widths=mins.map((m,i)=>cats.includes(i)?m:remaining/desc.length);mode='category-minimum';set(widths);let best=result().reduce((s,x)=>s+x.lines+(x.overflow?100:0),0);let initial=best;if(desc.length===2){for(let f=.3;f<=.701;f+=.05){let cand=[...widths];cand[desc[0]]=remaining*f;cand[desc[1]]=remaining*(1-f);set(cand);let checks=result(),score=checks.reduce((s,x)=>s+x.lines+(x.overflow?100:0),0);if(score<best){best=score;widths=cand;mode='reallocated';}}}window.tableLayoutEvidence.push({caption,total,mins,cats,equalTrial:short?trial:null,initialLineScore:initial,finalLineScore:best,mode,widths});}}}
+set(widths);for(let i of cats)for(let row of rows)row.cells[i].style.whiteSpace='nowrap';let final=result();let entry=window.tableLayoutEvidence.find(x=>x.caption===caption);if(!entry){entry={caption,total,mins,cats,equalTrial:short?trial:null,mode,widths};window.tableLayoutEvidence.push(entry);}entry.final=final;entry.problems=final.filter(x=>x.overflow||cats.includes(x.col)&&x.lines>1||cats.includes(x.col)&&x.width+1<mins[x.col]);}
+}
+window.layoutBookTables=layout;document.fonts.ready.then(layout);window.addEventListener('resize',layout);
+})();
+</script></body></html>
