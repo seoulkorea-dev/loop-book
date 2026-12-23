@@ -16,11 +16,17 @@ def chapter(name):
         assert m,label
         cap=etree.Element('caption'); span=etree.SubElement(cap,'span',{'class':'table-number'});span.text=m[1];span.tail=' '+m[2].strip()
         t.insert(0,cap); par=t.getparent();before.getparent().remove(before)
-        wrapper=etree.Element('div',{'class':'table-wrap'});par.replace(t,wrapper);wrapper.append(t)
+        # Measured narrow-screen overflow: keep the first column on one line.
+        wide=m[1] in {'표 1-2.', '표 3-2.', '표 부록-3.'}
+        attrs={'class':'table-wrap table-wide' if wide else 'table-wrap'}
+        if wide: attrs.update({'tabindex':'0','aria-label':label})
+        wrapper=etree.Element('div',attrs);par.replace(t,wrapper)
+        if wide: etree.SubElement(wrapper,'div',{'class':'table-scroll-body'}).append(t)
+        else: wrapper.append(t)
     for img in doc.xpath('.//img'):
         file=src/img.get('src'); alt=img.get('alt'); m=re.fullmatch(r'(그림 \d+-\d+\.)(.*)',alt);assert m,alt
         img.set('src','data:image/svg+xml;base64,'+base64.b64encode(file.read_bytes()).decode()); img.set('alt', etree.parse(str(file)).getroot().get('aria-label',alt))
-        fig=etree.Element('figure'); par=img.getparent();par.getparent().replace(par,fig);fig.append(img)
+        fig=etree.Element('figure',{'tabindex':'0','aria-label':m[1]+' '+m[2].strip()}); par=img.getparent();par.getparent().replace(par,fig);fig.append(img)
         cap=etree.SubElement(fig,'figcaption');span=etree.SubElement(cap,'span',{'class':'figure-number'});span.text=m[1];span.tail=' '+m[2].strip()
     for node in doc.xpath('.//p'):
         # citations in text-only portions, using original renderer conventions
@@ -60,5 +66,12 @@ if __name__=='__main__':
         pat=rf'<section id="{name}">.*?</section>'
         base,n=re.subn(pat,lambda m:chapter(name),base,flags=re.S);assert n==1
     base=base.replace('3장 설명 보완본 / 저자 검토용','저자 검토용').replace('루프 엔지니어링 — 검수 수정본','루프 엔지니어링 — 저자 검토용')
+    # Approved subtitle and mobile-wide tables; desktop style is unchanged.
+    base=base.replace('<p>에이전트가 목표를 달성하게 만드는 설계</p>',
+                      '<p>AI 에이전트의 반복 실행과 통제·검증 실무 가이드</p>')
+    # Fixed layout only for the three measured mobile exceptions.
+    if '.table-wide .table-scroll-body{min-width:860px}' not in base:
+        base=base.replace('.table-wrap{overflow-x:auto}',
+                          '.table-wrap{overflow-x:auto}.table-wide .table-scroll-body{min-width:860px}')
     file.write_text(base,encoding='utf-8')
     print('Built all 16 manuscript sections.')

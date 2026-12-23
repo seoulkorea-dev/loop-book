@@ -30,4 +30,4 @@
 - G2: 2026-12-23 11장 56절 작성 완료 및 집필 Gateway 자체 확인. 원고 작성 커밋 `17b4f7678d62be8115a5e46a5843c783a72bc990`, G2 수정 및 근거는 [Gateway 기록 9절](review/GATEWAY_EXECUTION_FEEDBACK.md). G3~G6은 실행하지 않았다. 생성 HTML과 PDF는 갱신하지 않았다. 최종 분량은 미측정.
 
 - G3: 2026-12-23 실습 Python 독립 실행 범위 통과. 16/16 단위 테스트, 7개 CLI 경로, 20회 비교, 신청 양식 퇴행 재현 및 수정 검증. E-12 실제 제품 시험은 환경·권한 조건 미확정으로 미실행(문서 작성 예와 구분).
-- G4: 표 23개 구조/내용 대조 및 SVG 4개 렌더·수정·재검사, 로컬 통합 HTML 생성 확인. 실제 웹의 표 열 폭과 줄바꿈, 그림 매체 표시를 확인하지 못해 G4 종합 합격은 보류. 원격 생성 HTML 미갱신, G5/G6 및 PDF 미실행. [Gateway 실행 근거 10절](review/GATEWAY_EXECUTION_FEEDBACK.md).
+- G4: 2026-12-24 웹 검토 매체 및 독립 SVG 범위 통과. 표 23개·그림 4개를 실제 로컬 Chromium 기반 Qt WebEngine에서 1024px/390px로 실측. 모바일 셀 넘침 11건 수정 후 0건; 전체 페이지 넘침 0건, CSS 규격 불일치 0건. 화면 캡처 없이 렌더 DOM 실측 및 이전 SVG 육안 검사 근거 승계. 최신 HTML 및 생성기 반영. 지정 인쇄·최종 매체는 G6, G5/G6/PDF 미실행. [Gateway 실행 근거 10절](review/GATEWAY_EXECUTION_FEEDBACK.md).
