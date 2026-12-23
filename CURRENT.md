@@ -4,7 +4,7 @@
 
 - 기준 브랜치: `main`. 이번 반영 이전 HEAD: `51907f2abdc9d6effe40c12f4baeda86509ed6a1`.
 - 원고: `src/chapters/ch01.md`~`ch11.md`, `src/`의 저자 소개·시작하며·마치며·부록·참고 문헌. 통합 검토용 HTML: [draft/manuscript.html](draft/manuscript.html).
-- 도서 명세: `BOOK_SPEC.md` v0.9 기획 Gateway 자체 확인본. 이전 11장 57절에서 저자 요청으로 기존 1.1절을 제외해 11장 56절이며 목차 제목을 대조했다.
+- 도서 명세: `docs/BOOK_SPEC.md` v0.9 기획 Gateway 자체 확인본. 이전 11장 57절에서 저자 요청으로 기존 1.1절을 제외해 11장 56절이며 목차 제목을 대조했다.
 - 공통 가이드 대조 기준: book-kit `a1c71ac77cb88b0f7d46f35c930a5060c4733742`. 적용 승인 여부와 132개 규칙 최종 판정은 별도다.
 - 전체 Markdown과 코드가 포함된 라이브러리 수정본을 기준으로 원격 통합 원고를 갱신한다. 실습 코드, SVG와 빌드 스크립트를 함께 보존한다.
 
@@ -12,7 +12,7 @@
 
 - 경비 보고서는 퇴행 개념 설명에, 신청 양식 코드 수정은 테스트를 이용한 퇴행 재현에 사용한다.
 - 모의 루프 기존 단위 테스트 16개를 실행했다. 신청 양식 실습은 제출 검사 2/2 통과 시에도 기존 기능을 포함하면 2/3이며, 수정 후 3/3 통과함을 확인했다.
-- 전체 수정과 실행 근거는 [검수 기록](review/20261222-manuscript-review.md)에 기록했다. [12월 18일의 별도 1장 검수 기록](review/20261218-ch01-review.md)은 변경 이력이다.
+- 전체 수정과 실행 근거는 [검수 기록](docs/revision/20261222-manuscript-review.md)에 기록했다. [12월 18일의 별도 1장 검수 기록](docs/revision/20261218-ch01-review.md)은 변경 이력이다.
 
 ## 남은 검수
 
@@ -20,14 +20,14 @@
 
 ## 후속 반영
 
-- 2026-12-23 제목·부제 확정, 제품 활용서 집필 방향과 검토용 B5 10pt·최소 220쪽 목표를 기획 명세에 반영. 기존 1.1절 삭제와 번호 정리(커밋 `74354fdc5bf360198abc0fc20f4abe3f0674398f`). 생성 HTML과 PDF는 이번 수정에서 갱신하지 않았다. [Gateway 피드백](review/GATEWAY_EXECUTION_FEEDBACK.md)에서 변경 영향 및 남은 기획 조건을 관리한다.
+- 2026-12-23 제목·부제 확정, 제품 활용서 집필 방향과 검토용 B5 10pt·최소 220쪽 목표를 기획 명세에 반영. 기존 1.1절 삭제와 번호 정리(커밋 `74354fdc5bf360198abc0fc20f4abe3f0674398f`). 생성 HTML과 PDF는 이번 수정에서 갱신하지 않았다. [Gateway 피드백](docs/revision/GATEWAY_EXECUTION_FEEDBACK.md)에서 변경 영향 및 남은 기획 조건을 관리한다.
 
 - 3.4절의 중복 정의, 9장·그림 2-1·그림 9-1·부록의 종료 및 재개 용어, 11.5절의 검사 결과 해석을 수정했다.
-- [공통 가이드 132개 항목 검수표](review/20261222-132-rule-check.md)에 확인 근거와 남은 범위를 기록했다. 원전 전문, 웹 화면·인쇄 조판 및 최종 승인은 후속 범위다.
+- [공통 가이드 132개 항목 검수표](docs/revision/20261222-132-rule-check.md)에 확인 근거와 남은 범위를 기록했다. 원전 전문, 웹 화면·인쇄 조판 및 최종 승인은 후속 범위다.
 
-- G1: 2026-12-23 제품 활용서 집필 명세 v0.9 작성 후 기획 Gateway 자체 판정. G2는 전체 원고 집필 완료 후 실행하며 G3~G6은 이번 범위에서 제외한다. 상세 근거: [Gateway 기록](review/GATEWAY_EXECUTION_FEEDBACK.md).
+- G1: 2026-12-23 제품 활용서 집필 명세 v0.9 작성 후 기획 Gateway 자체 판정. G2는 전체 원고 집필 완료 후 실행하며 G3~G6은 이번 범위에서 제외한다. 상세 근거: [Gateway 기록](docs/revision/GATEWAY_EXECUTION_FEEDBACK.md).
 
-- G2: 2026-12-23 11장 56절 작성 완료 및 집필 Gateway 자체 확인. 원고 작성 커밋 `17b4f7678d62be8115a5e46a5843c783a72bc990`, G2 수정 및 근거는 [Gateway 기록 9절](review/GATEWAY_EXECUTION_FEEDBACK.md). G3~G6은 실행하지 않았다. 생성 HTML과 PDF는 갱신하지 않았다. 최종 분량은 미측정.
+- G2: 2026-12-23 11장 56절 작성 완료 및 집필 Gateway 자체 확인. 원고 작성 커밋 `17b4f7678d62be8115a5e46a5843c783a72bc990`, G2 수정 및 근거는 [Gateway 기록 9절](docs/revision/GATEWAY_EXECUTION_FEEDBACK.md). G3~G6은 실행하지 않았다. 생성 HTML과 PDF는 갱신하지 않았다. 최종 분량은 미측정.
 
 - G3: 2026-12-23 실습 Python 독립 실행 범위 통과. 16/16 단위 테스트, 7개 CLI 경로, 20회 비교, 신청 양식 퇴행 재현 및 수정 검증. E-12 실제 제품 시험은 환경·권한 조건 미확정으로 미실행(문서 작성 예와 구분).
-- G4: 2026-12-24 웹 검토 매체 및 독립 SVG 범위 통과. 표 23개·그림 4개를 실제 로컬 Chromium 기반 Qt WebEngine에서 1024px/390px로 실측. 모바일 셀 넘침 11건 수정 후 0건; 전체 페이지 넘침 0건, CSS 규격 불일치 0건. 화면 캡처 없이 렌더 DOM 실측 및 이전 SVG 육안 검사 근거 승계. 최신 HTML 및 생성기 반영. 지정 인쇄·최종 매체는 G6, G5/G6/PDF 미실행. [Gateway 실행 근거 10절](review/GATEWAY_EXECUTION_FEEDBACK.md).
+- G4: 2026-12-24 웹 검토 매체 및 독립 SVG 범위 통과. 표 23개·그림 4개를 실제 로컬 Chromium 기반 Qt WebEngine에서 1024px/390px로 실측. 모바일 셀 넘침 11건 수정 후 0건; 전체 페이지 넘침 0건, CSS 규격 불일치 0건. 화면 캡처 없이 렌더 DOM 실측 및 이전 SVG 육안 검사 근거 승계. 최신 HTML 및 생성기 반영. 지정 인쇄·최종 매체는 G6, G5/G6/PDF 미실행. [Gateway 실행 근거 10절](docs/revision/GATEWAY_EXECUTION_FEEDBACK.md).

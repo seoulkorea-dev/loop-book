@@ -1,1 +1,542 @@
-body{font-family:Pretendard,"Noto Sans CJK KR","Malgun Gothic",sans-serif;color:#2B2A26;background:#fff;line-height:1.8;max-width:860px;margin:0 auto;padding:32px 24px 80px;font-size:16px;overflow-wrap:break-word}header{padding:26px 0 32px}header h1{font-size:2.25rem;margin:0 0 8px}header p{margin:5px 0;color:#475569}nav{margin:28px 0;padding:18px 24px;background:#f5f7fa}nav ul{padding-left:22px}a{color:#036892}section{margin-top:64px;padding-top:24px}h1{font-size:1.8rem;line-height:1.4}h2{font-size:1.28rem;margin-top:32px;line-height:1.5}p{margin:14px 0}table{border:0;border-top:2px solid #738B96;border-collapse:collapse;width:100%;margin:18px 0;font-size:.94rem;color:#2B2A26;table-layout:auto}caption{caption-side:top;text-align:left;font-weight:700;padding-bottom:.6em;color:#2B2A26}.table-number{color:#036892;font-weight:700}th,td{border:0;border-bottom:1px solid #D6DCE0;padding:8px 12px;text-align:left;vertical-align:top;background:#fff;overflow-wrap:anywhere}th{background:#EFF5F7;color:#244555;font-weight:700}td:first-child{font-weight:700;white-space:nowrap}th:first-child{white-space:nowrap}pre{padding:15px;overflow:auto;background:#f1f5f9;font-size:.88rem;line-height:1.6}code{font-family:Consolas,"Noto Sans Mono CJK KR",monospace}figure{margin:24px 0;text-align:center}img{max-width:100%;height:auto;display:block;margin:auto}figcaption{font-size:.9rem;color:#2B2A26;font-weight:700;margin-top:8px}.figure-number{color:#036892}li{overflow-wrap:anywhere}@media(max-width:600px){body{padding:20px 14px}table{font-size:.94rem}.table-wrap{overflow-x:auto}.table-wide .table-scroll-body{min-width:860px}th,td{padding:8px 12px}figure{margin-inline:0;overflow-x:auto}figure img{min-width:560px;max-width:100%}}@media print{body{font-size:10.5pt;max-width:none}section{break-before:page}nav{break-after:page}figure{break-inside:avoid}thead{display:table-header-group}tr{break-inside:avoid}caption{break-after:avoid}}
+/* 생성형 AI 실전 가이드: 공통 스타일 (아이보리 단일 테마, 시스템 다크 모드 미적용) */
+
+@font-face { font-family: "Pretendard"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 600; font-style: normal; font-display: swap; src: url("fonts/Pretendard-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-style: normal; font-display: swap; src: url("fonts/Pretendard-Bold.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light;
+  --paper: #FFFFFF;
+  --panel: #F8F8F6;
+  --ink: #2B2A26;
+  --muted: #625D52;
+  --rule: #EAEAE6;
+  --link: #0284c7;
+  --link-hover: #075985;
+  --accent: #0284c7;
+  --focus: #2f6fd0;
+  --nav-gray: #6e6e6e;
+  --nav-gray-dark: #3f3f3f;
+  --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+          "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper); scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 20px;
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+a { color: var(--link); text-underline-offset: 0.18em; }
+a:hover { color: var(--link-hover); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: 0.4rem 0.8rem; z-index: 10; }
+
+/* 상단 막대 */
+.topbar {
+  position: sticky; top: 0; z-index: 5;
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 0.7rem 1.5rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+  font-size: 17px;
+}
+.topbar .brand { font-weight: 700; color: var(--ink); text-decoration: none; }
+.topbar a { white-space: nowrap; }
+.topbar .spacer { flex: 1; }
+.topbar a.navlink { display: none; }
+
+/* 3단 레이아웃: 전체 목차, 본문, 페이지 목차 */
+.layout {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 46rem) 14rem;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 0 1.5rem;
+}
+
+.sidenav, .pagetoc {
+  position: sticky; top: 4.2rem;
+  align-self: start;
+  max-height: calc(100vh - 5rem);
+  overflow-y: auto;
+  padding: 2rem 0 3rem;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.sidenav h2, .pagetoc h2 { font-size: 16px; margin: 0 0 0.6rem; padding: 0; border: 0; color: var(--muted); font-weight: 600; }
+.sidenav ul, .pagetoc ol { list-style: none; margin: 0; padding: 0; }
+.sidenav li { margin: 0.18rem 0; }
+.sidenav .group { margin-top: 1.1rem; font-weight: 700; color: var(--ink); }
+.sidenav .group a { color: var(--ink); text-decoration: none; }
+/* 목차 색: 회색 */
+.sidenav a, .pagetoc a { color: var(--nav-gray); text-decoration: none; }
+.sidenav a:hover, .pagetoc a:hover { color: var(--ink); text-decoration: underline; }
+.sidenav .group { color: var(--nav-gray-dark); }
+.sidenav .group a { color: var(--nav-gray-dark); }
+/* 목차 항목: 선택 상태는 배경과 글자 굵기로 표시하며 세로 강조선을 사용하지 않음 */
+.sidenav li > a { display: block; padding: 0.1rem 0.5rem; border-left: 0; }
+.sidenav a[aria-current="page"] { font-weight: 700; color: var(--ink); background: var(--panel); border-left: 0; }
+.sidenav .nav-num, .sidenav .nav-title { display: block; }
+.sidenav .nav-num { font-size: 0.85em; }
+.pagetoc li { margin: 0.3rem 0; }
+.pagetoc a { color: var(--muted); text-decoration: none; }
+.pagetoc a:hover { color: var(--link); }
+
+main { padding: 2.2rem 0 4rem; min-width: 0; }
+
+/* 제목 크기: 본문 20px, h1 40px, h2 30px, h3 25px */
+h1 { margin: 0 0 1.25rem; }
+h1 .h-num { display: block; font-size: 15px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--link); margin-bottom: 1.25rem; }
+h1 .h-title { display: block; font-size: 40px; font-weight: 700; line-height: 1.22; letter-spacing: -0.01em; word-break: keep-all; }
+h2 { font-size: 30px; line-height: 1.35; margin: 3rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+h3 { font-size: 25px; line-height: 1.4; margin: 2rem 0 0.7rem; }
+h1 + .lead { margin-top: 0; }
+.lead { font-size: 22px; color: var(--muted); }
+/* 장 틀(D-104): h1 아래 주장 한 줄, 장 끝 원칙 한 문장 */
+.claim { font-size: 23px; font-weight: 700; line-height: 1.5; margin: 0 0 1.1rem; word-break: keep-all; }
+h1 + .claim { margin-top: 0; }
+p.principle { background: var(--panel); border-left: 0; padding: 0.9rem 1.2rem; font-weight: 700; }
+.eyebrow-part { color: var(--muted); font-size: 17px; margin: 0 0 0.3rem; }
+
+p, ul, ol, dl { margin: 0 0 1.1rem; }
+li { margin: 0.3rem 0; }
+td > ol.levels { margin: 0; padding-left: 1.4rem; }
+
+ul.summary {
+  background: var(--panel);
+  padding: 0.9rem 1.2rem 0.9rem 2.4rem;
+}
+
+dl.defs dt { font-weight: 700; margin-top: 0.9rem; }
+dl.defs dd { margin: 0.2rem 0 0 1.2rem; }
+
+/* 표: 18px */
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 18px; line-height: 1.6; }
+th, td { border: 1px solid var(--rule); padding: 0.55rem 0.75rem; text-align: left; vertical-align: top; }
+thead th { background: var(--panel); }
+
+/* 주소(URL)가 든 표: 긴 주소를 칸 폭에서 줄바꿈 */
+table.wrap-url td { overflow-wrap: anywhere; }
+/* 표 열 폭 비율 (colgroup) */
+col.w20 { width: 20%; }
+col.w25 { width: 25%; }
+col.w30 { width: 30%; }
+col.w35 { width: 35%; }
+col.w40 { width: 40%; }
+col.w45 { width: 45%; }
+col.w50 { width: 50%; }
+col.w55 { width: 55%; }
+col.w60 { width: 60%; }
+col.w65 { width: 65%; }
+col.w70 { width: 70%; }
+col.w75 { width: 75%; }
+col.w80 { width: 80%; }
+col.w85 { width: 85%; }
+col.w90 { width: 90%; }
+
+figure.fig { margin: 1.6rem 0; }
+figure.fig figcaption { font-size: 17px; color: var(--muted); margin-top: 0.5rem; }
+figure.fig figcaption b { color: var(--ink); }
+
+/* 고정폭 글꼴에 없는 한글은 Pretendard로 표시 */
+pre, code { font-family: "D2Coding", Consolas, "SFMono-Regular", "Pretendard", monospace; }
+code { background: var(--panel); padding: 0.05em 0.3em; border-radius: 3px; font-size: 0.9em; }
+pre {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 1rem 1.1rem;
+  overflow-x: auto;
+  font-size: 17px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+pre code { background: none; padding: 0; }
+
+aside.footnote {
+  border: 1px dashed var(--rule);
+  background: var(--panel);
+  padding: 0.8rem 1.1rem;
+  margin: 1.2rem 0;
+  font-size: 18px;
+}
+aside.footnote h4 { margin: 0 0 0.3rem; font-size: 18px; }
+
+
+/* 홈: 빠른 탐색 */
+.quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; list-style: none; padding: 0; }
+.quick li { margin: 0; padding: 1rem 1.1rem; border: 1px solid var(--rule); background: var(--panel); }
+.quick b { display: block; }
+.quick span { display: block; color: var(--muted); font-size: 18px; }
+
+.soon { color: var(--muted); }
+
+.tags { font-size: 17px; color: var(--muted); margin-top: 2.5rem; }
+.tags a { margin-right: 0.6rem; }
+
+.pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); font-size: 18px; }
+.pager a { text-decoration: none; }
+.pager small { display: block; color: var(--muted); font-size: 15px; }
+.pager .next { text-align: right; margin-left: auto; }
+
+.site-foot { margin-top: 2.5rem; font-size: 15px; color: var(--muted); }
+
+@media (max-width: 1280px) {
+  .layout { grid-template-columns: 16rem minmax(0, 46rem); }
+  .pagetoc { display: none; }
+}
+
+@media (max-width: 900px) {
+  body { font-size: 18px; }
+  h1 .h-num { font-size: 13px; margin-bottom: 0.9rem; }
+  h1 .h-title { font-size: 28px; }
+  h2 { font-size: 26px; }
+  h3 { font-size: 22px; }
+  .layout { grid-template-columns: minmax(0, 1fr); padding: 0 1rem; gap: 0; }
+  main { order: 1; }
+  .sidenav { order: 2; position: static; max-height: none; border-top: 1px solid var(--rule); }
+  .topbar { gap: 0.9rem; padding: 0.6rem 1rem; font-size: 15px; }
+  .topbar a.navlink { display: inline; }
+  .topbar .brand { white-space: normal; min-width: 0; }
+  .quick { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  .topbar, .sidenav, .pagetoc, .pager { display: none; }
+  .layout { display: block; }
+}
+
+/* 인라인 SVG 그림 */
+.diagram .svg-wrap { overflow-x: auto; background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 0.75rem; }
+.diagram svg { display: block; width: 100%; min-width: 560px; height: auto; }
+
+/* 캡션 설명: 개조식 */
+figcaption ul.capnote { margin: 0.25rem 0 0; padding-left: 1.1rem; }
+figcaption ul.capnote li { margin: 0.1rem 0; }
+/* 표지 부제 */
+.subtitle { margin: -0.4rem 0 1.4rem; font-size: 1.15rem; color: var(--muted); font-weight: 600; }
+/* 부록 머리의 한 줄 안내 상자(요점 상자와 구분) */
+.tip { margin: 0 0 1.6rem; padding: 0.6rem 0.9rem; background: var(--panel); border-left: 0; border-radius: 4px; color: var(--ink); }
+
+/* 문단 아래 각주(D-123) */
+sup.fnref { font-size: 0.7em; line-height: 0; margin-left: 1px; color: var(--muted, #625D52); }
+ol.fn { margin: -0.4rem 0 1.1rem; padding: 0.35rem 0 0 1.4rem; border-top: 1px solid #EAEAE6; font-size: 0.82em; line-height: 1.55; color: var(--muted, #625D52); }
+ol.fn li { margin: 0.1rem 0; word-break: keep-all; }
+@media (max-width: 600px) { ol.fn { font-size: 0.86em; padding-left: 1.2rem; } }
+
+/* 버전 주석(STYLE 5절): 각주와 구분되는 상자. 장 정비 전 aside.footnote와 같은 모양 */
+aside.version-note { margin: 1rem 0; padding: 0.7rem 0.9rem; border-left: 0; background: #F8F8F6; font-size: 0.92em; }
+/* 인용 번호와 참고 문헌(D-131) */
+sup.cite { font-size: 0.7em; line-height: 0; margin-left: 1px; }
+sup.cite a { text-decoration: none; }
+ol.bib { padding-left: 2rem; line-height: 1.6; }
+ol.bib li { margin: 0.35rem 0; word-break: keep-all; overflow-wrap: anywhere; }
+ol.bib li:target { background: #e0f2fe; }
+
+
+/* 시작하며 쪽 책 표지(2026-10-04, Stitch 시안 2차): 512x686 비율, 어두운 바탕과 주황 강조, 외부 글꼴과 외부 이미지 없음 */
+.book-cover { width: 100%; max-width: 512px; margin: 0 0 2.5rem; background: #FFFFFF; color: #2B2A26; border: 1px solid #EAEAE6; display: flex; flex-direction: column; overflow: hidden; }
+
+.book-cover-art { display: block; width: 100%; height: auto; flex-shrink: 0; }
+
+.book-cover-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: 12px 36px 24px; }
+
+.book-cover-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 12px; }
+
+.book-cover-kicker, .book-cover-series, .book-cover-edition { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; text-transform: uppercase; }
+
+.book-cover-kicker { letter-spacing: 0.2em; font-weight: 600; color: #0284c7; }
+
+.book-cover-series { letter-spacing: 0.2em; color: #625D52; white-space: nowrap; }
+
+.book-cover h1 { margin: 0 0 10px; }
+
+.book-cover h1 .h-title { font-size: 38px; font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; color: #2B2A26; }
+
+.book-cover-accent, .book-cover-line { display: block; }
+
+.book-cover-accent { color: #0284c7; }
+
+.book-cover-line:first-of-type { margin-top: 4px; }
+
+.book-cover-sub { margin: 12px 0 0; padding-right: 8px; font-size: 15px; font-weight: 400; line-height: 1.375; color: #625D52; }
+
+.book-cover-edition { font-family: var(--font); margin: 0; padding-top: 14px; border-top: 1px solid #EAEAE6; letter-spacing: 0.05em; color: #625D52; }
+
+.book-cover-band { display: block; width: 100%; height: 28px; flex-shrink: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 900px) { .book-cover-body { padding: 10px 22px 18px; } .book-cover-kicker, .book-cover-series { font-size: 10px; letter-spacing: 0.1em; } .book-cover-meta { gap: 0.5rem; } .book-cover h1 .h-title { font-size: 30px; } .book-cover-sub { font-size: 14px; } }
+
+/* 장별 간지: 사용자 제공 올리브 그레이 참고 디자인, B5 비율 */
+.chapter-divider { box-sizing:border-box; display:block; position:relative; width:100%; max-width:182mm; aspect-ratio:182/257; min-height:0; margin:0 auto 3rem; padding:1.72%; border:0; background:#fff; container-type:inline-size; }
+.chapter-divider-panel { position:relative; width:100%; height:100%; background-color:#666953; background-image:url("chapter-divider-texture.svg"); background-size:160px 160px; color:#f6f3e7; font-family:var(--font); text-align:center; }
+.chapter-divider .chapter-divider-number { position:absolute; top:9.4%; left:0; width:100%; display:flex; align-items:center; flex-direction:column; gap:2.2cqw; margin:0; color:#f6f3e7; }
+.chapter-divider .chapter-divider-number span { display:block; width:1.2cqw; height:1.2cqw; background:#0c0e0a; }
+.chapter-divider .chapter-divider-number p { font-family:inherit; font-size:2.8cqw; font-weight:400; letter-spacing:.12em; line-height:1.5; margin:0; }
+.chapter-divider .chapter-divider-heading { box-sizing:border-box; position:absolute; top:36.6%; left:12.35%; right:12.35%; padding:3.8cqw 1cqw 4.2cqw; border-top:.49cqw solid #0c0e0a; border-bottom:.49cqw solid #0c0e0a; }
+.chapter-divider .chapter-divider-title { color:#f6f3e7; font-family:inherit; font-size:5.55cqw; font-weight:400; line-height:1.38; letter-spacing:-.04em; word-break:keep-all; overflow-wrap:break-word; margin:0 0 1.5cqw; }
+.chapter-divider .chapter-divider-subtitle { color:#d2d0c0; font-family:inherit; font-size:3.55cqw; font-weight:400; line-height:1.45; letter-spacing:-.035em; word-break:keep-all; overflow-wrap:break-word; margin:0; }
+.diagram .svg-wrap { background:#FFFFFF; }
+@media print {
+  .chapter-divider { break-before:page; break-after:page; page-break-after:always; width:100%; max-width:none; aspect-ratio:182/257; min-height:0; margin:0; padding:1.72%; border:0; background:#fff; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .chapter-divider-panel { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .diagram svg { min-width:0; max-width:100%; }
+}
+
+/* Print-oriented inline cross-references; retain web navigation. */
+a.book-ref, a.book-ref:hover, a.book-ref:visited { color: inherit; text-decoration: none; }
+
+
+/* Approved navy divider style: all ten chapters, 2026-12-01 */
+.chapter-divider .chapter-divider-panel {
+  background-color:#182330;
+  background-image:url("chapter-divider-texture.svg"), radial-gradient(ellipse at 50% 44%, #23303d 0%, #182330 62%, #141d29 100%);
+  background-size:160px 160px, 100% 100%;
+  background-blend-mode:soft-light, normal;
+}
+.chapter-divider .chapter-divider-number { top:12%; gap:1.65cqw; color:#e5e3da; }
+.chapter-divider .chapter-divider-number span { width:.85cqw; height:.85cqw; background:#8d9ca8; }
+.chapter-divider .chapter-divider-heading { border-top:.35cqw solid #8d9ca8; border-bottom:.35cqw solid #8d9ca8; }
+.chapter-divider .chapter-divider-title { color:#e5e3da; font-weight:700; }
+.chapter-divider .chapter-divider-subtitle { color:#bac4cc; }
+
+/* Chapter title hierarchy: separate title, subtitle and optional detail. */
+h1 .h-subtitle { display:block; font-size:24px; font-weight:500; line-height:1.45; margin-top:.6rem; letter-spacing:-.015em; word-break:keep-all; }
+h1 .h-detail { display:block; font-size:18px; font-weight:400; line-height:1.5; margin-top:.3rem; word-break:keep-all; }
+.sidenav .nav-subtitle { display:block; font-size:.82em; font-weight:400; line-height:1.45; word-break:keep-all; }
+.toc-subtitle { display:block; font-size:.88em; font-weight:400; line-height:1.45; word-break:keep-all; }
+.chapter-divider .chapter-divider-detail { color:#bac4cc; font-family:inherit; font-size:2.65cqw; font-weight:400; line-height:1.5; margin:1.25cqw 0 0; word-break:keep-all; overflow-wrap:break-word; }
+@media (max-width:900px) { h1 .h-subtitle { font-size:20px; } h1 .h-detail { font-size:16px; } }
+@media print { h1 .h-subtitle { font-size:15pt; } h1 .h-detail { font-size:11pt; } }
+
+/* B5 figure proof: fit the vector and keep caption together. */
+@media print {
+  figure.fig.diagram { break-inside: avoid; page-break-inside: avoid; max-width: 100%; }
+  figure.fig.diagram .svg-wrap { box-sizing: border-box; width: 100%; max-width: 100%; overflow: visible; padding: 0; border: 0; border-radius: 0; }
+  figure.fig.diagram .svg-wrap > svg { display: block; width: 100%; min-width: 0; max-width: 100%; height: auto; }
+  figure.fig.diagram figcaption { break-before: avoid; page-break-before: avoid; }
+}
+
+/* Guide-approved table and caption style: number, heading, table, note. */
+figure.fig figcaption .caption-number { color: #036892; font-weight: 700; }
+figure.fig figcaption .caption-title { color: #2B2A26; font-weight: 400; }
+figure.fig[id^="tbl-"] > figcaption.table-title { margin: 0; padding-bottom: .6em; text-align: left; color: #2B2A26; font-weight: 700; }
+figure.fig[id^="tbl-"] > figcaption.table-title .caption-title { font-weight: 700; }
+figure.fig[id^="tbl-"] table { width: 100%; table-layout: fixed; border-collapse: collapse; border: 0; border-top: 2px solid #738B96; background: #FFFFFF; color: #2B2A26; }
+figure.fig[id^="tbl-"] :is(th, td) { border: 0; border-bottom: 1px solid #D6DCE0; padding: 8px 12px; text-align: left; vertical-align: top; color: #2B2A26; background: #FFFFFF; font-weight: 400; overflow-wrap: anywhere; }
+figure.fig[id^="tbl-"] thead th { background: #EFF5F7; color: #244555; font-weight: 700; }
+figure.fig[id^="tbl-"] tbody td { background: #FFFFFF; color: #2B2A26; }
+/* The current numbered tables have no merged cells. Keep the first logical
+   column bold even when the output engine does not execute JavaScript. */
+figure.fig[id^="tbl-"] tbody tr > :first-child,
+figure.fig[id^="tbl-"] .first-col { font-weight: 700; }
+figure.fig[id^="tbl-"] .item-cell { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+figure.fig[id^="tbl-"] .table-note { color: #55534F; font-size: 17px; }
+figure.fig[id^="tbl-"] .table-note .capnote { margin: .25rem 0 0; padding-left: 1.1rem; }
+figure.fig[id^="tbl-"] .table-note .capnote li { margin: .1rem 0; }
+@media print {
+  figure.fig[id^="tbl-"] :is(th, td) { padding: .45em .35em; }
+  figure.fig[id^="tbl-"] .table-wrap { overflow: visible; }
+  figure.fig[id^="tbl-"] .table-title { break-after: avoid; page-break-after: avoid; }
+  figure.fig[id^="tbl-"] thead { display: table-header-group; break-after: avoid; page-break-after: avoid; }
+  figure.fig[id^="tbl-"] tr { break-inside: avoid; page-break-inside: avoid; }
+  figure.fig[id^="tbl-"] tbody tr:last-child, figure.fig[id^="tbl-"] .table-wrap:has(+ .table-note) { break-after: avoid; page-break-after: avoid; }
+  figure.fig[id^="tbl-"] .table-note { break-before: avoid; page-break-before: avoid; break-inside: avoid; }
+  figure.fig[id^="tbl-"] thead th, figure.fig[id^="tbl-"] tbody td { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+/* Print fallback: measured Pretendard 9pt item widths (including existing
+   0.35em padding on each side and 1pt clearance). The remaining columns
+   keep the fixed-layout equal share; browser colgroup measurements take precedence. */
+@media print {
+  figure.fig[id^="tbl-"] tr > :first-child,
+  figure.fig:is(#tbl-1-5, #tbl-1-7, #tbl-2-6, #tbl-10-1) tr > :nth-child(2) {
+    white-space: nowrap; overflow-wrap: normal; word-break: normal;
+  }
+  figure#tbl-1-1 thead tr:first-child > :nth-child(1) { width: 59pt; }
+  figure#tbl-1-2 thead tr:first-child > :nth-child(1) { width: 59pt; }
+  figure#tbl-1-3 thead tr:first-child > :nth-child(1) { width: 84pt; }
+  figure#tbl-1-4 thead tr:first-child > :nth-child(1) { width: 98pt; }
+  figure#tbl-1-5 thead tr:first-child > :nth-child(1) { width: 41pt; }
+  figure#tbl-1-5 thead tr:first-child > :nth-child(2) { width: 49pt; }
+  figure#tbl-1-6 thead tr:first-child > :nth-child(1) { width: 59pt; }
+  figure#tbl-1-7 thead tr:first-child > :nth-child(1) { width: 76pt; }
+  figure#tbl-1-7 thead tr:first-child > :nth-child(2) { width: 73pt; }
+  figure#tbl-1-8 thead tr:first-child > :nth-child(1) { width: 57pt; }
+  figure#tbl-1-9 thead tr:first-child > :nth-child(1) { width: 114pt; }
+  figure#tbl-2-1 thead tr:first-child > :nth-child(1) { width: 41pt; }
+  figure#tbl-2-2 thead tr:first-child > :nth-child(1) { width: 41pt; }
+  figure#tbl-2-3 thead tr:first-child > :nth-child(1) { width: 59pt; }
+  figure#tbl-2-4 thead tr:first-child > :nth-child(1) { width: 23pt; }
+  figure#tbl-2-5 thead tr:first-child > :nth-child(1) { width: 41pt; }
+  figure#tbl-2-6 thead tr:first-child > :nth-child(1) { width: 41pt; }
+  figure#tbl-2-6 thead tr:first-child > :nth-child(2) { width: 92pt; }
+  figure#tbl-2-7 thead tr:first-child > :nth-child(1) { width: 59pt; }
+  figure#tbl-3-1 thead tr:first-child > :nth-child(1) { width: 41pt; }
+  figure#tbl-3-2 thead tr:first-child > :nth-child(1) { width: 61pt; }
+  figure#tbl-3-3 thead tr:first-child > :nth-child(1) { width: 23pt; }
+  figure#tbl-3-4 thead tr:first-child > :nth-child(1) { width: 41pt; }
+  figure#tbl-3-5 thead tr:first-child > :nth-child(1) { width: 59pt; }
+  figure#tbl-3-6 thead tr:first-child > :nth-child(1) { width: 49pt; }
+  figure#tbl-4-1 thead tr:first-child > :nth-child(1) { width: 41pt; }
+  figure#tbl-4-2 thead tr:first-child > :nth-child(1) { width: 51pt; }
+  figure#tbl-4-3 thead tr:first-child > :nth-child(1) { width: 51pt; }
+  figure#tbl-4-4 thead tr:first-child > :nth-child(1) { width: 59pt; }
+  figure#tbl-5-1 thead tr:first-child > :nth-child(1) { width: 76pt; }
+  figure#tbl-5-2 thead tr:first-child > :nth-child(1) { width: 59pt; }
+  figure#tbl-5-3 thead tr:first-child > :nth-child(1) { width: 59pt; }
+  figure#tbl-5-4 thead tr:first-child > :nth-child(1) { width: 57pt; }
+  figure#tbl-5-5 thead tr:first-child > :nth-child(1) { width: 132pt; }
+  figure#tbl-5-6 thead tr:first-child > :nth-child(1) { width: 66pt; }
+  figure#tbl-5-7 thead tr:first-child > :nth-child(1) { width: 59pt; }
+  figure#tbl-5-8 thead tr:first-child > :nth-child(1) { width: 66pt; }
+  figure#tbl-6-1 thead tr:first-child > :nth-child(1) { width: 66pt; }
+  figure#tbl-6-2 thead tr:first-child > :nth-child(1) { width: 68pt; }
+  figure#tbl-6-3 thead tr:first-child > :nth-child(1) { width: 82pt; }
+  figure#tbl-6-4 thead tr:first-child > :nth-child(1) { width: 49pt; }
+  figure#tbl-6-5 thead tr:first-child > :nth-child(1) { width: 114pt; }
+  figure#tbl-6-6 thead tr:first-child > :nth-child(1) { width: 66pt; }
+  figure#tbl-6-7 thead tr:first-child > :nth-child(1) { width: 66pt; }
+  figure#tbl-6-8 thead tr:first-child > :nth-child(1) { width: 66pt; }
+  figure#tbl-7-1 thead tr:first-child > :nth-child(1) { width: 76pt; }
+  figure#tbl-7-2 thead tr:first-child > :nth-child(1) { width: 66pt; }
+  figure#tbl-7-3 thead tr:first-child > :nth-child(1) { width: 49pt; }
+  figure#tbl-7-4 thead tr:first-child > :nth-child(1) { width: 92pt; }
+  figure#tbl-7-5 thead tr:first-child > :nth-child(1) { width: 66pt; }
+  figure#tbl-7-6 thead tr:first-child > :nth-child(1) { width: 66pt; }
+  figure#tbl-7-7 thead tr:first-child > :nth-child(1) { width: 61pt; }
+  figure#tbl-8-1 thead tr:first-child > :nth-child(1) { width: 57pt; }
+  figure#tbl-8-2 thead tr:first-child > :nth-child(1) { width: 41pt; }
+  figure#tbl-8-3 thead tr:first-child > :nth-child(1) { width: 71pt; }
+  figure#tbl-8-4 thead tr:first-child > :nth-child(1) { width: 66pt; }
+  figure#tbl-8-5 thead tr:first-child > :nth-child(1) { width: 41pt; }
+  figure#tbl-8-6 thead tr:first-child > :nth-child(1) { width: 41pt; }
+  figure#tbl-9-1 thead tr:first-child > :nth-child(1) { width: 57pt; }
+  figure#tbl-9-2 thead tr:first-child > :nth-child(1) { width: 41pt; }
+  figure#tbl-9-3 thead tr:first-child > :nth-child(1) { width: 59pt; }
+  figure#tbl-9-4 thead tr:first-child > :nth-child(1) { width: 63pt; }
+  figure#tbl-9-5 thead tr:first-child > :nth-child(1) { width: 66pt; }
+  figure#tbl-9-6 thead tr:first-child > :nth-child(1) { width: 81pt; }
+  figure#tbl-9-7 thead tr:first-child > :nth-child(1) { width: 59pt; }
+  figure#tbl-10-1 thead tr:first-child > :nth-child(1) { width: 66pt; }
+  figure#tbl-10-1 thead tr:first-child > :nth-child(2) { width: 41pt; }
+  figure#tbl-10-2 thead tr:first-child > :nth-child(1) { width: 122pt; }
+  figure#tbl-10-3 thead tr:first-child > :nth-child(1) { width: 103pt; }
+  figure#tbl-10-4 thead tr:first-child > :nth-child(1) { width: 121pt; }
+  figure#tbl-10-5 thead tr:first-child > :nth-child(1) { width: 59pt; }
+}
+
+/* Keep only reviewed short sentence openings together; no forced breaks. */
+.sentence-lead { white-space: nowrap; }
+
+/* Distinguish prompts from recorded, expected and illustrative results. */
+.example-label { color: #000; font-weight: 700; margin: 1rem 0 0.35rem; }
+.example-label + pre { margin-top: 0; }
+pre.prompt-input { background: #f7f7f7; border: 1px solid #d1d5db; }
+@media print {
+  .example-label { color: #000; break-after: avoid; }
+  pre.prompt-input { font-size: 9pt; }
+}
+
+/* Review proof typography: apply author-approved 10pt body size.
+   Final publisher margins and binding are determined separately. */
+@media print {
+  body { font-size: 10pt; line-height: 17pt; }
+  article .lead, article .claim { font-size: 10pt; line-height: 17pt; }
+  article h2, article h3 { font-size: 12pt; }
+  article table { font-size: 9pt; }
+  article pre { font-size: 8.5pt; }
+  article pre code { font-size: inherit; }
+  article pre.prompt-input { font-size: 9pt; }
+  article .example-label { font-size: 10pt; }
+  article figure.fig figcaption, article figure.fig[id^="tbl-"] .table-note { font-size: 9pt; }
+}
+
+/* Keep section openings and copyable short inputs with their labels in print. */
+@media print {
+  article h2, article h3 { break-after: avoid; page-break-after: avoid; }
+  article pre.prompt-input, article .example-label + pre, article pre.keep-together { break-inside: avoid; page-break-inside: avoid; }
+}
+
+/* Print the book content, not web-only navigation; preserve whole question lists. */
+@media print {
+  .site-foot { display: none !important; }
+  article #principle ~ ol { break-inside: avoid; page-break-inside: avoid; }
+  article ol.bib li { break-inside: avoid; page-break-inside: avoid; }
+  article ol.bib a[href^="http"]::after { content: " (" attr(href) ")"; font-weight: 400; color: #2B2A26; overflow-wrap: anywhere; }
+}
+
+/* Remove web-only trailing main spacing from paginated proof. */
+@media print { main { padding-bottom: 0 !important; } }
+
+
+/* B5 proof: eliminate question-only closing pages in Chapters 4, 5, 9 and 10.
+   Keep the approved type sizes, line height, content, and web layout. */
+@media print {
+  body:has(.sidenav a[aria-current="page"]:is([href$="/ch04.html"], [href$="/ch05.html"], [href$="/ch09.html"], [href$="/ch10.html"])) article {
+    & h2#principle { margin-top: 1rem; padding-top: .4rem; margin-bottom: .5rem; }
+    & #principle ~ p { margin-bottom: .5rem; }
+    & #principle ~ p.principle { padding-block: .4rem; }
+    & #principle ~ ol { margin-bottom: 0; }
+    & #principle ~ ol > li { margin: .1rem 0; }
+  }
+}
+
+/* Keep the closing principle and questions together in the B5 proof of Chapters 6, 8 and 10. */
+@media print {
+  body:has(.sidenav a[aria-current="page"]:is([href$="/ch06.html"], [href$="/ch08.html"], [href$="/ch10.html"])) article {
+    & #principle + p.principle, & #principle + p.principle + p { break-after: avoid; page-break-after: avoid; }
+  }
+}
+
+/* Author-approved 2026-12-19 B5 print divider. Keep the web design unchanged. */
+@media print {
+  .chapter-divider .chapter-divider-panel { background:#E6E6E6; background-image:none; color:#000; }
+  .chapter-divider .chapter-divider-number, .chapter-divider .chapter-divider-title, .chapter-divider .chapter-divider-subtitle, .chapter-divider .chapter-divider-detail { color:#000; }
+  .chapter-divider .chapter-divider-number span { background:#777; }
+  .chapter-divider .chapter-divider-heading { border-color:#888; }
+}
+
+/* 2026-12-22 print proof: use measured, table-specific proportions. Web layout is unchanged. */
+@media print {
+  figure.fig:is(#tbl-3-2, #tbl-3-3, #tbl-3-4, #tbl-6-4, #tbl-6-5, #tbl-6-8) { break-inside: avoid; page-break-inside: avoid; }
+  figure.fig:is(#tbl-3-2, #tbl-3-3, #tbl-3-4, #tbl-6-4, #tbl-6-5, #tbl-6-8) tbody td { white-space: normal; overflow-wrap: break-word; word-break: keep-all; }
+  figure.fig:is(#tbl-3-2, #tbl-3-3, #tbl-3-4) :is(th, td) { padding: 2.6pt 3.5pt; line-height: 13.5pt; }
+  figure.fig:is(#tbl-6-5, #tbl-6-8) :is(th, td) { padding: 3.25pt 3.5pt; line-height: 14pt; }
+  figure#tbl-3-2 colgroup col:nth-child(1), figure#tbl-3-2 thead tr:first-child > :nth-child(1) { width: 15.5% !important; }
+  figure#tbl-3-2 colgroup col:nth-child(2), figure#tbl-3-2 thead tr:first-child > :nth-child(2) { width: 34% !important; }
+  figure#tbl-3-2 colgroup col:nth-child(3), figure#tbl-3-2 thead tr:first-child > :nth-child(3) { width: 50.5% !important; }
+  figure#tbl-3-3 colgroup col:nth-child(1), figure#tbl-3-3 thead tr:first-child > :nth-child(1) { width: 8% !important; }
+  figure#tbl-3-3 colgroup col:nth-child(2), figure#tbl-3-3 thead tr:first-child > :nth-child(2) { width: 44% !important; }
+  figure#tbl-3-3 colgroup col:nth-child(3), figure#tbl-3-3 thead tr:first-child > :nth-child(3) { width: 25% !important; }
+  figure#tbl-3-3 colgroup col:nth-child(4), figure#tbl-3-3 thead tr:first-child > :nth-child(4) { width: 23% !important; }
+  figure#tbl-3-4 colgroup col:nth-child(1), figure#tbl-3-4 thead tr:first-child > :nth-child(1) { width: 10% !important; }
+  figure#tbl-3-4 colgroup col:nth-child(2), figure#tbl-3-4 thead tr:first-child > :nth-child(2) { width: 38.5% !important; }
+  figure#tbl-3-4 colgroup col:nth-child(3), figure#tbl-3-4 thead tr:first-child > :nth-child(3) { width: 28% !important; }
+  figure#tbl-3-4 colgroup col:nth-child(4), figure#tbl-3-4 thead tr:first-child > :nth-child(4) { width: 23.5% !important; }
+  figure#tbl-6-4 colgroup col:nth-child(1), figure#tbl-6-4 thead tr:first-child > :nth-child(1) { width: 18.4% !important; }
+  figure#tbl-6-4 colgroup col:nth-child(2), figure#tbl-6-4 thead tr:first-child > :nth-child(2) { width: 43.5% !important; }
+  figure#tbl-6-4 colgroup col:nth-child(3), figure#tbl-6-4 thead tr:first-child > :nth-child(3) { width: 38.1% !important; }
+  figure#tbl-6-5 colgroup col:nth-child(1), figure#tbl-6-5 thead tr:first-child > :nth-child(1) { width: 15.5% !important; }
+  figure#tbl-6-5 colgroup col:nth-child(2), figure#tbl-6-5 thead tr:first-child > :nth-child(2) { width: 59% !important; }
+  figure#tbl-6-5 colgroup col:nth-child(3), figure#tbl-6-5 thead tr:first-child > :nth-child(3) { width: 25.5% !important; }
+  figure#tbl-6-8 colgroup col:nth-child(1), figure#tbl-6-8 thead tr:first-child > :nth-child(1) { width: 12% !important; }
+  figure#tbl-6-8 colgroup col:nth-child(2), figure#tbl-6-8 thead tr:first-child > :nth-child(2) { width: 20% !important; }
+  figure#tbl-6-8 colgroup col:nth-child(3), figure#tbl-6-8 thead tr:first-child > :nth-child(3) { width: 40% !important; }
+  figure#tbl-6-8 colgroup col:nth-child(4), figure#tbl-6-8 thead tr:first-child > :nth-child(4) { width: 28% !important; }
+}
+
+/* Loop manuscript layout compatibility */
+body{font-family:Pretendard,"Noto Sans CJK KR","Malgun Gothic",sans-serif;color:#2B2A26;background:#fff;line-height:1.8;max-width:860px;margin:0 auto;padding:32px 24px 80px;font-size:20px;overflow-wrap:break-word}header{padding:26px 0 32px}header h1{font-size:2.25rem;margin:0 0 8px}header p{margin:5px 0;color:#475569}nav{margin:28px 0;padding:18px 24px;background:#f5f7fa}nav ul{padding-left:22px}a{color:#036892}section{margin-top:64px;padding-top:24px}h1{font-size:1.8rem;line-height:1.4}h2{font-size:1.28rem;margin-top:32px;line-height:1.5}p{margin:14px 0}table{border:0;border-top:2px solid #738B96;border-collapse:collapse;width:100%;margin:18px 0;font-size:.94rem;color:#2B2A26;table-layout:auto}caption{caption-side:top;text-align:left;font-weight:700;padding-bottom:.6em;color:#2B2A26}.table-number{color:#036892;font-weight:700}th,td{border:0;border-bottom:1px solid #D6DCE0;padding:8px 12px;text-align:left;vertical-align:top;background:#fff;overflow-wrap:anywhere}th{background:#EFF5F7;color:#244555;font-weight:700}td:first-child{font-weight:700;white-space:nowrap}th:first-child{white-space:nowrap}pre{padding:15px;overflow:auto;background:#f1f5f9;font-size:.88rem;line-height:1.6}code{font-family:Consolas,"Noto Sans Mono CJK KR",monospace}figure{margin:24px 0;text-align:center}img{max-width:100%;height:auto;display:block;margin:auto}figcaption{font-size:.9rem;color:#2B2A26;font-weight:700;margin-top:8px}.figure-number{color:#036892}li{overflow-wrap:anywhere}@media(max-width:600px){body{padding:20px 14px}table{font-size:.94rem}.table-wrap{overflow-x:auto}.table-wide .table-scroll-body{min-width:860px}th,td{padding:8px 12px}figure{margin-inline:0;overflow-x:auto}figure img{min-width:560px;max-width:100%}}@media print{body{font-size:10pt;max-width:none}section{break-before:page}nav{break-after:page}figure{break-inside:avoid}thead{display:table-header-group}tr{break-inside:avoid}caption{break-after:avoid}}
