@@ -16,3 +16,4 @@
 10. Python Software Foundation. *Python 3.13 — os.replace*. <https://docs.python.org/3.13/library/os.html#os.replace>
 11. LangChain. *Persistence*. LangGraph 공식 문서. <https://docs.langchain.com/oss/python/langgraph/persistence> (확인일: 2026-12-23)
 12. Anthropic (2026-01-09). *Demystifying evals for AI agents*. <https://www.anthropic.com/research/demystifying-evals-for-ai-agents>
+13. Amazon Web Services. *Timeouts, retries, and backoff with jitter*. AWS Builders' Library. <https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/>
