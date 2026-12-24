@@ -1,12 +1,12 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>루프 엔지니어링 — 저자 검토용</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header><h1>루프 엔지니어링</h1><p>Loop Engineering</p><p>AI 에이전트의 반복 실행과 통제·검증 실무 가이드</p><p>저자 검토용</p></header><nav><strong>목차</strong><ul><li><a href="../chapters/author.html">저자 소개 — 인정우</a></li><li><a href="../chapters/prologue.html">시작하며 — 에이전트는 왜 일을 끝내지 못하는가</a></li><li><a href="../chapters/ch01.html">1장. 루프 엔지니어링이란 무엇인가</a></li><li><a href="../chapters/ch02.html">2장. 에이전트의 실행 루프와 작동 원리</a></li><li><a href="../chapters/ch03.html">3장. 하네스 엔지니어링과 루프 엔지니어링 비교</a></li><li><a href="../chapters/ch04.html">4장. 실행 루프의 유형과 설계 패턴</a></li><li><a href="../chapters/ch05.html">5장. 목표와 완료 조건의 설계</a></li><li><a href="../chapters/ch06.html">6장. 작업 상태와 실행의 연속성</a></li><li><a href="../chapters/ch07.html">7장. 검증과 피드백 루프의 설계</a></li><li><a href="../chapters/ch08.html">8장. 실패 분석과 복구 전략</a></li><li><a href="../chapters/ch09.html">9장. 반복의 제어와 종료</a></li><li><a href="../chapters/ch10.html">10장. 루프 엔지니어링 구현과 실습</a></li><li><a href="../chapters/ch11.html">11장. 실행 루프의 평가와 최적화</a></li><li><a href="../chapters/epilogue.html">마치며 — 목표를 달성하는 에이전트</a></li><li><a href="../appendix/appendix.html">부록. 실습 코드와 설계 템플릿</a></li><li><a href="../appendix/references.html">참고 문헌 및 기술 자료</a></li></ul></nav><p><a href="../index.html">전체 목차</a></p><section id="appendix"><h1>부록. 실습 코드와 설계 템플릿</h1>
 <h2 id="appendix-s01">실습 파일과 실행 방법</h2>
-<p>실습 코드는 <code>examples</code>에 있습니다. <code>loop_demo.py</code>, <code>test_loop_demo.py</code>, <code>evaluate.py</code>는 경비 보고서 사례에 사용하고, <code>form_regression.py</code>는 신청 양식의 코드 수정과 퇴행 검사에 사용합니다. 네 파일은 Python 표준 라이브러리만 사용합니다. <code>examples</code> 디렉터리에서 명령을 실행하세요. 체크포인트 파일 이름은 새 실행마다 다르게 지정합니다.</p>
+<p>실습 코드는 <code>examples</code>에 있습니다. <code>loop_demo.py</code>, <code>test_loop_demo.py</code>, <code>evaluate.py</code>는 문서 색인 보고서 사례에 사용하고, <code>form_regression.py</code>는 신청 양식의 코드 수정과 퇴행 검사에 사용합니다. 네 파일은 Python 표준 라이브러리만 사용합니다. <code>examples</code> 디렉터리에서 명령을 실행하세요. 체크포인트 파일 이름은 새 실행마다 다르게 지정합니다.</p>
 <pre><code class="language-sh">python loop_demo.py --checkpoint demo.json
 python -m unittest -v
 python evaluate.py
 python form_regression.py
 </code></pre>
-<p>체크포인트는 원자료와 정책 버전, 보고서, 검사 결과, 회차, 상태 및 실행 기록을 포함합니다. 내부 확인용 보고서는 이 파일의 <code>report</code> 항목에서 확인합니다. 실습은 실제 지출 승인이나 외부 제출을 수행하지 않습니다.</p>
+<p>체크포인트는 원자료와 정책 버전, 보고서, 검사 결과, 회차, 상태 및 실행 기록을 포함합니다. 내부 확인용 보고서는 이 파일의 <code>report</code> 항목에서 확인합니다. 실습은 로컬 파일과 모의 산출물만 사용하며 외부 제출은 수행하지 않습니다.</p>
 <h2 id="appendix-s02">목표 및 완료 조건 설계 양식</h2>
 <div class="table-wrap"><table>
 <caption><span class="table-number">표 부록-1.</span> 업무 목표 및 완료 조건 정의 양식</caption><thead>
