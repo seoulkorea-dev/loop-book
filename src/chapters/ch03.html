@@ -1,18 +1,18 @@
 <section id="ch03"><h1>3장. 하네스 엔지니어링과 루프 엔지니어링 비교</h1>
-<p>하네스와 루프는 에이전트의 실행 체계와 반복 제어를 설계하는 상호 보완적인 관점입니다. 하네스는 실행에 필요한 도구와 권한, 컨텍스트 및 제어 기능을 제공하며, 루프 설계는 목표에 따라 이러한 기능을 반복적으로 사용하는 조건과 판단 정책을 구체화합니다. 하네스가 업무 수행에 필요한 도구와 권한, 검증 장치를 제공하면 루프는 그 실행 결과를 근거로 후속 행동을 결정합니다. 이 장에서는 두 관점의 책임이 어느 지점에서 만나는지 확인하고, 기존 실행 체계로 충분한지 별도 제어가 필요한지 판단합니다.</p>
+<p>하네스와 루프는 에이전트의 실행 체계와 반복 제어를 설계하는 상호 보완적인 관점입니다. 하네스는 실행에 필요한 도구와 권한, 컨텍스트 및 제어 기능을 제공하며, 루프 설계는 목표에 따라 이러한 기능을 반복적으로 사용하는 조건과 판단 정책을 구체화합니다. 이 장에서는 두 관점의 책임이 어느 지점에서 만나는지 확인하고, 기존 실행 체계로 충분한지 별도 제어가 필요한지 판단합니다.</p>
 <h2 id="ch03-s01">3.1 하네스 엔지니어링의 설계 범위</h2>
-<p>하네스(Harness)는 모델이 에이전트로 일할 수 있게 하는 모델 바깥의 실행 체계 전체입니다. 모델은 입력을 바탕으로 답변이나 행동 요청을 생성하지만, 원자료를 읽고 파일을 수정하며 결과를 기록하는 일은 실행 체계의 지원을 받아 이루어집니다. 하네스 엔지니어링은 이 체계를 설계하는 활동입니다. 전작 『하네스 엔지니어링』에서도 하네스를 모델 외부의 실행 체계로 정의하고 실행 루프와 완료 기준 확인을 그 범위에 포함했습니다. [<a href="#ref-3">3</a>]</p>
+<p>하네스(Harness)는 모델이 에이전트로 일할 수 있게 하는 모델 바깥의 실행 체계 전체입니다. 모델은 입력을 해석하여 답변이나 행동 요청을 생성합니다. 하네스는 요청을 실제 도구 호출로 연결하여 원자료 읽기, 파일 수정 및 결과 기록을 수행하도록 지원합니다. 하네스 엔지니어링은 이 체계를 설계하는 활동입니다. 전작 『하네스 엔지니어링』에서도 하네스를 모델 외부의 실행 체계로 정의하고 실행 루프와 완료 기준 확인을 그 범위에 포함했습니다. [<a href="#ref-3">3</a>]</p>
 <p>전작의 표 1-3에서는 모델과 도구를 사용하는 시스템을 워크플로(Workflow), 에이전트, 결합형으로 나누었습니다. 워크플로는 미리 정의된 코드 경로에 따라 다음 단계가 결정되고, 에이전트는 모델이 수행할 행동이나 사용할 도구를 선택하며 하네스가 실행을 관리합니다. 결합형(Hybrid)은 두 방식의 조합입니다. 업무의 상위 순서나 승인 지점은 미리 정하고 각 단계의 내부 작업은 에이전트에 위임합니다. [<a href="#ref-3">3</a>, <a href="#ref-5">5</a>]</p>
-<p>이 구분은 다음 단계를 누가 결정하는지를 기준으로 합니다. 이 구분의 기준은 실행 환경과 반복 제어에 대한 설계 책임입니다. 워크플로에도 정해진 검사 결과에 따른 반복문이 존재할 수 있고 에이전트도 한 턴에서 작업을 끝낼 수 있습니다. 에이전트는 모델의 판단과 하네스의 실행 기능을 결합하여 업무를 수행합니다. 반복 기능은 이러한 체계에서 활용할 수 있는 제어 수단입니다.</p>
-<p>하네스를 구성하는 요소는 크게 제품이 제공하는 실행 장치와 사용자와 팀이 업무에 맞추어 정하는 설정으로 나누어 볼 수 있습니다. 제품은 모델 호출, 도구 연결, 실행 결과 전달 등의 기본 기능을 제공할 수 있습니다. 사용자는 에이전트가 읽거나 변경할 수 있는 자료의 범위, 업무 지침, 검증 도구 및 승인 조건을 설정합니다. 제품마다 지원 범위가 다르므로 설정한 지침이 실제로 강제되는지는 따로 확인해야 합니다.</p>
+<p>워크플로와 에이전트의 구분 기준은 다음 행동을 결정하는 주체입니다. 하네스와 루프의 구분은 실행 체계와 반복 판단 정책이라는 설계 관점에 따릅니다. 워크플로에도 정해진 검사 결과에 따른 반복문이 존재할 수 있고 에이전트도 한 턴에서 작업을 끝낼 수 있습니다. 에이전트는 모델의 판단과 하네스의 실행 기능을 결합하여 업무를 수행합니다. 반복 기능은 이러한 체계에서 활용할 수 있는 제어 수단입니다.</p>
+<p>하네스를 구성하는 요소는 크게 제품이 제공하는 실행 장치와 사용자와 팀이 업무에 맞추어 정하는 설정으로 나누어 볼 수 있습니다. 제품은 모델 호출, 도구 연결, 실행 결과 전달 등의 기본 기능을 제공할 수 있습니다. 사용자는 에이전트가 읽거나 변경할 수 있는 자료의 범위, 업무 지침, 검증 도구 및 승인 조건을 설정합니다. 제품별 지원 기능을 조사하고 업무 지침을 실제 권한 정책과 연결합니다. 허용 및 거부 시험으로 정책의 집행 여부를 확인합니다.</p>
 <p>실행 환경에 필요한 기능을 정할 때는 먼저 허용할 도구와 권한, 실행 기록, 결과 반환의 계약을 검토합니다. 기본 하네스의 반복 기능을 먼저 확인하고 업무 요구에 맞추어 기존 기능을 활용하거나 필요한 책임을 보완합니다.</p>
-<p>실행 장치와 설정은 서로 연결되지만 책임이 다릅니다. 예를 들어 제품이 파일 접근을 제한하는 기능을 제공하고, 팀이 읽을 수 있는 원자료 경로와 쓸 수 있는 보고서 경로를 정합니다. 직접 개발한 실행 체계에서는 팀이 장치와 설정 모두를 관리할 수 있습니다. 어느 방식이든 접근 제한이 실제로 작동하는지 확인할 수 있어야 합니다. 설정한 제한이 적용되었는지는 허용 및 거부 경로를 실제로 시험하여 확인합니다.</p>
-<p>하네스의 설계 결과는 실제 실행에서 확인합니다. 도구 호출, 권한 적용, 결과 반환 및 오류 처리 기록을 확인하여 설정이 의도한 동작으로 이어지는지 판단합니다. 읽기 전용 원자료에 쓰기를 요청했을 때 거부되는지, 허용된 보고서 경로에는 저장할 수 있는지, 실패한 도구 호출이 성공으로 전달되지 않는지를 시험합니다. 기록과 상태 저장 기능은 대상 실행 및 산출물과의 연결 관계를 확인하여 검증합니다.</p>
-<p>제품이 제공하는 기능의 이름만으로 책임 범위를 판단해서도 안 됩니다. 어떤 제품의 ‘에이전트 루프’ 기능이 모델의 도구 호출만 반복할 수도 있고, 업무 완료 조건과 승인 대기까지 관리할 수도 있습니다. 기능 이름 대신 입력, 출력, 권한 강제, 상태 보존과 종료 판정이 실제로 어디에서 수행되는지를 확인해야 합니다.</p>
+<p>실행 장치는 정책을 집행하는 기능을 제공하고, 설정은 업무에 적용할 정책의 구체적인 값을 정의합니다. 예를 들어 제품이 파일 접근을 제한하는 기능을 제공하고, 팀이 읽을 수 있는 원자료 경로와 쓸 수 있는 보고서 경로를 정합니다. 직접 개발한 실행 체계에서는 팀이 장치와 설정 모두를 관리할 수 있습니다. 어느 방식이든 접근 제한이 실제로 작동하는지 확인할 수 있어야 합니다. 설정한 제한이 적용되었는지는 허용 및 거부 경로를 실제로 시험하여 확인합니다.</p>
+<p>하네스의 설계 결과는 실제 실행에서 확인합니다. 도구 호출, 권한 적용, 결과 반환 및 오류 처리 기록을 확인하여 설정이 의도한 동작으로 이어지는지 판단합니다. 권한 시험에서는 원자료 쓰기 요청의 거부와 승인된 보고서 경로의 저장 성공을 각각 기대 결과로 설정합니다. 오류 처리 시험에서는 도구의 오류 상태와 반환 기록이 일치하는지 확인합니다. 기록과 상태 저장 기능은 대상 실행 및 산출물과의 연결 관계를 확인하여 검증합니다.</p>
+<p>제품의 기능별 실행 계약과 실제 동작을 조사하여 설계 책임의 범위를 파악합니다. 어떤 제품의 ‘에이전트 루프’ 기능이 모델의 도구 호출만 반복할 수도 있고, 업무 완료 조건과 승인 대기까지 관리할 수도 있습니다. 기능별 입력과 출력, 권한 집행 주체, 상태 저장 위치 및 완료 판정 주체를 정리하면 제품이 담당하는 책임과 팀이 설계할 책임을 구체적으로 식별할 수 있습니다.</p>
 <h2 id="ch03-s02">3.2 루프 엔지니어링의 설계 범위</h2>
 <p>루프 엔지니어링(Loop Engineering)은 목표에 도달하기 위한 반복 실행과 그 제어 정책을 설계하는 관점입니다. 에이전트가 결과를 얻었을 때 무엇을 확인할지, 어떤 조건에서 다시 실행할지, 어느 시점에 정상 완료 또는 예외 종료로 판단할지를 정합니다. 업무별 판단 기준은 목표와 합격 조건, 권한 및 자원 제약을 바탕으로 정의합니다.</p>
 <p>반복의 대상에는 모델 호출, 도구 실행, 산출물 검사, 상태 갱신 및 후속 행동 선택이 포함됩니다. 자료 수집, 작성, 검증, 수정으로 이루어진 업무 단위 전체를 다시 실행하거나 필요한 부분만 반복할 수도 있습니다. 어떤 단위를 다시 수행할지는 실패 원인과 기존 결과의 유효성에 따라 정합니다.</p>
-<p>이 관점에서 검증은 판단과 실행을 연결하는 접점입니다. 검증 프로그램의 구현과 호출 수단은 실행 체계의 설계에 해당하고, 검증 결과의 의미와 후속 행동의 선택은 반복 제어의 설계에 해당합니다. 예를 들어 합계가 맞지 않으면 합계를 수정하고, 원자료가 누락되면 작성 대신 자료 확인을 요청하는 정책을 정할 수 있습니다. 둘 다 실패 상태로 기록될 수 있지만 원인과 다음 행동은 다릅니다.</p>
+<p>이 관점에서 검증은 판단과 실행을 연결하는 접점입니다. 검증 프로그램의 구현과 호출 수단은 실행 체계의 설계에 해당하고, 검증 결과의 의미와 후속 행동의 선택은 반복 제어의 설계에 해당합니다. 예를 들어 합계 불일치는 계산식과 원자료를 대조하여 수정할 대상으로 분류하고, 원자료 누락은 추가 자료 확보 대상으로 분류합니다. 제어 정책은 조건별 판정과 원인 분류를 후속 행동에 연결합니다.</p>
 <p>루프 설계에서는 검사 결과를 후속 행동과 연결합니다. 오류의 종류와 복구 가능성에 따라 수정, 재시도, 보류 또는 중단을 선택합니다. 어떤 조건이 실패했는지, 이미 충족한 조건을 유지할 수 있는지, 같은 전략을 다시 사용할 근거가 있는지, 사람의 승인이나 추가 자료가 필요한지를 함께 판단합니다. 제어 정책에는 계속, 보류, 전략 변경, 부분 결과 수용, 예외 종료의 조건을 정의합니다.</p>
 <h2 id="ch03-s03">3.3 두 엔지니어링의 공통점과 차이점</h2>
 <p>두 설계 모두 에이전트가 업무 목표를 달성하도록 돕습니다. 하네스 설계는 에이전트가 볼 수 있는 자료와 수행할 수 있는 행동의 범위, 그 범위를 지키게 하는 방법을 정합니다. 루프 설계는 현재 결과를 근거로 다음 행동을 선택하고 업무가 완료되었는지 판단하는 기준을 정합니다.</p>
@@ -55,19 +55,19 @@
 </tbody>
 </table>
 </div><p>표 3-1의 각 항목은 두 관점이 실제 업무에서 함께 작동하는 방식을 보여 줍니다. 예를 들어 하네스가 검사 프로그램을 호출하고 결과를 저장하는 기능을 제공한다면, 루프는 불합격한 조건을 다음 수정의 입력으로 사용합니다. 상태 저장에서도 하네스가 기록과 복원 기능을 제공하고, 루프는 산출물과 검사 근거가 일치하는 시점을 재개 지점으로 정합니다. 이러한 책임은 하나의 프로그램에서 함께 구현해도 됩니다.</p>
-<p>설계 문서에서는 두 관점을 조직이나 제품의 소유권으로 나누기보다 질문으로 구분하는 편이 유용합니다. “이 행동을 실제로 안전하게 실행할 수 있는가”는 하네스 쪽 질문이고, “현재 결과에서 이 행동을 다시 해야 하는가”는 루프 쪽 질문입니다. “검사를 실행할 수 있는가”와 “검사 결과를 어떻게 판정할 것인가”, “상태를 저장할 수 있는가”와 “어느 상태를 재개 지점으로 인정할 것인가”도 같은 방식으로 나뉩니다.</p>
+<p>설계 문서에서는 실행 수단과 판단 정책을 각각의 설계 질문으로 표현하여 책임을 식별합니다. “이 행동을 실제로 안전하게 실행할 수 있는가”는 하네스 쪽 질문이고, “현재 결과에서 이 행동을 다시 해야 하는가”는 루프 쪽 질문입니다. “검사를 실행할 수 있는가”와 “검사 결과를 어떻게 판정할 것인가”, “상태를 저장할 수 있는가”와 “어느 상태를 재개 지점으로 인정할 것인가”도 같은 방식으로 나뉩니다.</p>
 <p>두 설계 관점을 연결하기 위해서는 업무 요구가 실제 실행 장치의 기능으로 어떻게 옮겨지는지 확인해야 합니다. 루프 설계에서 재개 지점을 기록하도록 요구한다면 하네스에 상태 저장과 복원 수단이 있는지 확인합니다. 검증 결과에 따라 수정 범위를 제한하려면 해당 범위에 맞는 도구 권한과 실행 계약이 필요합니다. 하네스의 상태 저장 기능을 활용하려면 유효한 재개 지점과 재개 전 검사 조건을 정의해야 합니다.</p>
 <p>이 관계를 설계 검토에 적용할 때는 요구 사항마다 정책, 실행 수단, 관찰 근거를 연결합니다. 정책과 집행 수단을 대조하여 필요한 기능을 보완하면 기존 시스템을 활용하면서 제어 책임을 확보할 수 있습니다.</p>
 <h2 id="ch03-s04">3.4 하네스 내부 루프와 외부 실행 루프</h2>
 <p>2.4절 「내부 실행 루프와 외부 실행 루프의 기본 구조」에서 구분한 두 루프는 하네스가 제공하는 기능과 상위 제어의 책임을 나누는 데 쓰입니다. 하네스 안의 에이전트가 파일을 읽고 계산하는 동안에는 하네스가 도구와 권한, 실행 결과를 관리합니다. 그 실행이 끝난 뒤 보고서를 그대로 받아들일지, 수정할 부분을 돌려보낼지, 담당자에게 판단을 요청할지는 상위 제어 주체가 결정합니다.</p>
-<p>내부와 외부의 구분은 관찰하는 경계에 따라 달라집니다. 하네스가 목표 기반 반복 제어와 상태 복원 요구를 충족한다면 기존 기능을 활용합니다. 반대로 여러 에이전트의 결과를 하나의 업무 목표로 통합해야 한다면 상위 제어 구조가 유용할 수 있습니다.</p>
+<p>내부와 외부의 구분은 관찰하는 경계에 따라 달라집니다. 단일 실행 경계에서 목표 기반 반복 제어와 상태 복원을 지원하는 하네스는 해당 업무의 제어 수단으로 활용합니다. 여러 에이전트의 결과를 하나의 업무 목표로 통합하는 경우에는 공통 수용 조건과 통합 상태를 관리하는 상위 제어 구조를 검토합니다.</p>
 <p>내부 루프가 종료되었다는 신호와 외부 업무의 정상 완료도 구분합니다. 예를 들어 내부 에이전트가 보고서 파일을 반환한 뒤 정상적으로 종료될 수 있습니다. 상위 제어 주체는 그 보고서에 대한 검사를 수행하여 업무 목표의 충족 여부를 결정합니다. 이때 내부 종료는 결과를 수신할 수 있다는 신호이고, 외부 정상 완료는 합격 기준을 충족했다는 판정입니다. 외부 루프가 필요하다면 두 경계 사이에서 전달할 산출물, 근거, 종료 이유의 형식과 전달 방법을 미리 정합니다.</p>
-<p>내부와 외부에 모두 재시도 기능이 있을 때는 중복 제어를 주의해야 합니다. 내부 에이전트가 최초 호출을 포함해 도구를 최대 세 번 호출하고 외부 제어 프로그램도 에이전트를 최대 세 번 실행하면 하나의 실패가 최대 아홉 번의 도구 호출로 확대될 수 있습니다. 각 경계의 실행 한도와 종료 신호를 공유하여 전체 비용과 외부 효과를 관리합니다.</p>
-<p>이를 방지하려면 내부 루프가 사용한 회차와 종료 이유를 외부에 반환하고, 외부 루프는 전체 한도에서 이미 사용한 자원을 차감합니다. 내부에서 복구 불가능하다고 판정한 오류를 외부가 같은 조건으로 다시 시작하지 않도록 오류 분류도 전달합니다. 반대로 내부 한도에 도달했더라도 외부에서 새로운 자료나 권한을 제공할 수 있다면 조건을 바꾼 새 실행으로 구분합니다.</p>
+<p>내부와 외부의 재시도 정책은 전체 업무의 실행 예산을 기준으로 함께 설계합니다. 내부 실행당 도구 호출을 최대 세 번, 외부 실행을 최대 세 번 허용하면 해당 도구의 전체 호출 상한은 최대 아홉 번입니다. 전체 허용 횟수를 먼저 정하고 각 경계에 배분하여 실제 자원 사용을 관리합니다. 각 경계의 실행 한도와 종료 신호를 공유하여 전체 비용과 외부 효과를 관리합니다.</p>
+<p>내부 루프는 실제 사용한 호출 횟수, 자원 사용량과 종료 이유를 외부에 반환합니다. 외부 루프는 전체 예산에서 사용량을 차감하고 다음 실행에 배정할 한도를 결정합니다. 오류 분류에는 복구 가능성, 필요한 선행 조건과 종료 이유를 포함합니다. 복구 불가 오류는 상위 정책에 따라 실패 처리 또는 담당자 이관으로 연결합니다. 추가 자료나 승인된 권한을 확보하여 복구 조건이 달라진 경우에는 남은 전체 예산을 확인하고 새로운 실행을 승인합니다.</p>
 <h2 id="ch03-s05">3.5 하네스와 루프의 상호작용</h2>
 <p>반복 실행은 하네스에 실행 요청을 전달하는 일에서 시작됩니다. 하네스는 허용된 도구와 자료를 제공하고 실행 결과를 반환합니다. 반복 제어 주체는 결과를 완료 조건과 비교합니다. 미충족 항목이 있다면 오류 위치와 근거를 다음 실행에 전달하며, 결과를 수용할 수 있다면 실행을 끝냅니다.</p>
 <figure tabindex="0" aria-label="그림 3-1. 하네스와 루프의 상호작용"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NjAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgOTYwIDQ4MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLrsJjrs7Ug7KCc7Ja0IOyjvOyytOqwgCDtlZjrhKTsiqTsl5Ag7Iuk7ZaJIOyalOyyreqzvCDtlLzrk5zrsLHsnYQg7KCE64us7ZWY66mwIO2VmOuEpOyKpOqwgCDsgrDstpzrrLzqs7wg6rSA7LCwIOq3vOqxsOulvCDrsJjtmZjtlanri4jri6QuIOuwmOuztSDsoJzslrQg7KO87LK064qUIOqzhOyGjSwg7JmE66OMLCDspJHri6jsnYQg6rKw7KCV7ZWp64uI64ukLiDsi6Ttlokg7KKF66OMIO2bhCDsmrTsmIEg7YyA7J2AIOyLpO2MqCDsm5DsnbjsnYQg67aE7ISd7ZWY6rOgIOyKueyduOuQnCDshKTsoJUg6rCc7ISg7J2EIOuLpOydjCDsl4XrrLTsl5Ag67CY7JiB7ZWp64uI64ukLiI+CjxkZWZzPjxtYXJrZXIgaWQ9ImZpZzAzLTAxLWFycm93IiBtYXJrZXJXaWR0aD0iMTAiIG1hcmtlckhlaWdodD0iMTAiIHJlZlg9IjEwIiByZWZZPSI1IiBvcmllbnQ9ImF1dG8iIG1hcmtlclVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+PHBhdGggZD0iTTAgMCBMMTAgNSBMMCAxMCBaIiBmaWxsPSIjNDc1NTY5Ii8+PC9tYXJrZXI+PC9kZWZzPgo8cmVjdCBpZD0iZmlnMDMtMDEtdGl0bGUtYm94IiB4PSIyMCIgeT0iMTYiIHdpZHRoPSI5MjAiIGhlaWdodD0iOTYiIHJ4PSIxNCIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMDI4NEM3IiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8dGV4dCB4PSI0ODAiIHk9IjQ3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzFFMjkzQiI+7ZWY64Sk7Iqk7JmAIOujqO2UhOuKlCDqsrDqs7zrpbwg7KO86rOg67Cb7Iq164uI64ukPC90ZXh0Pgo8dGV4dCB4PSI0ODAiIHk9Ijg5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzQ3NTU2OSI+67CY67O1IOygleyxheqzvCDsi6Ttlokg7LK06rOE7J2YIOyxheyehCDrsLDsuZgg7JiIPC90ZXh0Pgo8cmVjdCBpZD0iZmlnMDMtMDEtY29udHJvbCIgeD0iNDAiIHk9IjE1NSIgd2lkdGg9IjMzMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxMiIgZmlsbD0iI0UwRjJGRSIgc3Ryb2tlPSIjMDI4NEM3IiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTQxIDE2NyBRNDEgMTU2IDUyIDE1NiBIMzU4IFEzNjkgMTU2IDM2OSAxNjcgVjE5OSBINDEgWiIgZmlsbD0iIzAyODRDNyIvPgo8dGV4dCB4PSIyMDUuMCIgeT0iMTg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0ZGRkZGRiI+67CY67O1IOygnOyWtCDso7zssrQ8L3RleHQ+Cjx0ZXh0IHg9IjIwNS4wIiB5PSIyMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMUUyOTNCIj7qsoDspp0g7ZuEIOqzhOyGjSwg7JmE66OMLCDspJHri6g8L3RleHQ+CjxyZWN0IGlkPSJmaWcwMy0wMS1oYXJuZXNzIiB4PSI1OTAiIHk9IjE1NSIgd2lkdGg9IjMzMCIgaGVpZ2h0PSIxMjAiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjMDI4NEM3IiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8cGF0aCBkPSJNNTkxIDE2NyBRNTkxIDE1NiA2MDIgMTU2IEg5MDggUTkxOSAxNTYgOTE5IDE2NyBWMTk5IEg1OTEgWiIgZmlsbD0iIzAyODRDNyIvPgo8dGV4dCB4PSI3NTUuMCIgeT0iMTg0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0ZGRkZGRiI+7ZWY64Sk7IqkIOyLpO2WiSDssrTqs4Q8L3RleHQ+Cjx0ZXh0IHg9Ijc1NS4wIiB5PSIyMjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMUUyOTNCIj7rj4TqtawsIOyekOujjCwg6raM7ZWcLCDquLDroZ08L3RleHQ+CjxwYXRoIGlkPSJmaWcwMy0wMS1yZXF1ZXN0IiBkPSJNMzcwIDE4NSBINTkwIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmaWcwMy0wMS1hcnJvdykiLz4KPHRleHQgeD0iNDgwIiB5PSIxNzQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMzM0MTU1Ij7si6Ttlokg7JqU7LKtIOuwjyDtlLzrk5zrsLE8L3RleHQ+CjxwYXRoIGlkPSJmaWcwMy0wMS1yZXN1bHQiIGQ9Ik01OTAgMjQ1IEgzNzAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyIiBtYXJrZXItZW5kPSJ1cmwoI2ZpZzAzLTAxLWFycm93KSIvPgo8dGV4dCB4PSI0ODAiIHk9IjIzNCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzMzQxNTUiPuyCsOy2nOusvOqzvCDqtIDssLAg6re86rGwPC90ZXh0Pgo8cmVjdCBpZD0iZmlnMDMtMDEtaW1wcm92ZSIgeD0iMzE1IiB5PSIzNTAiIHdpZHRoPSIzMzAiIGhlaWdodD0iODUiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjQ0JENUUxIiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8dGV4dCB4PSI0ODAuMCIgeT0iMzg2LjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMUUyOTNCIj7smrTsmIEg7YyA7J2YIOyCrO2bhCDqsJzshKA8L3RleHQ+Cjx0ZXh0IHg9IjQ4MC4wIiB5PSI0MjIuNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMxRTI5M0IiPuybkOyduCDrtoTshJ0g67CPIOuzgOqyvSDsirnsnbg8L3RleHQ+CjxwYXRoIGlkPSJmaWcwMy0wMS1hbmFseXNpcyIgZD0iTTIwNSAyNzUgVjM5MiBIMzE1IiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMiIgbWFya2VyLWVuZD0idXJsKCNmaWcwMy0wMS1hcnJvdykiIHN0cm9rZS1kYXNoYXJyYXk9IjcgNSIvPgo8dGV4dCB4PSIyNDYiIHk9IjM3OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMzMzQxNTUiPuyiheujjCDtm4Q8L3RleHQ+CjxwYXRoIGlkPSJmaWcwMy0wMS1jaGFuZ2UiIGQ9Ik02NDUgMzkyIEg3NTUgVjI3NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIiIG1hcmtlci1lbmQ9InVybCgjZmlnMDMtMDEtYXJyb3cpIiBzdHJva2UtZGFzaGFycmF5PSI3IDUiLz4KPHRleHQgeD0iNzAyIiB5PSIzNzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMzM0MTU1Ij7shKTsoJUg6rCc7ISgPC90ZXh0Pgo8L3N2Zz4=" alt="반복 제어 주체가 하네스에 실행 요청과 피드백을 전달하며 하네스가 산출물과 관찰 근거를 반환합니다. 반복 제어 주체는 계속, 완료, 중단을 결정합니다. 실행 종료 후 운영 팀은 실패 원인을 분석하고 승인된 설정 개선을 다음 업무에 반영합니다."><figcaption><span class="figure-number">그림 3-1.</span> 하네스와 루프의 상호작용</figcaption></figure><p>그림 3-1은 하나의 가능한 책임 배치를 나타냅니다. 실제로는 반복 제어 장치가 하네스 내부에 구현되거나 상위 프로그램에 놓일 수 있습니다. 핵심은 실행 요청과 관찰 결과가 양방향으로 전달되고, 그 결과에 따라 다음 행동과 종료 여부가 결정된다는 점입니다.</p>
-<p>두 설계의 상호 보완 관계는 오류가 발생했을 때 개선 대상을 구분하면 분명해집니다. 신뢰할 수 있는 검사 정보를 얻지 못하는 문제와, 정확한 검사 정보를 얻고도 적절한 후속 행동을 선택하지 못하는 문제는 대응 방법이 다릅니다.</p>
+<p>두 설계의 상호 보완 관계는 오류가 발생했을 때 개선 대상을 구분하면 분명해집니다. 검사 정보의 신뢰성은 검사 도구, 결과 전달 및 저장 기능을 점검하여 확보합니다. 후속 행동의 적절성은 검사 결과와 제어 정책의 대응 관계를 점검하여 개선합니다.</p>
 <div class="table-wrap table-wide" tabindex="0" aria-label="표 3-2. 관찰된 문제와 우선 확인할 설계 책임"><div class="table-scroll-body"><table>
 <caption><span class="table-number">표 3-2.</span> 관찰된 문제와 우선 확인할 설계 책임</caption><thead>
 <tr>
@@ -79,46 +79,46 @@
 </thead>
 <tbody>
 <tr>
-<td>허용된 원자료를 읽지 못함</td>
+<td>원자료 읽기 요청 오류</td>
 <td>하네스의 도구와 권한</td>
-<td>다음 행동을 선택하기 전 실행 수단이 실패함</td>
+<td>도구 호출 상태와 접근 정책의 일치 여부 확인</td>
 <td>경로 설정과 권한 시험</td>
 </tr>
 <tr>
-<td>검사 결과가 기록에 남지 않음</td>
+<td>검사 결과 기록 누락</td>
 <td>하네스의 결과 전달 및 저장</td>
-<td>루프가 판단할 관찰 자료가 없음</td>
+<td>검사 결과의 반환 및 저장 경로 확인</td>
 <td>응답 계약과 기록 연결 수정</td>
 </tr>
 <tr>
-<td>합계 오류를 받고도 전체 보고서를 다시 작성함</td>
+<td>합계 수정 요청에 따른 전체 보고서 재작성</td>
 <td>루프의 피드백 및 수정 범위</td>
-<td>실행 수단은 작동하지만 다음 행동 선택이 부정확함</td>
+<td>검증 결과와 수정 대상의 대응 관계 확인</td>
 <td>유지 조건과 수정 대상 전달</td>
 </tr>
 <tr>
-<td>같은 오류를 한도 없이 반복함</td>
+<td>동일 오류 반복 및 실행 한도 미적용</td>
 <td>루프의 정체 판단과 종료 정책</td>
-<td>실행 결과를 다음 제어에 반영하지 못함</td>
+<td>오류 이력과 정체 판정 조건의 연결 확인</td>
 <td>정체 검사와 회차 한도 추가</td>
 </tr>
 <tr>
-<td>내부와 외부에서 같은 요청을 중복 재시도함</td>
+<td>내부·외부 경계의 중복 재시도</td>
 <td>두 경계의 공동 책임</td>
-<td>각 루프의 한도와 종료 신호가 분리됨</td>
+<td>전체 예산과 경계별 종료 신호의 연계 확인</td>
 <td>전체 실행 식별자와 한도 공유</td>
 </tr>
 </tbody>
 </table>
-</div></div><p>표는 문제의 원인과 대응 책임을 식별하기 위한 것이며, 여러 관점의 조치가 함께 필요할 수 있습니다. 검사 결과가 잘못된 경우 검사 구현은 하네스 쪽에서 고치고, 이미 잘못된 피드백으로 진행한 회차는 루프 상태에서 무효화해야 할 수 있습니다. 우선 확인할 위치를 정한 뒤 영향 범위를 함께 살펴봅니다.</p>
-<p>루프에서 축적한 실행 기록과 검증 근거는 하네스의 개선에 활용됩니다. 운영 담당자가 반복적인 오류의 원인을 확인하고 도구나 실행 환경을 개선한 뒤 시험하면, 개선된 하네스는 다음 업무에서 더 신뢰할 수 있는 관찰 정보와 실행 수단을 제공합니다. 루프는 그 결과로 후속 행동을 더 정확하게 선택할 수 있습니다. 이처럼 하네스는 실행을 지원하고 루프는 목표 달성을 제어하며, 실행 결과는 다시 실행 체계의 개선에 활용됩니다. 다만 현재 업무의 합격 기준이나 권한을 임의로 변경하는 일과 승인된 사후 개선은 구분해야 합니다.</p>
+</div></div><p>표는 문제의 원인과 대응 책임을 식별하기 위한 것이며, 여러 관점의 조치가 함께 필요할 수 있습니다. 검사 오류를 확인하면 검사 구현을 수정하고 기준 자료로 다시 시험합니다. 루프 제어 주체는 오류가 발생한 검사 결과에 의존한 회차와 산출물을 식별하고, 영향받은 판정을 무효화한 뒤 필요한 검증을 다시 수행합니다. 우선 확인할 위치를 정한 뒤 영향 범위를 함께 살펴봅니다.</p>
+<p>루프에서 축적한 실행 기록과 검증 근거는 하네스의 개선에 활용됩니다. 운영 담당자가 반복적인 오류의 원인을 확인하고 도구나 실행 환경을 개선한 뒤 시험하면, 개선된 하네스는 다음 업무에서 더 신뢰할 수 있는 관찰 정보와 실행 수단을 제공합니다. 루프는 그 결과로 후속 행동을 더 정확하게 선택할 수 있습니다. 이처럼 하네스는 실행을 지원하고 루프는 목표 달성을 제어하며, 실행 결과는 다시 실행 체계의 개선에 활용됩니다. 현재 업무에는 승인된 합격 기준과 권한을 적용합니다. 운영 기록에서 도출한 개선 사항은 별도의 변경 검토, 승인 및 시험 절차를 거쳐 이후 실행에 적용합니다.</p>
 <p>상호작용을 구현할 때는 하네스에서 반환하는 실행 결과와 루프 제어에서 사용하는 판정 결과를 분리합니다. 한 번의 실행으로 파일을 정상 저장했다면 하네스는 해당 파일의 위치와 저장 결과를 전달합니다. 루프는 저장된 파일이 요구 사항을 만족하는지 확인하고, 결과에 따라 다음 회차를 시작하거나 완료합니다. 이 구조에서는 하네스가 오류를 반환한 경우에도 그 이유를 해석하여 업무 수준의 정책을 선택할 수 있습니다.</p>
 <h2 id="ch03-s06">3.6 루프 엔지니어링의 적용 필요성과 판단 기준</h2>
-<p>반복 제어를 설계할 때는 업무 복잡성보다 먼저 결과를 확인할 수 있는지를 검토합니다. 반복 실행의 진전을 판단하려면 관찰 가능한 완료 조건과 검증 근거를 확보해야 합니다. 한 번의 실행과 사람의 확인으로 충분한 자료 요약 업무에는 단일 실행 방식이 경제적일 수 있습니다.</p>
-<p>제품의 목표 기능을 사용하기 전에 기존 하네스가 어떤 책임을 이미 제공하는지 조사합니다. Claude Code에서 턴 단위의 반복이 필요하다면 부가 프로그램을 만들기 전에 목표 조건을 설정하는 기능을 검토합니다. Codex에서 지속적인 작업 목표가 필요한 경우에도 해당 스레드의 Goal 상태를 활용할 수 있는지 확인합니다. [<a href="#ref-15">15</a>, <a href="#ref-19">19</a>] 다만 여러 저장소 사이의 업무 승인이나 별도 업무 시스템의 상태까지 통합해야 한다면 제품 기능으로 확보되지 않는 책임을 별도로 정의해야 합니다.</p>
-<p>이때 기능 비교의 기준은 이름보다 실제 입력과 결과입니다. 외부에서 결과를 확인할 수 있는지, 현재 작업을 멈출 수 있는지, 다음 실행에 필요한 상태를 보존할 수 있는지, 외부의 승인 절차와 연결할 수 있는지를 확인합니다. 부족한 책임만 보완하면 모델별, 제품별 기존 기능을 활용하면서 운영 복잡성을 줄일 수 있습니다.</p>
-<p>반대로 결과에 여러 필수 조건이 존재하고, 실행 중 오류가 발생하며, 수정된 결과를 다시 확인할 수 있는 업무는 반복 제어를 검토할 가치가 있습니다. 실행 횟수, 비용, 외부 시스템의 변경 가능성도 함께 고려합니다. 자료를 읽는 동작과 실제 결제를 요청하는 동작은 반복의 위험이 다릅니다. 외부 효과가 발생하는 작업에서는 재실행 가능 여부와 승인 조건을 먼저 확인해야 합니다.</p>
+<p>반복 제어의 적용 판단은 산출물의 관찰 가능성과 완료 조건의 검증 가능성에서 시작합니다. 반복 실행의 진전을 판단하려면 관찰 가능한 완료 조건과 검증 근거를 확보해야 합니다. 한 번의 실행과 사람의 확인으로 충분한 자료 요약 업무에는 단일 실행 방식이 경제적일 수 있습니다.</p>
+<p>제품의 목표 기능을 사용하기 전에 기존 하네스가 어떤 책임을 이미 제공하는지 조사합니다. Claude Code에서 턴 단위 반복을 설계할 때는 제품이 지원하는 목표 조건 설정 기능을 업무의 반복 요구와 대조합니다. Codex에서 지속적인 작업 목표가 필요한 경우에도 해당 스레드의 Goal 상태를 활용할 수 있는지 확인합니다. [<a href="#ref-15">15</a>, <a href="#ref-19">19</a>] 여러 저장소의 업무 승인과 별도 업무 시스템의 상태를 통합하는 경우에는 공통 승인 정책, 상태 수집 및 통합 판정의 책임을 정의하고 제품 기능과 대조하여 구현 위치를 결정합니다.</p>
+<p>기능 비교는 실제 입력 계약, 반환 결과와 제어 가능 범위를 기준으로 수행합니다. 외부에서 결과를 확인할 수 있는지, 현재 작업을 멈출 수 있는지, 다음 실행에 필요한 상태를 보존할 수 있는지, 외부의 승인 절차와 연결할 수 있는지를 확인합니다. 기존 기능에 충족된 책임을 배정하고 추가 요구에 필요한 기능을 보완하여 운영 구조를 구성합니다.</p>
+<p>여러 필수 조건을 검사하고 오류를 수정한 결과를 다시 검증할 수 있는 업무는 반복 제어의 적용 후보입니다. 실행 횟수, 비용, 외부 시스템의 변경 가능성도 함께 고려합니다. 자료를 읽는 동작과 실제 결제를 요청하는 동작은 반복의 위험이 다릅니다. 외부 효과가 발생하는 작업에서는 재실행 가능 여부와 승인 조건을 먼저 확인해야 합니다.</p>
 <p>기존 기능이나 단일 실행 방식을 선택하는 것도 설계 결과입니다. 한 번의 실행 뒤 사람이 바로 확인하는 편이 더 안전하고 경제적이라면 그 검토 지점과 책임자를 명시하면 됩니다. 반대로 여러 실행 주체의 결과를 통합하거나 장시간 수행되는 업무라면 상태 보존, 정체 감지와 중단 정책을 상위 제어에 두는 편이 적절할 수 있습니다. 핵심은 업무에 필요한 제어 책임을 모두 확보하는 것입니다.</p>
 <p>도입을 결정하기 전에 기존 기능의 경계에서 한 번의 실패를 추적합니다. 실행 결과에 오류 정보가 남아 있는지, 이를 다음 실행에 전달할 수 있는지, 합격 조건을 강제할 수 있는지, 상태와 전체 예산을 보존할 수 있는지 확인합니다. 기존 하네스가 필요한 책임을 충족하는 범위를 확인하고 추가로 필요한 기능만 보완합니다. 별도의 상위 제어는 여러 업무 단위의 수용 여부를 통합하거나 기존 실행의 경계를 넘어 지속 상태를 관리해야 하는 경우에 고려합니다.</p>
-<p>기존 하네스의 기능을 조사할 때는 기능 이름보다 책임의 충족 여부를 확인합니다. 내장 목표 기능이 검증과 재실행을 지원하더라도 여러 저장소의 결과를 하나의 업무로 수용하는 기능이 없다면 그 책임만 상위 제어에 둡니다. 반대로 단일 저장소의 테스트 통과만 요구하는 작업에서는 별도 실행 관리 프로그램이 오히려 상태를 중복 관리하게 만들 수 있습니다.</p>
+<p>여러 저장소를 통합하는 업무에서는 각 저장소의 내장 목표 기능에 개별 검증과 재실행을 맡기고, 공통 수용 기준에 따른 결과 통합 책임을 상위 제어에 배정할 수 있습니다. 단일 저장소의 테스트 통과를 목표로 하는 작업은 내장 기능의 검증, 상태 관리 및 실행 한도 지원 범위를 확인하여 하나의 제어 주체에 책임을 배정할 수 있습니다.</p>
 </section>
