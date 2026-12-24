@@ -41,7 +41,7 @@
 <p>이 실습에서 의도적으로 첫 결과에 오류를 넣은 이유는 검증 및 복구 경로를 일정한 조건으로 시험하기 위해서입니다. 실제 업무에서 원자료가 고정되어 있고 처리 규칙을 확정할 수 있다면 일반 프로그램으로 정확한 보고서를 한 번에 작성하는 편이 간단합니다. 이 프로그램은 오류가 있는 산출물에 대해 반복 제어가 검증, 수정, 상태 갱신을 어떻게 수행하는지 확인하는 기준 구현입니다. 에이전트 도입의 타당성은 실제 업무 조건에서 별도로 평가합니다.</p>
 <h2 id="ch10-s02">10.2 최소 실행 루프 구현</h2>
 <p><code>loop_demo.py</code>의 <code>run</code> 함수는 실행을 시작하거나 이전 체크포인트를 복원합니다. <code>write_report</code> 함수는 보고서를 작성하는 모의 실행 주체입니다. 최초 회차에서는 금액을 정확하게 옮기지만 총액을 24,000원으로 잘못 기록하도록 구현했습니다. 작성 함수에는 이전 보고서와 피드백을 전달하여 후속 회차에서 오류 정보를 활용할 수 있게 합니다.</p>
-<p>다음은 작성 함수에서 총액을 수정하는 부분입니다. <code>report</code>는 이전 산출물의 복사본이고 <code>feedback</code>은 충족하지 못한 검사 항목 목록입니다. <code>SOURCE</code>는 기준 원자료, <code>mode</code>는 실습의 작성 전략입니다.</p>
+<p>다음은 작성 함수에서 총액을 수정하는 부분입니다. <code>report</code>는 이전 산출물의 복사본이고 <code>feedback</code>은 미충족 검사 항목 목록입니다. <code>SOURCE</code>는 기준 원자료, <code>mode</code>는 실습의 작성 전략입니다.</p>
 <pre><code class="language-python">if mode == "repair" and "total" in feedback:
     report["total"] = sum(SOURCE.values())
 return report
