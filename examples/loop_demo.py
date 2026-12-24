@@ -5,8 +5,8 @@ import os
 import uuid
 from pathlib import Path
 
-SOURCE = {"E01": 12000, "E02": 8000, "E03": 5000}
-POLICY = "expense-v1"
+SOURCE = {"E01": 12, "E02": 8, "E03": 5}
+POLICY = "document-index-v1"
 SCHEMA = 1
 
 def verify(report):
@@ -14,15 +14,15 @@ def verify(report):
         return ["format"]
     rows = report["items"]
     if any(not isinstance(row, dict) or type(row.get("id")) is not str
-           or "amount" not in row for row in rows) or "total" not in report:
+           or "pages" not in row for row in rows) or "total" not in report:
         return ["format"]
     ids = [row["id"] for row in rows]
     errors = []
     if sorted(ids) != sorted(SOURCE):
         errors.append("items")
-    if any(type(row["amount"]) is not int or
-           row["amount"] != SOURCE.get(row["id"]) for row in rows):
-        errors.append("amounts")
+    if any(type(row["pages"]) is not int or
+           row["pages"] != SOURCE.get(row["id"]) for row in rows):
+        errors.append("page_counts")
     if type(report["total"]) is not int or report["total"] != sum(SOURCE.values()):
         errors.append("total")
     return errors
@@ -32,8 +32,8 @@ def write_report(previous, feedback, mode):
     if mode == "error":
         raise OSError("simulated write failure")
     if previous is None:
-        return {"items": [{"id": k, "amount": v} for k, v in SOURCE.items()],
-                "total": 24000}
+        return {"items": [{"id": k, "pages": v} for k, v in SOURCE.items()],
+                "total": 24}
     report = json.loads(json.dumps(previous))
     if mode == "repair" and "total" in feedback:
         report["total"] = sum(SOURCE.values())

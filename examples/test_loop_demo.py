@@ -13,7 +13,7 @@ class LoopTests(unittest.TestCase):
     def test_success(self):
         s = run(self.path)
         self.assertEqual((s["status"], s["round"], s["feedback"]), ("completed", 2, []))
-        self.assertEqual(s["report"]["total"], 25000)
+        self.assertEqual(s["report"]["total"], 25)
 
     def test_stall(self):
         s = run(self.path, mode="blind")
@@ -35,9 +35,9 @@ class LoopTests(unittest.TestCase):
         s = run(self.path, mode="error")
         self.assertEqual(s["status"], "failed")
 
-    def test_duplicate_and_wrong_amount(self):
-        report = {"items": [{"id": "E01", "amount": 0}, {"id": "E01", "amount": 12000}], "total": 25000}
-        self.assertEqual(verify(report), ["items", "amounts"])
+    def test_duplicate_and_wrong_pages(self):
+        report = {"items": [{"id": "E01", "pages": 0}, {"id": "E01", "pages": 12}], "total": 25}
+        self.assertEqual(verify(report), ["items", "page_counts"])
 
     def test_checkpoint_policy_mismatch(self):
         run(self.path, pause_after=1)
@@ -49,16 +49,16 @@ class LoopTests(unittest.TestCase):
 
     def test_source_unchanged(self):
         run(self.path)
-        self.assertEqual(SOURCE, {"E01": 12000, "E02": 8000, "E03": 5000})
+        self.assertEqual(SOURCE, {"E01": 12, "E02": 8, "E03": 5})
 
     def test_invalid_report_shape(self):
         for report in (None, [], {}, {"items": {}}, {"items": [None], "total": 0},
-                       {"items": [{"id": 1, "amount": 100}], "total": 0}):
+                       {"items": [{"id": 1, "pages": 100}], "total": 0}):
             with self.subTest(report=report):
                 self.assertEqual(verify(report), ["format"])
 
     def test_invalid_report_total_type(self):
-        report = {"items": [{"id": k, "amount": v} for k, v in SOURCE.items()], "total": "25000"}
+        report = {"items": [{"id": k, "pages": v} for k, v in SOURCE.items()], "total": "25"}
         self.assertEqual(verify(report), ["total"])
 
     def test_terminal_resume_denied(self):
