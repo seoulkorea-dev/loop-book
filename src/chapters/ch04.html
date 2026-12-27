@@ -37,8 +37,7 @@
 <p>각 행동의 선행 조건을 정의하면 불필요한 호출을 줄일 수 있습니다. 수정 대상이 확정되지 않았으면 읽기와 검사만 허용하고, 변경 후보가 확정되면 승인된 경로에서 수정하도록 합니다. 모델이 새 행동을 제안하는 것은 유연하게 유지하되 행동의 허용 여부는 실행기가 확인합니다. 행동 단위에 적용하는 검사와 업무 전체의 합격 기준은 분리합니다.</p>
 <p>그림 4-1에서 행동 관찰 중심 반복의 관계를 확인할 수 있습니다.</p>
 <figure class="fig diagram" id="fig-4-1">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="765" viewBox="0 0 960 765" role="img" aria-label="행동과 관찰을 연결하여 다음 행동을 선택합니다 — 현재 근거에 따라 허용된 조사 경로를 결정" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="765" viewBox="0 0 960 765" role="img" aria-label="행동과 관찰을 연결하여 다음 행동을 선택합니다 — 현재 근거에 따라 허용된 조사 경로를 결정" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>행동과 관찰을 연결하여 다음 행동을 선택합니다</title>
 <defs><marker id="fig-4-1--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -81,12 +80,12 @@
 <text x="480" y="160" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">근거 전달</text>
 <text x="820" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">요청</text>
 <text x="480" y="352" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">실제 응답</text>
-<text x="370" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">새 관찰로 판단</text>
+<text x="350" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">새 관찰로 판단</text>
 <text x="350" y="545" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">반환</text>
-</svg>
-</div>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 4-1.</span> <span class="caption-title">행동 관찰 중심 반복</span></figcaption>
 </figure>
+
 
 
 <p>행동 중심 구조에서는 다음 도구 호출이 현재 관찰 결과와 연결되어야 합니다. 필요한 문서가 없다는 관찰을 얻었다면 동일 경로를 계속 조회하기보다 허용된 다른 경로를 확인하거나 자료 요청으로 전환하는 것이 가능한 후속 행동입니다. 새로운 관찰 없이 동일 행동을 계속 선택하는 상황은 별도 정체 정책에서 다룹니다.</p>
@@ -103,8 +102,7 @@
 <p>계획을 버전으로 관리하면 이전 계획에서 수행된 결과를 새로운 계획의 어느 단계에 재사용할지 결정할 수 있습니다. 선행 조건이 바뀌지 않은 단계는 결과를 보존하고, 새 조건에 의존하는 단계만 다시 수행합니다. 계획 변경의 근거를 기록해야 후속 실행이 원래 목표를 잃지 않으며, 목표 자체의 변경이 필요한 경우에는 권한 있는 담당자의 결정을 받습니다.</p>
 <p>그림 4-2에서 계획 변경과 결과 승계의 관계를 확인할 수 있습니다.</p>
 <figure class="fig diagram" id="fig-4-2">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="관찰 변화가 영향을 준 계획만 갱신합니다 — 기존 결과의 대상과 선행 조건을 대조" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="관찰 변화가 영향을 준 계획만 갱신합니다 — 기존 결과의 대상과 선행 조건을 대조" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>관찰 변화가 영향을 준 계획만 갱신합니다</title>
 <defs><marker id="fig-4-2--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -129,12 +127,12 @@
 <text x="715.0" y="415" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">영향 있는 단계</text>
 <text x="715.0" y="455" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">재계획 및 관련 기준 검사</text>
 </g>
-<text x="245.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">영향 없음</text>
-<text x="715.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">영향 있음</text>
-</svg>
-</div>
+<text x="185.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">영향 없음</text>
+<text x="655.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">영향 있음</text>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 4-2.</span> <span class="caption-title">계획 변경과 결과 승계</span></figcaption>
 </figure>
+
 
 <p>계획 변경 시 결과 승계 조건: 표 4-2에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
 <div class="table-wrap"><table>
@@ -163,8 +161,7 @@
 <p>검증기가 수정 요구를 반환할 때는 합격 항목과 실패 항목을 나누어 전달합니다. 수정 요청의 범위를 좁히면 불필요한 변경을 줄일 수 있으며, 영향 범위가 확인되지 않을 때는 필요한 재검사 범위를 넓힙니다. 반복 종료 정책에는 모든 조건 충족 외에도 같은 결과의 반복, 근거 부족, 승인 대기와 같은 상태를 정의해야 합니다.</p>
 <p>그림 4-3에서 검증 중심 수정 구조의 관계를 확인할 수 있습니다.</p>
 <figure class="fig diagram" id="fig-4-3">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="765" viewBox="0 0 960 765" role="img" aria-label="검증에서 발견한 오류로 새 후보를 만듭니다 — 평가 기준을 유지하고 수정 범위를 명시" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="765" viewBox="0 0 960 765" role="img" aria-label="검증에서 발견한 오류로 새 후보를 만듭니다 — 평가 기준을 유지하고 수정 범위를 명시" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>검증에서 발견한 오류로 새 후보를 만듭니다</title>
 <defs><marker id="fig-4-3--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -207,12 +204,12 @@
 <text x="480" y="160" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">검사 대상</text>
 <text x="820" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">실패 기준</text>
 <text x="480" y="352" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">수정 요청</text>
-<text x="370" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">추가 수정 가능</text>
+<text x="350" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">추가 수정 가능</text>
 <text x="350" y="545" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">반환</text>
-</svg>
-</div>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 4-3.</span> <span class="caption-title">검증 중심 수정 구조</span></figcaption>
 </figure>
+
 
 
 <p>검증 중심 루프의 수정 범위: 표 4-3에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
