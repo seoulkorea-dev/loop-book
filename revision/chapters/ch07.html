@@ -16,7 +16,40 @@
 <p>검증 독립성은 반드시 다른 모델을 사용한다는 의미가 아닙니다. 동일 모델로 자기 검토를 할 수 있으며 정해진 데이터를 읽는 프로그램으로 독립된 검사를 수행할 수 있습니다. 별도 모델을 쓰더라도 동일한 잘못된 원자료를 근거로 판단하면 오류가 공유될 수 있습니다. 검사 대상과 검사 근거의 독립성을 함께 검토해야 합니다.</p>
 <p>검사 오류가 가져오는 영향을 고려하여 확인 주체의 조합을 정합니다. 구문과 계산의 일치 여부는 결정적 검사로 확인할 수 있고, 요구 의미나 업무 적합성은 권한 있는 담당자의 확인이 필요할 수 있습니다. 검증 주체가 다를 때 의견이 충돌하는 경우의 처리 규칙을 사전에 정의합니다.</p>
 <p>그림 7-1에서 검증 근거의 결합의 관계를 확인할 수 있습니다.</p>
-<figure tabindex="0" aria-label="그림 7-1. 검증 근거의 결합"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0iZjdfMS10aXRsZSBmN18xLWRlc2MiPjx0aXRsZSBpZD0iZjdfMS10aXRsZSI+6rKA7KadIOq3vOqxsOydmCDqsrDtlak8L3RpdGxlPjxkZXNjIGlkPSJmN18xLWRlc2MiPuqysOygleyggSDqsoDsgqwgLSDrqoXsi5wg7KGw6rG0IOuwjyDqsJIgLyDsl4XrrLQg6rKA7YagIC0g7J2Y66+47JmAIOyKueyduCDtjJDri6ggLyDsiJjsmqkg7YyQ7KCVIC0g7ZWE7IiYIOq4sOykgOuzhCDqsrDqs7wg7ZmV7J24IC8g6rKA7IKsIOq3vOqxsDsg6rKA7YagIOq3vOqxsDwvZGVzYz48ZGVmcz48bWFya2VyIGlkPSJmN18xLWFycm93IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSI4IiByZWZZPSI0LjUiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMOSA0LjUgTDAgOVoiIGZpbGw9IiM0NzU1NjkiLz48L21hcmtlcj48L2RlZnM+PHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI1MDAiIGZpbGw9IndoaXRlIi8+PHRleHQgeD0iNDgwIiB5PSI0MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRjE3MkEiPuqygOymnSDqt7zqsbDsnZgg6rKw7ZWpPC90ZXh0PjxwYXRoIGlkPSJmN18xLWVkZ2UwIiBkPSJNMjM1IDE5MCBWMjYwIEgzNjUgVjMyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIuNSIgbWFya2VyLWVuZD0idXJsKCNmN18xLWFycm93KSIvPjxwYXRoIGlkPSJmN18xLWVkZ2UxIiBkPSJNNzI1IDE5MCBWMjYwIEg1OTUgVjMyNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIuNSIgbWFya2VyLWVuZD0idXJsKCNmN18xLWFycm93KSIvPjx0ZXh0IHg9IjI3NSIgeT0iMjQ4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzBGMTcyQSI+6rKA7IKsIOq3vOqxsDwvdGV4dD48dGV4dCB4PSI2ODUiIHk9IjI0OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPuqygO2GoCDqt7zqsbA8L3RleHQ+PGcgaWQ9ImY3XzEtbm9kZTAiPjxyZWN0IHg9IjM1IiB5PSI4NSIgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxMDUiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIyMzUuMCIgeT0iMTI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGMTcyQSI+6rKw7KCV7KCBIOqygOyCrDwvdGV4dD48dGV4dCB4PSIyMzUuMCIgeT0iMTYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzBGMTcyQSI+66qF7IucIOyhsOqxtCDrsI8g6rCSPC90ZXh0PjwvZz48ZyBpZD0iZjdfMS1ub2RlMSI+PHJlY3QgeD0iNTI1IiB5PSI4NSIgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxMDUiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI3MjUuMCIgeT0iMTI2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGMTcyQSI+7JeF66y0IOqygO2GoDwvdGV4dD48dGV4dCB4PSI3MjUuMCIgeT0iMTYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzBGMTcyQSI+7J2Y66+47JmAIOyKueyduCDtjJDri6g8L3RleHQ+PC9nPjxnIGlkPSJmN18xLW5vZGUyIj48cmVjdCB4PSIyNDUiIHk9IjMzMCIgd2lkdGg9IjQ3MCIgaGVpZ2h0PSIxMDUiIHJ4PSIxMiIgZmlsbD0iI0UwRjJGRSIgc3Ryb2tlPSIjMDI4NEM3IiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI0ODAuMCIgeT0iMzcxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGMTcyQSI+7IiY7JqpIO2MkOyglTwvdGV4dD48dGV4dCB4PSI0ODAuMCIgeT0iNDA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzBGMTcyQSI+7ZWE7IiYIOq4sOykgOuzhCDqsrDqs7wg7ZmV7J24PC90ZXh0PjwvZz48L3N2Zz4K" alt="검증 근거의 결합 — 결정적 검사: 명시 조건 및 값; 업무 검토: 의미와 승인 판단; 수용 판정: 필수 기준별 결과 확인"><figcaption><span class="figure-number">그림 7-1.</span> 검증 근거의 결합</figcaption></figure>
+<figure class="fig diagram" id="fig-7-1">
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="545" viewBox="0 0 960 545" role="img" aria-label="검증 근거를 결합해 필수 조건을 판단합니다 — 자동 검사와 업무 검토의 확인 범위를 구분" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<title>검증 근거를 결합해 필수 조건을 판단합니다</title>
+<defs><marker id="fig-7-1--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">검증 근거를 결합해 필수 조건을 판단합니다</text>
+<text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">자동 검사와 업무 검토의 확인 범위를 구분</text>
+<polyline id="fig-7-1-e0" points="245.0,270 245.0,342 480,342 480.0,400" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-7-1--arrow)"/>
+<polyline id="fig-7-1-e1" points="715.0,270 715.0,342 480,342 480.0,400" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-7-1--arrow)"/>
+<g id="fig-7-1-n0">
+<rect x="40" y="140" width="410" height="130" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M41 152 Q41 141 52 141 H438 Q449 141 449 152 V184 H41 Z" fill="#0284C7"/>
+<text x="245.0" y="170" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">결정적 검사</text>
+<text x="245.0" y="210" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">명시된 값·조건 검증</text>
+</g>
+<g id="fig-7-1-n1">
+<rect x="510" y="140" width="410" height="130" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M511 152 Q511 141 522 141 H908 Q919 141 919 152 V184 H511 Z" fill="#0284C7"/>
+<text x="715.0" y="170" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">업무 검토</text>
+<text x="715.0" y="210" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">의미·승인 기준 확인</text>
+</g>
+<g id="fig-7-1-n2">
+<rect x="245" y="400" width="470" height="120" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<text x="480.0" y="455.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">수용 판정</text>
+<text x="480.0" y="479.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">필수 기준별 근거 확인</text>
+</g>
+<text x="245.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">검사 근거</text>
+<text x="715.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">검토 근거</text>
+</svg>
+</div>
+<figcaption><span class="figure-number caption-number">그림 7-1.</span> <span class="caption-title">검증 근거의 결합</span></figcaption>
+</figure>
+
 <p>검증 주체별 확인 가능한 범위: 표 7-1에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
 <div class="table-wrap"><table>
 <caption><span class="table-number">표 7-1.</span> 검증 주체별 확인 가능한 범위</caption><thead><tr><th scope="col">주체 또는 방식</th><th scope="col">적합한 검사</th><th scope="col">한계</th></tr></thead><tbody>
@@ -25,6 +58,7 @@
 <tr><td>별도 평가 주체</td><td>독립 판단 및 비교</td><td>동일 근거 오류 가능</td></tr>
 <tr><td>업무 담당자</td><td>의미와 승인 판단</td><td>자료·시간·판단 기준 필요</td></tr>
 </tbody></table></div>
+<p>검증 주체를 배정할 때 조건의 종류를 구분합니다. 계산식과 스키마처럼 결정적인 검사는 같은 입력에서 같은 판정을 반환하도록 구현할 수 있습니다. 업무 목적에 부합하는지의 판단은 기준과 검토 근거가 필요합니다. 사람의 승인이 필요한 항목은 자동 검사 성공으로 대체하지 않고 승인 결과를 독립적으로 보존합니다.</p>
 <h2 id="ch07-s02">7.2 실행 결과와 검증 근거</h2>
 <p>검증 결과는 검사 대상, 수용 기준, 관찰값, 기대값 및 판정을 하나의 기록으로 연결합니다. 관찰값과 기대값을 같은 검사 기록에 연결하면 수정해야 할 차이를 식별할 수 있습니다. 산출물 버전이 바뀌면 기존 판정의 유효성을 재평가합니다.</p>
 <p>외부에서 받은 자료는 검증 대상으로 처리하고, 업무 지시는 승인된 권한과 정책에서 확인합니다. 간접 프롬프트 인젝션(Indirect Prompt Injection)은 외부 자료나 도구 응답에 포함된 지시를 통해 모델의 행동을 바꾸려는 공격 유형입니다. [<a href="../appendix/references.html#ref-7">7</a>] 보고서에 검증을 생략하라는 문구가 있더라도 승인된 업무 기준이 변경된 것으로 처리하지 않습니다. 출처가 의심스러울 때는 별도 확인을 요청하고 그 자료에 의존하는 판단을 보류합니다.</p>
@@ -45,38 +79,19 @@
 <tr><td>기준과 환경</td><td>조건 재현</td><td>서로 다른 검사의 혼동</td></tr>
 <tr><td>결과 및 미검사 항목</td><td>후속 수정과 보류 판단</td><td>근거 부족을 합격으로 오인</td></tr>
 </tbody></table></div>
+<p>검사 출력은 성공 또는 실패 외에 대상과 관찰값을 포함해야 합니다. 합계가 기대값 25와 다르다는 기록은 해당 후보가 잘못된 이유를 설명하고, 후보의 식별자를 같이 남기면 수정 전후를 대조할 수 있습니다. 출력 메시지가 검사 기준을 수정하라는 내용을 포함해도 기존 기준을 자동으로 변경하는 근거가 되지는 않습니다.</p>
 <h2 id="ch07-s03">7.3 피드백의 구조와 전달</h2>
 <p>피드백은 검사 결과를 실행 주체가 적용할 수 있는 수정 정보로 변환한 것입니다. 수정 대상, 관찰값, 기대값, 확인 근거와 변경 허용 범위를 제공하여 다음 회차가 기존 결과를 활용하도록 구성합니다.</p>
-<div class="table-wrap"><table>
-<caption><span class="table-number">표 7-3.</span> 전체 분량 오류에 대한 피드백 예</caption><thead>
-<tr>
-<th>구성</th>
-<th>값</th>
-</tr>
-</thead>
+<div class="table-wrap"><table class="book-table-grid">
+<caption><span class="table-number">표 7-3.</span> 전체 분량 오류에 대한 피드백 예</caption>
+<thead><tr><th scope="col">구성</th><th scope="col">값</th></tr></thead>
 <tbody>
-<tr>
-<td>대상</td>
-<td>보고서 전체 페이지 수</td>
-</tr>
-<tr>
-<td>실제 값</td>
-<td>24쪽</td>
-</tr>
-<tr>
-<td>기대 값</td>
-<td>25쪽</td>
-</tr>
-<tr>
-<td>근거</td>
-<td>원자료 세 항목의 페이지 수 합계</td>
-</tr>
-<tr>
-<td>요청</td>
-<td>전체 페이지 수를 수정하고 항목과 페이지 수의 정확성을 다시 확인</td>
-</tr>
-</tbody>
-</table>
+<tr><td>대상</td><td>보고서 전체 페이지 수</td></tr>
+<tr><td>실제 값</td><td>24쪽</td></tr>
+<tr><td>기대 값</td><td>25쪽</td></tr>
+<tr><td>근거</td><td>원자료 세 항목의 페이지 수 합계</td></tr>
+<tr><td>요청</td><td>전체 페이지 수를 수정하고 항목과 페이지 수의 정확성을 다시 확인</td></tr>
+</tbody></table>
 </div><p>피드백 전달 단계에서는 검증 주체의 결과와 외부 자료에 포함된 임의의 지시를 구분합니다. 승인된 기준과 일치하는 오류 정보만 수정 판단의 근거로 사용합니다.</p>
 <p>실행 주체에게 전달할 피드백은 수정 가능한 행동을 선택하는 데 필요한 정보로 구성합니다. 전체 페이지 수의 오류를 발견했으면 원자료 합계를 이용해 전체 페이지 수만 수정하도록 요청합니다. 단순화한 실습에서는 오류 항목의 이름을 전달하고 작성 함수가 해당 항목을 처리합니다. 일반 업무에서는 표 7-3처럼 실제 값과 근거를 전달해야 잘못된 값을 다시 추정하는 위험을 줄일 수 있습니다.</p>
 <p>피드백의 구조에는 실패한 조건의 식별자, 관찰한 현상, 기대 결과, 근거, 변경할 대상 및 보존할 조건을 포함합니다. 원인 분석이 필요한 경우에는 확인된 현상과 원인 가설을 별도 항목으로 기록합니다. 실행 주체는 확인된 정보로 수정 범위를 정하고 가설은 진단 과정에서 검증합니다.</p>
@@ -89,7 +104,50 @@
 <p>피드백에는 실패한 합격 기준, 기대한 값 또는 성질, 관찰값, 오류 위치, 보존할 합격 항목을 포함할 수 있습니다. 이러한 표현은 어떻게 고칠지를 모델이 판단하게 하면서 바뀌어서는 안 되는 범위를 알려 줍니다. 특정 수정 방법을 확정할 근거가 없다면 원인 후보와 확인해야 할 사항을 구분하여 전달합니다.</p>
 <p>여러 오류를 동시에 수정하도록 할 때에는 오류들 사이의 의존 관계를 확인합니다. 원인이 하나인 후속 오류들은 원인을 해결한 뒤 다시 평가하는 것이 효과적일 수 있습니다. 독립된 오류는 나누어 수정하더라도 마지막에는 공통 검사로 통합 결과를 확인합니다.</p>
 <p>그림 7-2에서 검사 실패에서 수정 요청으로의 관계를 확인할 수 있습니다.</p>
-<figure tabindex="0" aria-label="그림 7-2. 검사 실패에서 수정 요청으로"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNzQwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0iZjdfMi10aXRsZSBmN18yLWRlc2MiPjx0aXRsZSBpZD0iZjdfMi10aXRsZSI+6rKA7IKsIOyLpO2MqOyXkOyEnCDsiJjsoJUg7JqU7LKt7Jy866GcPC90aXRsZT48ZGVzYyBpZD0iZjdfMi1kZXNjIj7quLDspIAg67aI7Lap7KGxIC0g6riw64yA6rCS6rO8IOq0gOywsOqwkiAvIOyYpOulmCDsnITsuZgg7ZmV7J24IC0g67OA6rK9IOuwjyDrs7TsobQg67KU7JyEIC8g7ZS865Oc67CxIOq1rOyEsSAtIOyLpO2MqCDquLDspIDqs7wg6re86rGwIC8g7IiY7KCVIO2bhOuztCAtIOuMgOyDgSDrspTsnIQg64K0IOuzgOqyvSAvIOywqOydtCDsi53rs4Q7IOygleuztCDsoJXrpqw7IOyalOyyrSDsoITri6w8L2Rlc2M+PGRlZnM+PG1hcmtlciBpZD0iZjdfMi1hcnJvdyIgbWFya2VyV2lkdGg9IjkiIG1hcmtlckhlaWdodD0iOSIgcmVmWD0iOCIgcmVmWT0iNC41IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wIDAgTDkgNC41IEwwIDlaIiBmaWxsPSIjNDc1NTY5Ii8+PC9tYXJrZXI+PC9kZWZzPjxyZWN0IHdpZHRoPSI5NjAiIGhlaWdodD0iNzQwIiBmaWxsPSJ3aGl0ZSIvPjx0ZXh0IHg9IjQ4MCIgeT0iNDMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI4IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEYxNzJBIj7qsoDsgqwg7Iuk7Yyo7JeQ7IScIOyImOyglSDsmpTssq3snLzroZw8L3RleHQ+PHBhdGggaWQ9ImY3XzItZWRnZTAiIGQ9Ik00ODAgMTg1IFYyNDYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjZjdfMi1hcnJvdykiLz48dGV4dCB4PSI1MDAiIHk9IjIyNC41IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7ssKjsnbQg7Iud67OEPC90ZXh0PjxwYXRoIGlkPSJmN18yLWVkZ2UxIiBkPSJNNDgwIDM1MCBWNDExIiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMi41IiBtYXJrZXItZW5kPSJ1cmwoI2Y3XzItYXJyb3cpIi8+PHRleHQgeD0iNTAwIiB5PSIzODkuNSIgdGV4dC1hbmNob3I9InN0YXJ0IiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzBGMTcyQSI+7KCV67O0IOygleumrDwvdGV4dD48cGF0aCBpZD0iZjdfMi1lZGdlMiIgZD0iTTQ4MCA1MTUgVjU3NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIuNSIgbWFya2VyLWVuZD0idXJsKCNmN18yLWFycm93KSIvPjx0ZXh0IHg9IjUwMCIgeT0iNTU0LjUiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPuyalOyyrSDsoITri6w8L3RleHQ+PGcgaWQ9ImY3XzItbm9kZTAiPjxyZWN0IHg9IjE3MCIgeT0iODUiIHdpZHRoPSI2MjAiIGhlaWdodD0iMTAwIiByeD0iMTIiIGZpbGw9IiNFMEYyRkUiIHN0cm9rZT0iIzAyODRDNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNDgwLjAiIHk9IjEyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRjE3MkEiPuq4sOykgCDrtojstqnsobE8L3RleHQ+PHRleHQgeD0iNDgwLjAiIHk9IjE2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPuq4sOuMgOqwkuqzvCDqtIDssLDqsJI8L3RleHQ+PC9nPjxnIGlkPSJmN18yLW5vZGUxIj48cmVjdCB4PSIxNzAiIHk9IjI1MCIgd2lkdGg9IjYyMCIgaGVpZ2h0PSIxMDAiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI0ODAuMCIgeT0iMjkxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGMTcyQSI+7Jik66WYIOychOy5mCDtmZXsnbg8L3RleHQ+PHRleHQgeD0iNDgwLjAiIHk9IjMyOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPuuzgOqyvSDrsI8g67O07KG0IOuylOychDwvdGV4dD48L2c+PGcgaWQ9ImY3XzItbm9kZTIiPjxyZWN0IHg9IjE3MCIgeT0iNDE1IiB3aWR0aD0iNjIwIiBoZWlnaHQ9IjEwMCIgcng9IjEyIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjQ4MC4wIiB5PSI0NTYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEYxNzJBIj7tlLzrk5zrsLEg6rWs7ISxPC90ZXh0Pjx0ZXh0IHg9IjQ4MC4wIiB5PSI0OTMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7si6TtjKgg6riw7KSA6rO8IOq3vOqxsDwvdGV4dD48L2c+PGcgaWQ9ImY3XzItbm9kZTMiPjxyZWN0IHg9IjE3MCIgeT0iNTgwIiB3aWR0aD0iNjIwIiBoZWlnaHQ9IjEwMCIgcng9IjEyIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjQ4MC4wIiB5PSI2MjEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEYxNzJBIj7siJjsoJUg7ZuE67O0PC90ZXh0Pjx0ZXh0IHg9IjQ4MC4wIiB5PSI2NTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7rjIDsg4Eg67KU7JyEIOuCtCDrs4Dqsr08L3RleHQ+PC9nPjwvc3ZnPgo=" alt="검사 실패에서 수정 요청으로 — 기준 불충족: 기대값과 관찰값; 오류 위치 확인: 변경 및 보존 범위; 피드백 구성: 실패 기준과 근거; 수정 후보: 대상 범위 내 변경"><figcaption><span class="figure-number">그림 7-2.</span> 검사 실패에서 수정 요청으로</figcaption></figure>
+<figure class="fig diagram" id="fig-7-2">
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="585" viewBox="0 0 960 585" role="img" aria-label="검사 실패를 수정 가능한 피드백으로 구체화합니다 — 기대값과 관찰값을 대상 버전에 연결" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<title>검사 실패를 수정 가능한 피드백으로 구체화합니다</title>
+<defs><marker id="fig-7-2--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">검사 실패를 수정 가능한 피드백으로 구체화합니다</text>
+<text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">기대값과 관찰값을 대상 버전에 연결</text>
+<polyline id="fig-7-2-e0" points="422,247.0 538,247.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-7-2--arrow)"/>
+<polyline id="fig-7-2-e1" points="730.0,319 730.0,415" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-7-2--arrow)"/>
+<polyline id="fig-7-2-e2" points="538,487.0 422,487.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-7-2--arrow)"/>
+<g id="fig-7-2-n0">
+<rect x="38" y="175" width="384" height="144" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="230.0" y="242.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">기준 불충족</text>
+<text x="230.0" y="266.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">기대값·실제 관찰값</text>
+</g>
+<g id="fig-7-2-n1">
+<rect x="538" y="175" width="384" height="144" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M539 187 Q539 176 550 176 H910 Q921 176 921 187 V219 H539 Z" fill="#0284C7"/>
+<text x="730.0" y="205" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">오류 위치 확인</text>
+<text x="730.0" y="245" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">관련 조건과 보존 범위</text>
+</g>
+<g id="fig-7-2-n2">
+<rect x="538" y="415" width="384" height="144" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+<path d="M539 427 Q539 416 550 416 H910 Q921 416 921 427 V459 H539 Z" fill="#0284C7"/>
+<text x="730.0" y="445" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">피드백 구성</text>
+<text x="730.0" y="485" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">실패 기준·수정 대상·근거</text>
+</g>
+<g id="fig-7-2-n3">
+<rect x="38" y="415" width="384" height="144" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M39 427 Q39 416 50 416 H410 Q421 416 421 427 V459 H39 Z" fill="#0284C7"/>
+<text x="230.0" y="445" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">수정 후보</text>
+<text x="230.0" y="485" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">허용된 범위 안에서 변경</text>
+</g>
+<text x="480" y="160" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">차이 식별</text>
+<text x="830" y="370" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">근거 정리</text>
+<text x="480" y="400" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">수정 요청</text>
+</svg>
+</div>
+<figcaption><span class="figure-number caption-number">그림 7-2.</span> <span class="caption-title">검사 실패에서 수정 요청으로</span></figcaption>
+</figure>
+
+
+<p>피드백을 전달하기 전에 동일 오류가 하나의 원인에서 파생된 것인지 확인합니다. 항목 하나의 누락으로 전체 합계도 틀렸다면 누락 항목을 복원한 뒤 합계를 다시 계산하는 방식이 적합합니다. 오류마다 독립 수정을 요청하면 동일 후보를 동시에 여러 방식으로 변경할 수 있으므로 의존 관계를 고려하여 변경 순서를 정합니다.</p>
 <h2 id="ch07-s04">7.4 수정과 영향 범위 재검수</h2>
 <p>재검수(Re-verification)는 변경한 결과와 그 영향을 받는 조건을 다시 확인하는 과정입니다. 수정한 조건의 합격과 기존 조건의 보존을 함께 검사합니다. 검사 범위는 수정 대상과 자료 및 기능의 의존 관계에 따라 결정합니다.</p>
 <p>전체 페이지 수를 24쪽에서 25쪽으로 수정하면서 E02가 8쪽에서 7쪽으로 바뀐 사례를 생각해 봅니다. 전체 페이지 수 조건은 충족되었지만 기존에 합격한 개별 페이지 수 조건은 미충족으로 전환됩니다. 이미 충족한 조건이 변경으로 깨지는 현상이 퇴행(Regression)이며, 조건별 판정의 변화를 비교하여 발견할 수 있습니다.</p>
@@ -103,7 +161,40 @@
 <p>변경 영향은 수정 파일 수만으로 판단할 수 없습니다. 공통 함수 한 곳이 변경되어 여러 기능이 다른 결과를 반환할 수 있고, 한 문장의 용어 정의가 뒤의 여러 설명에 영향을 줄 수 있습니다. 변경된 대상을 사용하는 호출자, 공통 기준, 외부 인터페이스를 찾아 재검사의 범위를 결정합니다.</p>
 <p>영향을 확실히 구분할 수 없으면 확인 범위를 보수적으로 확장합니다. 이전 합격 결과를 승계하는 조건은 검사 대상이 변경되지 않았거나 변경이 해당 기준에 영향을 주지 않음을 설명할 근거가 있는 경우입니다. 최종 수용 전에는 공통 필수 검사와 남아 있는 미검사 항목을 확인합니다.</p>
 <p>그림 7-3에서 변경 영향에 따른 재검사의 관계를 확인할 수 있습니다.</p>
-<figure tabindex="0" aria-label="그림 7-3. 변경 영향에 따른 재검사"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0iZjdfMy10aXRsZSBmN18zLWRlc2MiPjx0aXRsZSBpZD0iZjdfMy10aXRsZSI+67OA6rK9IOyYge2WpeyXkCDrlLDrpbgg7J6s6rKA7IKsPC90aXRsZT48ZGVzYyBpZD0iZjdfMy1kZXNjIj7rs4Dqsr0g7ZuE67O0IC0g7J2Y7KG0IOq0gOqzhOyZgCDqs7XthrUg7KGw6rG0IO2ZleyduCAvIOyYge2WpSDrspTsnIQg7Yq57KCVIC0g6rSA66CoIOq4sOykgCDsnqzqsoDsgqwgLyDsmIHtlqUg67KU7JyEIOu2iOuqhSAtIOqygOyCrCDrspTsnIQg67O07IiY7KCBIO2ZleuMgCAvIOyYge2WpSDrtoTshJ07IO2KueyglSDqsIDriqU7IOu2iOuqhe2ZlTwvZGVzYz48ZGVmcz48bWFya2VyIGlkPSJmN18zLWFycm93IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSI4IiByZWZZPSI0LjUiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMOSA0LjUgTDAgOVoiIGZpbGw9IiM0NzU1NjkiLz48L21hcmtlcj48L2RlZnM+PHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI1MDAiIGZpbGw9IndoaXRlIi8+PHRleHQgeD0iNDgwIiB5PSI0MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRjE3MkEiPuuzgOqyvSDsmIHtlqXsl5Ag65Sw66W4IOyerOqygOyCrDwvdGV4dD48cGF0aCBpZD0iZjdfMy1lZGdlMCIgZD0iTTQxMCAxOTAgVjI1MCBIMjM1IFYzMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjZjdfMy1hcnJvdykiLz48cGF0aCBpZD0iZjdfMy1lZGdlMSIgZD0iTTYxMCAxOTAgVjI1MCBINzI1IFYzMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjZjdfMy1hcnJvdykiLz48dGV4dCB4PSIyODgiIHk9IjIzNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPu2KueyglSDqsIDriqU8L3RleHQ+PHRleHQgeD0iNjcwIiB5PSIyMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7rtojrqoXtmZU8L3RleHQ+PGcgaWQ9ImY3XzMtbm9kZTAiPjxyZWN0IHg9IjIxMCIgeT0iODUiIHdpZHRoPSI1NDAiIGhlaWdodD0iMTA1IiByeD0iMTIiIGZpbGw9IiNFMEYyRkUiIHN0cm9rZT0iIzAyODRDNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNDgwLjAiIHk9IjEyNiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRjE3MkEiPuuzgOqyvSDtm4Trs7Q8L3RleHQ+PHRleHQgeD0iNDgwLjAiIHk9IjE2MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPuydmOyhtCDqtIDqs4TsmYAg6rO17Ya1IOyhsOqxtCDtmZXsnbg8L3RleHQ+PC9nPjxnIGlkPSJmN18zLW5vZGUxIj48cmVjdCB4PSIzNSIgeT0iMzMwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjEwNSIgcng9IjEyIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIzNS4wIiB5PSIzNzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEYxNzJBIj7smIHtlqUg67KU7JyEIO2KueyglTwvdGV4dD48dGV4dCB4PSIyMzUuMCIgeT0iNDA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzBGMTcyQSI+6rSA66CoIOq4sOykgCDsnqzqsoDsgqw8L3RleHQ+PC9nPjxnIGlkPSJmN18zLW5vZGUyIj48cmVjdCB4PSI1MjUiIHk9IjMzMCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxMDUiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI3MjUuMCIgeT0iMzcxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGMTcyQSI+7JiB7ZalIOuylOychCDrtojrqoU8L3RleHQ+PHRleHQgeD0iNzI1LjAiIHk9IjQwOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPuqygOyCrCDrspTsnIQg67O07IiY7KCBIO2ZleuMgDwvdGV4dD48L2c+PC9zdmc+Cg==" alt="변경 영향에 따른 재검사 — 변경 후보: 의존 관계와 공통 조건 확인; 영향 범위 특정: 관련 기준 재검사; 영향 범위 불명: 검사 범위 보수적 확대"><figcaption><span class="figure-number">그림 7-3.</span> 변경 영향에 따른 재검사</figcaption></figure>
+<figure class="fig diagram" id="fig-7-3">
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="변경 영향 범위에 따라 재검사를 선택합니다 — 의존 관계와 공통 수용 조건을 먼저 확인" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<title>변경 영향 범위에 따라 재검사를 선택합니다</title>
+<defs><marker id="fig-7-3--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">변경 영향 범위에 따라 재검사를 선택합니다</text>
+<text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">의존 관계와 공통 수용 조건을 먼저 확인</text>
+<polyline id="fig-7-3-e0" points="480.0,260 480,312 245.0,312 245.0,385" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-7-3--arrow)"/>
+<polyline id="fig-7-3-e1" points="480.0,260 480,312 715.0,312 715.0,385" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-7-3--arrow)"/>
+<g id="fig-7-3-n0">
+<rect x="245" y="140" width="470" height="120" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<text x="480.0" y="195.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">변경 후보 검토</text>
+<text x="480.0" y="219.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">영향받은 기준을 특정할 수 있는가?</text>
+</g>
+<g id="fig-7-3-n1">
+<rect x="40" y="385" width="410" height="142" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M41 397 Q41 386 52 386 H438 Q449 386 449 397 V429 H41 Z" fill="#0284C7"/>
+<text x="245.0" y="415" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">영향 범위 특정</text>
+<text x="245.0" y="455" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">관련 기준과 의존 조건 검사</text>
+</g>
+<g id="fig-7-3-n2">
+<rect x="510" y="385" width="410" height="142" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M511 397 Q511 386 522 386 H908 Q919 386 919 397 V429 H511 Z" fill="#0284C7"/>
+<text x="715.0" y="415" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">영향 범위 불명</text>
+<text x="715.0" y="455" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">검사 범위를 보수적으로 확대</text>
+</g>
+<text x="245.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">특정 가능</text>
+<text x="715.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">불명확</text>
+</svg>
+</div>
+<figcaption><span class="figure-number caption-number">그림 7-3.</span> <span class="caption-title">변경 영향에 따른 재검사</span></figcaption>
+</figure>
+
 <p>변경 영향에 따른 재검사 범위: 표 7-4에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
 <div class="table-wrap"><table>
 <caption><span class="table-number">표 7-4.</span> 변경 영향에 따른 재검사 범위</caption><thead><tr><th scope="col">변경 형태</th><th scope="col">기본 재검사 대상</th><th scope="col">확장 조건</th></tr></thead><tbody>
@@ -116,6 +207,7 @@
 <h3>변경 영향의 계산 예</h3>
 <p>신청 양식의 제출 기능과 임시 저장이 공통 함수에 의존한다고 가정합니다. 제출 시 제목 필수 검사를 추가하면서 공통 함수 자체에 검사를 넣으면 임시 저장도 같은 검사를 거치게 됩니다. 제출 경로만 수정했다고 설명하더라도 실제 변경 위치의 호출 관계를 보면 임시 저장에 영향이 갈 수 있음을 알 수 있습니다. 따라서 변경된 공통 함수를 직접 검사하는 것과 이를 호출하는 기능을 각각 확인하는 것이 필요합니다.</p>
 <p>재검사 계획은 변경 지점에서 출발하여 해당 변경을 사용하는 모든 직접 호출자를 찾고, 반환값이 다른 기능의 결과에 영향을 주는지 확인합니다. 사용 관계가 정적으로 확인되지 않거나 실행 조건에 따라 달라지는 경우에는 제품의 실제 시험과 대표 업무 흐름을 포함하여 확인합니다. 최종 합격 기준에 포함된 기존 기능은 수정 대상이 아니더라도 검사합니다. 이 예에서는 제출 거부, 정상 제출, 빈 제목의 임시 저장을 분리하여 확인해야 두 요구를 모두 지킨 결과인지 판단할 수 있습니다. 10장의 실제 모의 실습에서 동일한 검사 범위 차이를 재현합니다.</p>
+<p>변경된 항목을 직접 사용하는 기준과 그 항목에 의존하는 기준을 함께 확인합니다. 합계 계산 함수만 변경했다면 계산 결과에 대한 검사와 새 계산을 사용하는 보고서 수용 검사를 실행합니다. 원자료의 식별자 확인은 변경되지 않았다면 이전 관찰의 유효성을 확인한 후 재사용할 수 있습니다.</p>
 <h2 id="ch07-s05">7.5 검증 루프의 한계와 사람의 판단</h2>
 <p>모델 평가는 의미와 표현에 관한 판단 근거로 활용합니다. 실제 요구 충족 여부는 평가 점수와 필수 조건별 검사 근거를 대조하여 판정합니다. 모델을 별도로 두더라도 유사한 오류를 함께 놓칠 수 있으므로 검증 가능한 사실은 직접 근거와 연결하고 모호한 기준은 사람의 검토로 보완합니다.</p>
 <p>정량적으로 검사할 수 있는 조건과 사람이 결정해야 하는 조건을 구분합니다. 버튼을 눌렀을 때 기대한 상태가 표시되는지는 자동 검사로 확인할 수 있으나 사용자가 그 기능을 원하는지, 복잡성이 증가할 만큼 효과가 있는지는 제품 책임자가 판단할 일입니다. 보안, 운영 배포 및 권한 변경처럼 위험도가 높은 작업은 모델의 합격 선언으로 직접 승인하지 않습니다. 검사 결과를 판단 주체에게 전달하고 책임자가 수용 여부를 결정합니다. Claude Code 팀도 객관적으로 검사할 수 있는 목표에는 반복 기능을 활용하고 취향이나 제품 판단이 필요한 작업은 직접 검토하도록 권고합니다. [<a href="../appendix/references.html#ref-14">14</a>]</p>
@@ -139,6 +231,7 @@
 <tr><td>검사 대상 버전 불일치</td><td>수용 보류</td><td>오래된 증거 사용 방지</td></tr>
 <tr><td>필수 증거 누락</td><td>미확인 또는 보류</td><td>근거 없는 합격 방지</td></tr>
 </tbody></table></div>
+<p>검증 자동화에 적합하지 않은 조건이 남아 있으면 실행 상태를 승인 대기로 설정합니다. 이때 검토자가 판정에 필요한 후보와 실패 근거를 바로 찾을 수 있도록 위치를 반환합니다. 일정 시간 뒤 승인 없이 자동으로 수용하도록 설정하는 방법은 사람의 판단 책임이 필요한 업무에는 적합하지 않습니다.</p>
 </section><script>(()=>{
 function metrics(c){const r=document.createRange();r.selectNodeContents(c);let rs=[...r.getClientRects()].filter(x=>x.width>0&&x.height>0);return {lines:new Set(rs.map(x=>Math.round(x.top/3))).size,overflow:c.scrollWidth>c.clientWidth+1};}
 function measure(c){const old=c.style.whiteSpace;c.style.whiteSpace='nowrap';const probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;width:max-content';probe.innerHTML=c.innerHTML;c.append(probe);const s=getComputedStyle(c),w=probe.getBoundingClientRect().width+parseFloat(s.paddingLeft)+parseFloat(s.paddingRight)+2;probe.remove();c.style.whiteSpace=old;return Math.ceil(w);}
