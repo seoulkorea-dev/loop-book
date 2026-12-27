@@ -65,8 +65,7 @@ state.update(report=report, feedback=errors)
 <p>구현에서 중요한 것은 반복문 안에서 성공과 실패의 후속 처리가 실제로 갈라지는 지점입니다. 오류가 없는 경우 다음 회차를 시작하지 않으며, 오류가 있는 경우에는 개선 가능성과 실행 한도를 판단하여 진행합니다. 모의 프로그램의 변수와 실제 제품의 설정은 일대일로 대응되지 않습니다. 프로그램은 구조의 작동 원리를 보여 주는 독립 시험입니다.</p>
 <p>그림 10-1에서 모의 프로그램의 실행 제어 구성의 관계를 확인할 수 있습니다.</p>
 <figure class="fig diagram" id="fig-10-1">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="765" viewBox="0 0 960 765" role="img" aria-label="모의 프로그램은 작성·검증·제어를 분리합니다 — 후보와 오류 목록, 회차 및 상태를 연결" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="765" viewBox="0 0 960 765" role="img" aria-label="모의 프로그램은 작성·검증·제어를 분리합니다 — 후보와 오류 목록, 회차 및 상태를 연결" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>모의 프로그램은 작성·검증·제어를 분리합니다</title>
 <defs><marker id="fig-10-1--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -109,12 +108,12 @@ state.update(report=report, feedback=errors)
 <text x="480" y="160" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">후보</text>
 <text x="820" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">오류 목록</text>
 <text x="480" y="352" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">기록</text>
-<text x="370" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">계속 시 다음 회차</text>
+<text x="360" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">계속 시 다음 회차</text>
 <text x="350" y="545" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">종료</text>
-</svg>
-</div>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 10-1.</span> <span class="caption-title">모의 프로그램의 실행 제어 구성</span></figcaption>
 </figure>
+
 
 
 <p>최소 루프 구성별 확인 사항: 표 10-3에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
@@ -143,8 +142,7 @@ state.update(report=report, feedback=errors)
 <p>검사 기능을 확장할 때에는 기존 합격 예와 새 오류 예를 함께 시험합니다. 실패하는 입력이 정확히 어떤 오류를 반환하는지 확인하면 수정 함수가 어떤 피드백을 받아야 하는지 알 수 있습니다. 작성 후보가 검사 결과를 반영하지 못하는 경우 제어기가 끝없이 반복하지 않고 정체나 한도 상태를 반환하는지 확인합니다.</p>
 <p>그림 10-2에서 색인 보고서의 개별 검사와 합계 검사의 관계를 확인할 수 있습니다.</p>
 <figure class="fig diagram" id="fig-10-2">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="545" viewBox="0 0 960 545" role="img" aria-label="항목값과 합계를 각각 검사합니다 — 합계가 맞아도 잘못된 항목이 존재할 수 있음" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="545" viewBox="0 0 960 545" role="img" aria-label="항목값과 합계를 각각 검사합니다 — 합계가 맞아도 잘못된 항목이 존재할 수 있음" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>항목값과 합계를 각각 검사합니다</title>
 <defs><marker id="fig-10-2--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -170,12 +168,12 @@ state.update(report=report, feedback=errors)
 <text x="480.0" y="430" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">검증 결과</text>
 <text x="480.0" y="470" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">모든 필수 오류를 기록</text>
 </g>
-<text x="245.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">개별 오류</text>
-<text x="715.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">합계 오류</text>
-</svg>
-</div>
+<text x="185.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">개별 오류</text>
+<text x="655.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">합계 오류</text>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 10-2.</span> <span class="caption-title">색인 보고서의 개별 검사와 합계 검사</span></figcaption>
 </figure>
+
 
 <p>색인 보고서의 오류 검출 범위: 표 10-4에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
 <div class="table-wrap"><table>
