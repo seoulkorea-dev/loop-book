@@ -429,6 +429,15 @@ python loop_demo.py --checkpoint fail.json --mode error
 <p>신청 양식 실습의 원래 함수는 제목이 없는 신청의 제출을 허용합니다. 첫 수정은 필수 검사를 추가하지만 제출인지 임시 저장인지 구분하지 않고 호출합니다. 이 방식은 새 제출 조건을 충족하더라도 빈 제목의 임시 저장이 실패하게 만들 수 있습니다. 수리 함수는 제출 경로일 때만 validate_required를 호출하고 나머지 처리는 원래 함수에 위임합니다. 이 코드를 기준으로 새 기능과 보존 기능 사이의 검사 범위를 확인할 수 있습니다.</p>
 <p>실습 결과를 평가할 때는 두 신규 검사가 합격했다는 사실과 세 필수 검사가 모두 합격했다는 사실을 명확히 구분합니다. 전자는 신규 요구에 대한 결과이고 후자는 기존 임시 저장 기능을 포함한 수용 근거입니다. 시험 결과에는 전체 시험 수와 실패한 시험 이름이 반환되므로 어떤 기준을 확인하고 무엇을 놓쳤는지 볼 수 있습니다. 실제 제품의 수정 결과를 평가할 때에도 이 검사 계약을 사용할 수 있지만, 해당 제품에서 새 코드를 작성해 실행한 결과는 별도 환경에서 확인해야 합니다. 모의 코드의 합격을 제품 성능의 증거로 확대해서는 안 됩니다.</p>
 <p>실습 결과를 실제 제품에 옮길 때의 검증 대상은 모델 이름이 아니라 권한과 상태, 검사 결과를 전달하는 위치입니다. 해당 제품에서 목표 설정이나 재개 기능을 직접 시험할 수 없는 경우에는 문서 기준의 적용 설계와 실제 실행 결과를 구분합니다. 모의 프로그램 성공은 해당 제어 알고리즘의 시험 결과로만 해석합니다.</p>
+
+<h2 id="ch10-summary">핵심 정리와 점검 질문</h2>
+<p>이 장의 Python 모의 실습은 작성 함수, 검증 함수와 실행 제어를 분리하고 오류 피드백, 체크포인트, 재개, 실행 한도가 어떻게 연결되는지 확인합니다. 정상 사례뿐 아니라 실패와 기존 기능 퇴행 사례도 시험하여 판정의 근거를 확보합니다.</p>
+<p>실습의 성공은 해당 모의 프로그램과 시험 조건에서 확인한 결과입니다. 실제 에이전트 제품에 적용할 때는 권한, 상태 저장, 검증 결과를 전달할 위치를 해당 환경에서 별도로 확인해야 합니다.</p>
+<ul>
+<li>실습에서 작성 함수와 검증 함수, 제어 함수가 각각 어떤 조건과 결과를 다루는지 설명할 수 있습니까?</li>
+<li>잘못된 합계, 개별 값 오류, 한도 도달이나 재개 실패를 어떤 시험으로 확인합니까?</li>
+<li>실제 제품에 적용할 때 모의 프로그램과 달라지는 권한 및 상태 저장 조건은 무엇입니까?</li>
+</ul>
 </section><script>(()=>{
 function metrics(c){const r=document.createRange();r.selectNodeContents(c);let rs=[...r.getClientRects()].filter(x=>x.width>0&&x.height>0);return {lines:new Set(rs.map(x=>Math.round(x.top/3))).size,overflow:c.scrollWidth>c.clientWidth+1};}
 function measure(c){const old=c.style.whiteSpace;c.style.whiteSpace='nowrap';const probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;width:max-content';probe.innerHTML=c.innerHTML;c.append(probe);const s=getComputedStyle(c),w=probe.getBoundingClientRect().width+parseFloat(s.paddingLeft)+parseFloat(s.paddingRight)+2;probe.remove();c.style.whiteSpace=old;return Math.ceil(w);}

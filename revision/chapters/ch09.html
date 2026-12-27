@@ -489,6 +489,15 @@
 <tr><td>부적합 조건</td><td>환경 전환·독립 작업 규모가 큰 경우</td><td>공유 변경 충돌·통합 비용이 큰 경우</td></tr>
 </tbody></table></div>
 <p>실행 구조를 선택하는 기준은 제어 요소의 수보다 필요한 책임을 누가 수행할 수 있는지입니다. 한 에이전트가 여러 결과를 안전하게 확인할 수 있으면 단일 실행 흐름으로 유지합니다. 독립 조사나 검토 때문에 범위 분리가 필요한 경우에는 하위 작업의 계약과 상위 통합 책임을 설계하고 전체 비용을 집계합니다.</p>
+
+<h2 id="ch09-summary">핵심 정리와 점검 질문</h2>
+<p>정상 완료는 필수 조건의 충족을 의미하며, 한도 도달이나 복구 불가능한 실패는 업무가 미완료인 상태에서 실행을 멈춘 것입니다. 제어 주체는 검사 결과, 진전, 남은 자원과 승인 상태를 함께 고려합니다.</p>
+<p>횟수·시간·비용 등의 한도는 추가 실행을 제한하는 기준입니다. 마지막 허용 회차의 검증은 수행하며, 사람의 승인이 필요한 단계는 대기 상태로 남기고 승인 범위를 확인한 후 재개합니다.</p>
+<ul>
+<li>정상 완료, 미완료 중단, 승인 대기의 상태와 후속 조치를 구분할 수 있습니까?</li>
+<li>허용 회차와 비용을 어떤 범위로 집계하며 한도에 도달했을 때 무엇을 반환합니까?</li>
+<li>추가 실행이 가치가 없는 경우와 사람의 승인 또는 판단이 필요한 경우를 어떻게 구분합니까?</li>
+</ul>
 </section><script>(()=>{
 function metrics(c){const r=document.createRange();r.selectNodeContents(c);let rs=[...r.getClientRects()].filter(x=>x.width>0&&x.height>0);return {lines:new Set(rs.map(x=>Math.round(x.top/3))).size,overflow:c.scrollWidth>c.clientWidth+1};}
 function measure(c){const old=c.style.whiteSpace;c.style.whiteSpace='nowrap';const probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;width:max-content';probe.innerHTML=c.innerHTML;c.append(probe);const s=getComputedStyle(c),w=probe.getBoundingClientRect().width+parseFloat(s.paddingLeft)+parseFloat(s.paddingRight)+2;probe.remove();c.style.whiteSpace=old;return Math.ceil(w);}
