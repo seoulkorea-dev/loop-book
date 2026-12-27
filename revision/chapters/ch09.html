@@ -106,72 +106,82 @@
 <h2 id="ch09-s05">9.5 종료 제어 정책의 적용</h2>
 <p>그림 9-1은 검증 결과에 따라 실행을 계속할지, 승인을 기다릴지, 종료할지 판단하는 흐름을 보여 줍니다. 종료할 때는 완료 여부와 멈춘 이유를 기록합니다.</p>
 <figure class="fig diagram" id="fig-9-1">
-<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="880" viewBox="0 0 960 880" role="img" aria-label="목표 판정과 후속 실행의 상태를 구분합니다 — 실행·검증 후 필수 조건, 권한, 한도 및 복구 가능성을 판단" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="1020" viewBox="0 0 960 1020" role="img" aria-label="목표 판정과 후속 실행의 상태를 구분합니다 — 승인 대기는 중간 상태, 미완료와 실패는 사유를 반환" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>목표 판정과 후속 실행의 상태를 구분합니다</title>
 <defs><marker id="fig-9-1--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">목표 판정과 후속 실행의 상태를 구분합니다</text>
-<text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">실행·검증 후 필수 조건, 권한, 한도 및 복구 가능성을 판단</text>
-<polyline id="fig-9-1-e0" points="480.0,250 480.0,315" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
-<polyline id="fig-9-1-e1" points="250,372.5 154,372.5 154.0,520" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
-<polyline id="fig-9-1-e2" points="710,372.5 820,372.5 820,470 644,470 644.0,520" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
-<polyline id="fig-9-1-e3" points="644.0,640 644,690 131.5,690 131.5,735" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
-<polyline id="fig-9-1-e4" points="644.0,640 644,690 362.5,690 362.5,735" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
-<polyline id="fig-9-1-e5" points="644.0,640 644,690 593.5,690 593.5,735" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
-<polyline id="fig-9-1-e6" points="644.0,640 644,690 826.5,690 826.5,735" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
-<g id="fig-9-1-n0">
-<rect x="250" y="135" width="460" height="115" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<path d="M251 147 Q251 136 262 136 H698 Q709 136 709 147 V179 H251 Z" fill="#0284C7"/>
-<text x="480.0" y="165" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">실행 및 검증</text>
-<text x="480.0" y="205" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">산출물과 검사 근거</text>
+<text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">승인 대기는 중간 상태, 미완료와 실패는 사유를 반환</text>
+<polyline id="fig-9-1-e0" points="480.0,245 480.0,295" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
+<polyline id="fig-9-1-e1" points="310,345.0 170,345 170.0,455" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
+<polyline id="fig-9-1-e2" points="480.0,395 480,420 570,420 570.0,455" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
+<polyline id="fig-9-1-e3" points="570.0,555 570,615 130,615 130.0,680" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
+<polyline id="fig-9-1-e4" points="570.0,555 570,615 365,615 365.0,680" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
+<polyline id="fig-9-1-e5" points="570.0,555 570,615 600,615 600.0,680" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
+<polyline id="fig-9-1-e6" points="570.0,555 570,615 825,615 825.0,680" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
+<polyline id="fig-9-1-e7" points="825.0,800 825,900 942,900 942,195 650,195.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
+<polyline id="fig-9-1-e8" points="130.0,800 130,950 18,950 18,575 330,575 330,505 370,505.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-9-1--arrow)"/>
+<g id="fig-9-1-a">
+<rect x="310" y="145" width="340" height="100" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M311 157 Q311 146 322 146 H638 Q649 146 649 157 V189 H311 Z" fill="#0284C7"/>
+<text x="480.0" y="175" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">실행 및 검증</text>
+<text x="480.0" y="215" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">현재 후보와 근거</text>
 </g>
-<g id="fig-9-1-n1">
-<rect x="250" y="315" width="460" height="115" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
-<text x="480.0" y="367.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">완료 조건 충족?</text>
-<text x="480.0" y="391.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">전체 필수 조건 대조</text>
+<g id="fig-9-1-b">
+<rect x="310" y="295" width="340" height="100" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<text x="480.0" y="340.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">필수 조건 충족?</text>
+<text x="480.0" y="364.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">전체 완료 기준 대조</text>
 </g>
-<g id="fig-9-1-n2">
-<rect x="24" y="520" width="260" height="120" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
-<path d="M25 532 Q25 521 36 521 H272 Q283 521 283 532 V564 H25 Z" fill="#625D52"/>
-<text x="154.0" y="550" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">정상 완료</text>
-<text x="154.0" y="590" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">전체 조건 충족</text>
+<g id="fig-9-1-c">
+<rect x="40" y="455" width="260" height="100" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
+<path d="M41 467 Q41 456 52 456 H288 Q299 456 299 467 V499 H41 Z" fill="#625D52"/>
+<text x="170.0" y="485" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">정상 완료</text>
+<text x="170.0" y="525" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">전체 필수 조건 충족</text>
 </g>
-<g id="fig-9-1-n3">
-<rect x="352" y="520" width="584" height="120" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
-<text x="644.0" y="575.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">후속 실행 판단</text>
-<text x="644.0" y="599.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">권한·한도·복구·정체</text>
+<g id="fig-9-1-d">
+<rect x="370" y="455" width="400" height="100" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<text x="570.0" y="500.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">후속 실행 판단</text>
+<text x="570.0" y="524.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">권한·한도·복구·정체</text>
 </g>
-<g id="fig-9-1-n4">
-<rect x="24" y="735" width="215" height="120" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
-<text x="131.5" y="790.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">승인 대기</text>
-<text x="131.5" y="814.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">승인 후 재확인</text>
+<g id="fig-9-1-e">
+<rect x="30" y="680" width="200" height="120" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="130.0" y="723.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">승인 대기</text>
+<text x="130.0" y="747.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">결정 도착 후</text>
+<text x="130.0" y="771.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">조건 재확인</text>
 </g>
-<g id="fig-9-1-n5">
-<rect x="255" y="735" width="215" height="120" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
-<path d="M256 747 Q256 736 267 736 H458 Q469 736 469 747 V779 H256 Z" fill="#625D52"/>
-<text x="362.5" y="765" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">미완료 종료</text>
-<text x="362.5" y="805" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">정체·한도·취소</text>
+<g id="fig-9-1-f">
+<rect x="255" y="680" width="220" height="120" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
+<path d="M256 692 Q256 681 267 681 H463 Q474 681 474 692 V724 H256 Z" fill="#625D52"/>
+<text x="365.0" y="710" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">미완료 반환</text>
+<text x="365.0" y="750" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">정체·한도·취소</text>
 </g>
-<g id="fig-9-1-n6">
-<rect x="486" y="735" width="215" height="120" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="593.5" y="790.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">실패</text>
-<text x="593.5" y="814.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">복구 불가</text>
+<g id="fig-9-1-g">
+<rect x="500" y="680" width="200" height="120" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
+<path d="M501 692 Q501 681 512 681 H688 Q699 681 699 692 V724 H501 Z" fill="#625D52"/>
+<text x="600.0" y="710" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">실패 반환</text>
+<text x="600.0" y="750" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">복구 불가</text>
 </g>
-<g id="fig-9-1-n7">
-<rect x="717" y="735" width="219" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<path d="M718 747 Q718 736 729 736 H924 Q935 736 935 747 V779 H718 Z" fill="#0284C7"/>
-<text x="826.5" y="765" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">수정 및 저장</text>
-<text x="826.5" y="805" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">다음 회차</text>
+<g id="fig-9-1-h">
+<rect x="725" y="680" width="200" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M726 692 Q726 681 737 681 H913 Q924 681 924 692 V724 H726 Z" fill="#0284C7"/>
+<text x="825.0" y="710" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">수정 및 저장</text>
+<text x="825.0" y="750" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">다음 회차 준비</text>
 </g>
-<text x="124" y="485" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">충족</text>
-<text x="860" y="450" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미충족</text>
-<text x="131.5" y="680" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">승인 필요</text>
-<text x="362.5" y="680" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">중단 조건</text>
-<text x="583.5" y="680" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">복구 불가</text>
-<text x="826.5" y="680" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">계속 가능</text>
+<text x="120" y="400" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">충족</text>
+<text x="645" y="415" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미충족</text>
+<text x="195" y="650" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">승인 필요</text>
+<text x="425" y="650" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">중단 조건</text>
+<text x="665" y="650" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">복구 불가</text>
+<text x="880" y="650" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">계속 가능</text>
+<text x="760" y="890" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">다음 회차 실행</text>
+<text x="180" y="600" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">승인 결과 대조</text>
 </svg></div>
 <figcaption><span class="figure-number caption-number">그림 9-1.</span> <span class="caption-title">실행 결과에 따른 종료 제어</span></figcaption>
 </figure>
+
+
+
+
 
 
 <p>상위 제어 주체는 작성 결과의 검증 상태를 평가하고 필수 조건을 모두 충족하면 정상 완료로 전환합니다. 조건이 남아 있으면 후속 실행 가능성을 판단합니다. 승인이 필요하면 대기하고, 복구 가능하며 자원이 남아 있으면 수정과 상태 저장을 거쳐 다음 회차를 시작합니다. 정체, 한도 도달, 사용자 취소 및 복구 불가능한 실패는 각각의 이유와 함께 기록합니다.</p>
@@ -180,7 +190,7 @@
 
 <h3>종료 정책의 경계 조건 시험</h3>
 <p>종료 규칙은 조건이 하나씩 성립할 때뿐 아니라 여러 조건이 동시에 성립할 때의 결과도 정의해야 합니다. 마지막 회차에 합격한 결과를 얻은 상황, 마지막 회차에서 필수 승인 조건이 미충족인 상황, 시험 결과를 확보하지 못한 상황은 서로 다른 판정이 필요합니다.</p>
-<p>그림 9-2에서 마지막 회차에서 품질과 한도 판단의 관계를 확인할 수 있습니다.</p>
+<p>그림 9-2는 마지막 허용 회차에도 필수 기준을 검사해야 한다는 점을 보여 줍니다. 한도 도달 자체는 목표 충족의 근거가 아닙니다.</p>
 <figure class="fig diagram" id="fig-9-2">
 <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="마지막 회차에서도 품질 판정을 수행합니다 — 한도는 다음 회차 진입 조건이며 검증을 대체하지 않음" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>마지막 회차에서도 품질 판정을 수행합니다</title>
@@ -263,7 +273,7 @@
 
 <h3>구성 대안의 시험 범위</h3>
 <p>제품 기능을 조합하기 전에 업무 단위와 판정 주체를 정하고 지원되는 실행 인터페이스를 조사합니다. 단일 실행과 기존 검사를 연결한 구성부터 시험하여 부족한 자동화 능력이 무엇인지 식별합니다. 목표 반복 기능이 필요한 경우 현재 사용 환경에서 실행과 종료 조건을 제어하고 검사할 수 있는지 확인합니다.</p>
-<p>그림 9-3에서 최소 구성에서 외부 제어 검토까지의 관계를 확인할 수 있습니다.</p>
+<p>그림 9-3에서는 내장 기능을 동일 업무에서 시험한 뒤 부족한 상태 관리 또는 검증 책임이 있을 때만 별도 제어를 검토합니다.</p>
 <figure class="fig diagram" id="fig-9-3">
 <div class="svg-wrap">
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="585" viewBox="0 0 960 585" role="img" aria-label="기존 실행 기능에서 필요한 제어만 확장합니다 — 동일 업무를 시험한 결과로 부족한 통제 파악" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
