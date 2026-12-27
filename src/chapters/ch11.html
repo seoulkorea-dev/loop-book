@@ -14,34 +14,43 @@
 <p>각 평가 방식은 같은 목표와 입력 자료, 검사 기준, 권한을 사용합니다. 외부 환경의 변화로 같은 조건을 만들 수 없으면 달라진 조건을 기록하고 결과 해석을 제한합니다. 이전 방식이 사람의 검사와 수정에 의존했다면 그 사람의 투입 시간도 함께 비교합니다.</p>
 <p>그림 11-1에서는 기준선과 개선 방식에 같은 초기 자료와 검사 기준을 적용하여 성공률·자원 사용량을 비교합니다.</p>
 <figure class="fig diagram" id="fig-11-1">
-<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="545" viewBox="0 0 960 545" role="img" aria-label="기준선과 개선 방식을 같은 조건에서 평가합니다 — 동일 목표·초기 입력·검사·자원 측정 범위" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
-<title>기준선과 개선 방식을 같은 조건에서 평가합니다</title>
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="630" viewBox="0 0 960 630" role="img" aria-label="동일한 조건에서 기준선과 개선 방식을 비교합니다 — 대표 업무 표본·동일 권한·동일 자원 측정 단위" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<title>동일한 조건에서 기준선과 개선 방식을 비교합니다</title>
 <defs><marker id="fig-11-1--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">기준선과 개선 방식을 같은 조건에서 평가합니다</text>
-<text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">동일 목표·초기 입력·검사·자원 측정 범위</text>
-<polyline id="fig-11-1-e0" points="245.0,270 245.0,342 480,342 480.0,400" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-1--arrow)"/>
-<polyline id="fig-11-1-e1" points="715.0,270 715.0,342 480,342 480.0,400" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-1--arrow)"/>
-<g id="fig-11-1-n0">
-<rect x="40" y="140" width="410" height="130" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<path d="M41 152 Q41 141 52 141 H438 Q449 141 449 152 V184 H41 Z" fill="#0284C7"/>
-<text x="245.0" y="170" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">기준선 실행</text>
-<text x="245.0" y="210" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">기존 처리 방식·실제 기록</text>
+<text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">동일한 조건에서 기준선과 개선 방식을 비교합니다</text>
+<text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">대표 업무 표본·동일 권한·동일 자원 측정 단위</text>
+<polyline id="fig-11-1-input-left" data-from="setup" data-to="left" points="480.0,224 480,260 245,260 245.0,300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-1--arrow)"/>
+<polyline id="fig-11-1-input-right" data-from="setup" data-to="right" points="480,260 715,260 715.0,300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-1--arrow)"/>
+<polyline id="fig-11-1-left-result" data-from="left" data-to="result" points="245.0,408 245,460 95,460 95,544.0 170,544.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-1--arrow)"/>
+<polyline id="fig-11-1-right-result" data-from="right" data-to="result" points="715.0,408 715,460 865,460 865,544.0 790,544.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-1--arrow)"/>
+<g id="fig-11-1-setup">
+<rect x="170" y="140" width="620" height="84" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+<path d="M171 152 Q171 141 182 141 H778 Q789 141 789 152 V184 H171 Z" fill="#0284C7"/>
+<text x="480.0" y="170" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">공통 실험 계약</text>
+<text x="480.0" y="210" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">목표·입력 버전·검사·최대 회차</text>
 </g>
-<g id="fig-11-1-n1">
-<rect x="510" y="140" width="410" height="130" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<path d="M511 152 Q511 141 522 141 H908 Q919 141 919 152 V184 H511 Z" fill="#0284C7"/>
-<text x="715.0" y="170" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">개선 방식 실행</text>
-<text x="715.0" y="210" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">새 정책·실제 기록</text>
+<g id="fig-11-1-left">
+<rect x="30" y="300" width="430" height="108" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M31 312 Q31 301 42 301 H448 Q459 301 459 312 V344 H31 Z" fill="#0284C7"/>
+<text x="245.0" y="330" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">기준선 실행</text>
+<text x="245.0" y="370" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">기존 방식 실제 기록</text>
+<text x="245.0" y="394" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">사람 확인 시간 포함</text>
 </g>
-<g id="fig-11-1-n2">
-<rect x="245" y="400" width="470" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<path d="M246 412 Q246 401 257 401 H703 Q714 401 714 412 V444 H246 Z" fill="#0284C7"/>
-<text x="480.0" y="430" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">공통 평가</text>
-<text x="480.0" y="470" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">성공률·품질·회차·시간·비용</text>
+<g id="fig-11-1-right">
+<rect x="500" y="300" width="430" height="108" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M501 312 Q501 301 512 301 H918 Q929 301 929 312 V344 H501 Z" fill="#0284C7"/>
+<text x="715.0" y="330" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">개선 방식 실행</text>
+<text x="715.0" y="370" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">변경된 정책 실제 기록</text>
+<text x="715.0" y="394" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">사람 확인 시간 포함</text>
 </g>
-<text x="245.0" y="370" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">기준선 결과</text>
-<text x="655.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">개선 결과</text>
+<g id="fig-11-1-result">
+<rect x="170" y="490" width="620" height="108" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
+<path d="M171 502 Q171 491 182 491 H778 Q789 491 789 502 V534 H171 Z" fill="#625D52"/>
+<text x="480.0" y="520" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">공통 평가</text>
+<text x="480.0" y="560" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">성공률·품질·회차·시간·비용</text>
+<text x="480.0" y="584" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">조건 차이가 있으면 별도 기록</text>
+</g>
 </svg></div>
 <figcaption><span class="figure-number caption-number">그림 11-1.</span> <span class="caption-title">기준선과 개선 방식의 공통 평가</span></figcaption>
 </figure>
@@ -117,51 +126,51 @@
 <p>한 번의 개선 실험에서는 가능한 한 변경 요인을 제한합니다. 검사 기준과 모델, 정책을 동시에 바꾸면 결과가 어떤 변경 때문에 달라졌는지 구분하기 어렵습니다. 다른 조건을 유지하고 새로운 정책을 적용한 결과를 이전 기준선과 비교하여 품질과 비용의 변화를 확인합니다.</p>
 <p>그림 11-2는 관찰된 병목에 대응하여 한 요소를 변경하고 동일한 조건에서 비교한 결과로 운영 정책을 선택하는 과정입니다.</p>
 <figure class="fig diagram" id="fig-11-2">
-<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="765" viewBox="0 0 960 765" role="img" aria-label="평가 근거를 사용해 정책을 제한적으로 개선합니다 — 한 번에 한 요인을 바꾸고 동일 조건에서 비교" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
-<title>평가 근거를 사용해 정책을 제한적으로 개선합니다</title>
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="790" viewBox="0 0 960 790" role="img" aria-label="한 가지 제어 요인을 바꾸고 같은 조건에서 효과를 비교합니다 — 시간 지연을 목표·실행·검사·승인 구간으로 나누어 관찰" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<title>한 가지 제어 요인을 바꾸고 같은 조건에서 효과를 비교합니다</title>
 <defs><marker id="fig-11-2--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">평가 근거를 사용해 정책을 제한적으로 개선합니다</text>
-<text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">한 번에 한 요인을 바꾸고 동일 조건에서 비교</text>
-<polyline id="fig-11-2-e0" points="422,235.0 538,235.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-2--arrow)"/>
-<polyline id="fig-11-2-e1" points="730.0,295 730.0,370" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-2--arrow)"/>
-<polyline id="fig-11-2-e2" points="538,430.0 422,430.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-2--arrow)"/>
-<polyline id="fig-11-2-e3" points="230.0,370 230.0,295" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-2--arrow)"/>
-<polyline id="fig-11-2-e4" points="230.0,490 230,560 480,560 480.0,620" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-2--arrow)"/>
-<g id="fig-11-2-n0">
-<rect x="38" y="175" width="384" height="120" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
-<path d="M39 187 Q39 176 50 176 H410 Q421 176 421 187 V219 H39 Z" fill="#0284C7"/>
-<text x="230.0" y="205" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">실행 관찰</text>
-<text x="230.0" y="245" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">품질·시간·실패 기록</text>
+<text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">한 가지 제어 요인을 바꾸고 같은 조건에서 효과를 비교합니다</text>
+<text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">시간 지연을 목표·실행·검사·승인 구간으로 나누어 관찰</text>
+<polyline id="fig-11-2-e1" data-from="one" data-to="two" points="370,209.0 590,209.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-2--arrow)"/>
+<polyline id="fig-11-2-e2" data-from="two" data-to="three" points="755.0,263 755.0,370" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-2--arrow)"/>
+<polyline id="fig-11-2-e3" data-from="three" data-to="four" points="590,424.0 370,424.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-2--arrow)"/>
+<polyline id="fig-11-2-repeat" data-from="four" data-to="one" points="205.0,370 205.0,263" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-2--arrow)"/>
+<polyline id="fig-11-2-exit" data-from="four" data-to="out" points="205.0,478 205,580 480,580 480.0,645" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-11-2--arrow)"/>
+<g id="fig-11-2-one">
+<rect x="40" y="155" width="330" height="108" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+<path d="M41 167 Q41 156 52 156 H358 Q369 156 369 167 V199 H41 Z" fill="#0284C7"/>
+<text x="205.0" y="185" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">실행 관찰</text>
+<text x="205.0" y="225" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">품질·시간·실패 기록</text>
 </g>
-<g id="fig-11-2-n1">
-<rect x="538" y="175" width="384" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<path d="M539 187 Q539 176 550 176 H910 Q921 176 921 187 V219 H539 Z" fill="#0284C7"/>
-<text x="730.0" y="205" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">병목 분석</text>
-<text x="730.0" y="245" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">원인과 제어 지점</text>
+<g id="fig-11-2-two">
+<rect x="590" y="155" width="330" height="108" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M591 167 Q591 156 602 156 H908 Q919 156 919 167 V199 H591 Z" fill="#0284C7"/>
+<text x="755.0" y="185" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">병목 분석</text>
+<text x="755.0" y="225" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">지연 구간·원인 후보</text>
 </g>
-<g id="fig-11-2-n2">
-<rect x="538" y="370" width="384" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<path d="M539 382 Q539 371 550 371 H910 Q921 371 921 382 V414 H539 Z" fill="#0284C7"/>
-<text x="730.0" y="400" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">정책 변경</text>
-<text x="730.0" y="440" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">변경 요인을 한정</text>
+<g id="fig-11-2-three">
+<rect x="590" y="370" width="330" height="108" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M591 382 Q591 371 602 371 H908 Q919 371 919 382 V414 H591 Z" fill="#0284C7"/>
+<text x="755.0" y="400" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">정책 변경 시험</text>
+<text x="755.0" y="440" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">변경 요인 하나로 제한</text>
 </g>
-<g id="fig-11-2-n3">
-<rect x="38" y="370" width="384" height="120" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
-<text x="230.0" y="425.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">비교 평가</text>
-<text x="230.0" y="449.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">품질과 자원 변화 대조</text>
+<g id="fig-11-2-four">
+<rect x="40" y="370" width="330" height="108" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<text x="205.0" y="419.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">비교 평가</text>
+<text x="205.0" y="443.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">기준선과 품질·비용 대조</text>
 </g>
-<g id="fig-11-2-n4">
-<rect x="245" y="620" width="470" height="120" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
-<path d="M246 632 Q246 621 257 621 H703 Q714 621 714 632 V664 H246 Z" fill="#625D52"/>
-<text x="480.0" y="650" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">운영 정책 반영</text>
-<text x="480.0" y="690" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">승인된 개선만 반영·불리하면 유지</text>
+<g id="fig-11-2-out">
+<rect x="245" y="645" width="470" height="108" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
+<path d="M246 657 Q246 646 257 646 H703 Q714 646 714 657 V689 H246 Z" fill="#625D52"/>
+<text x="480.0" y="675" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">운영 정책 결정</text>
+<text x="480.0" y="715" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">승인된 개선만 반영·불리하면 유지</text>
 </g>
-<text x="480" y="160" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">측정</text>
-<text x="820" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">원인 후보</text>
-<text x="480" y="352" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">한정된 변경</text>
-<text x="370" y="323" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">추가 개선 필요</text>
-<text x="350" y="545" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">적용 판단</text>
+<text x="480" y="197" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">측정 근거</text>
+<text x="815" y="320" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">한정된 전략</text>
+<text x="480" y="410" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">비교 결과</text>
+<text x="130" y="320" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">추가 개선</text>
+<text x="345" y="565" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">적용 판단</text>
 </svg></div>
 <figcaption><span class="figure-number caption-number">그림 11-2.</span> <span class="caption-title">평가 근거로 개선하는 과정</span></figcaption>
 </figure>
