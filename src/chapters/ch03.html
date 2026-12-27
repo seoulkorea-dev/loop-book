@@ -254,8 +254,7 @@
 <p>선택한 구성을 검증하려면 업무 시작, 실행 실패, 수용, 보류 후 재개라는 대표 경로를 시험합니다. 실제로 어떤 정보가 반환되었으며 누가 다음 행동을 결정했는지 기록합니다. 필요한 기능이 기존 구성에 이미 존재한다면 그것을 재사용하는 것이 설계 결과입니다. 루프를 크게 구성하는 것 자체가 목표가 아니며, 작고 확인 가능한 제어를 우선하는 것이 책임 경계를 명확하게 유지합니다.</p>
 <p>그림 3-3에서 기존 검사와 목표 반복의 결합 관계를 확인할 수 있습니다.</p>
 <figure class="fig diagram" id="fig-3-3">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="545" viewBox="0 0 960 545" role="img" aria-label="내장 반복과 기존 검사를 연결해 수용합니다 — 검증 능력이 있는 기존 도구를 재사용" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="545" viewBox="0 0 960 545" role="img" aria-label="내장 반복과 기존 검사를 연결해 수용합니다 — 검증 능력이 있는 기존 도구를 재사용" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>내장 반복과 기존 검사를 연결해 수용합니다</title>
 <defs><marker id="fig-3-3--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -280,12 +279,12 @@
 <text x="480.0" y="455.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">상위 수용 판단</text>
 <text x="480.0" y="479.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">공통 필수 기준에 대조</text>
 </g>
-<text x="245.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">검사 결과</text>
-<text x="715.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">실행 결과</text>
-</svg>
-</div>
+<text x="185.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">검사 결과</text>
+<text x="655.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">실행 결과</text>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 3-3.</span> <span class="caption-title">기존 검사와 목표 반복의 결합</span></figcaption>
 </figure>
+
 
 <p>추가 제어를 설계하기 전에 기존 기능으로 목표 명시, 검사 실행, 반복 제한, 재개가 가능한지 실제 동일 업무로 확인합니다. 부족한 기능이 상태 복원뿐이면 상태 저장과 재개 검사를 보완하고 기존의 모델 호출 흐름은 유지합니다. 별도의 외부 제어 전체가 필요한지는 누락된 통제의 범위에 따라 결정합니다.</p>
 </section>
