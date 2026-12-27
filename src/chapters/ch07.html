@@ -29,13 +29,13 @@
 <rect x="40" y="140" width="410" height="130" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <path d="M41 152 Q41 141 52 141 H438 Q449 141 449 152 V184 H41 Z" fill="#0284C7"/>
 <text x="245.0" y="170" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">결정적 검사</text>
-<text x="245.0" y="210" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">명시된 값·조건 검증</text>
+<text x="245.0" y="210" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">명시된 값, 조건 검증</text>
 </g>
 <g id="fig-7-1-n1">
 <rect x="510" y="140" width="410" height="130" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <path d="M511 152 Q511 141 522 141 H908 Q919 141 919 152 V184 H511 Z" fill="#0284C7"/>
 <text x="715.0" y="170" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">업무 검토</text>
-<text x="715.0" y="210" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">의미·승인 기준 확인</text>
+<text x="715.0" y="210" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">의미, 승인 기준 확인</text>
 </g>
 <g id="fig-7-1-n2">
 <rect x="245" y="400" width="470" height="120" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
@@ -49,13 +49,13 @@
 </figure>
 
 
-<p>검증 주체별 확인 가능한 범위: 표 7-1에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
+<p>검사 주체마다 잘 확인하는 범위와 놓치는 범위가 있습니다. 표 7-1에서 이를 비교합니다.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
 <caption>표 7-1. 검증 주체별 확인 가능한 범위</caption><thead><tr><th scope="col">주체 또는 방식</th><th scope="col">적합한 검사</th><th scope="col">한계</th></tr></thead><tbody>
 <tr><td>결정적 프로그램</td><td>자료 값, 형식, 테스트</td><td>명시된 조건 이외의 평가 불가</td></tr>
 <tr><td>생성 주체의 자기 검토</td><td>오류 후보, 설명 일관성</td><td>공유된 잘못된 전제</td></tr>
 <tr><td>별도 평가 주체</td><td>독립 판단 및 비교</td><td>동일 근거 오류 가능</td></tr>
-<tr><td>업무 담당자</td><td>의미와 승인 판단</td><td>자료·시간·판단 기준 필요</td></tr>
+<tr><td>업무 담당자</td><td>의미와 승인 판단</td><td>자료, 시간, 판단 기준 필요</td></tr>
 </tbody></table></div>
 <p>검증 주체를 배정할 때 조건의 종류를 구분합니다. 계산식과 스키마처럼 결정적인 검사는 같은 입력에서 같은 판정을 반환하도록 구현할 수 있습니다. 업무 목적에 부합하는지의 판단은 기준과 검토 근거가 필요합니다. 사람의 승인이 필요한 항목은 자동 검사 성공으로 대체하지 않고 승인 결과를 독립적으로 보존합니다.</p>
 <h2 id="ch07-s02">7.2 실행 결과와 검증 근거</h2>
@@ -70,7 +70,7 @@
 <h3>증거 수집과 확인 가능성</h3>
 <p>도구의 정상 반환값만 기록하면 실제로 무엇을 검사했는지 알기 어려울 수 있습니다. 검사 명령, 결과 코드, 출력 요약, 대상 버전, 검사되지 않은 항목을 함께 남기면 다른 주체가 같은 조건을 확인할 수 있습니다. 실패 원인이 오류 출력에 포함되어 있으면 수정 범위를 좁히는 데 활용합니다.</p>
 <p>관찰 데이터 속 자연어는 업무에서 승인한 지시와 구분합니다. 외부 파일이나 도구의 결과가 기존 목표 또는 권한을 바꾸라고 요구하더라도 그 자체로 승인된 것은 아닙니다. 검사에 필요한 사실을 추출할 수 있지만 권한 변경은 별도 정책과 책임 주체의 확인을 거칩니다.</p>
-<p>검사 기록의 구성: 표 7-2에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
+<p>검사 기록에서 항목 하나가 빠지면 어떤 문제가 생기는지는 표 7-2에 정리했습니다.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
 <caption>표 7-2. 검사 기록의 구성</caption><thead><tr><th scope="col">기록 항목</th><th scope="col">사용 목적</th><th scope="col">누락 시 문제</th></tr></thead><tbody>
 <tr><td>검사 대상 버전</td><td>현재 산출물과 대조</td><td>옛 결과의 잘못된 수용</td></tr>
@@ -117,7 +117,7 @@
 <g id="fig-7-2-n0">
 <rect x="38" y="175" width="384" height="144" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="230.0" y="242.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">기준 불충족</text>
-<text x="230.0" y="266.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">기대값·실제 관찰값</text>
+<text x="230.0" y="266.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">기대값, 실제 관찰값</text>
 </g>
 <g id="fig-7-2-n1">
 <rect x="538" y="175" width="384" height="144" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -129,7 +129,7 @@
 <rect x="538" y="415" width="384" height="144" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
 <path d="M539 427 Q539 416 550 416 H910 Q921 416 921 427 V459 H539 Z" fill="#0284C7"/>
 <text x="730.0" y="445" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">피드백 구성</text>
-<text x="730.0" y="485" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">실패 기준·수정 대상·근거</text>
+<text x="730.0" y="485" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">실패 기준, 수정 대상, 근거</text>
 </g>
 <g id="fig-7-2-n3">
 <rect x="38" y="415" width="384" height="144" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -153,12 +153,12 @@
 <p>이 사례의 검사 비용은 작으므로 보고서를 수정할 때 항목, 페이지 수, 전체 페이지 수 세 조건을 모두 다시 검사합니다. 복잡한 업무에서는 변경된 산출물과 의존 관계를 근거로 검사 범위를 정할 수 있습니다. 이전 검사 결과의 재사용은 검사 대상과 기준의 동일성을 확인한 근거를 바탕으로 결정합니다.</p>
 <p>재검수 범위는 수정한 위치와 그 변경에 의존하는 산출물 및 합격 기준을 기준으로 정합니다. 수정한 정보가 다른 산출물의 입력이나 판단 기준으로 사용되는지를 확인해야 합니다. 문서의 원자료가 변경되면 해당 자료를 근거로 만든 표와 결론도 다시 확인해야 할 수 있습니다. 코드의 공통 함수가 변경되면 그 함수를 호출하는 기능도 재검수 대상이 됩니다.</p>
 <p>검수 근거를 재사용하려면 검사 대상과 기준 버전의 동일성, 변경 영향 범위를 확인합니다. 의존 관계가 확인되지 않으면 관련 검사를 보수적으로 다시 실행합니다. 검사 비용이 큰 시스템은 검사 항목과 입력과 산출물의 의존 관계를 기록하여 재검수 범위를 산정할 수 있습니다.</p>
-<p>코드 수정에서는 변경된 함수만 확인하는 단위 테스트와 그 함수를 사용하는 기존 기능에 대한 검사를 구분합니다. 신청 양식에 제목 필수 검사를 추가할 때 제출 과정은 조건을 충족하지만 같은 검사를 임시 저장에도 적용하여 기존 동작을 훼손할 수 있습니다. 변경된 검사를 삭제하거나 기존 기대값을 낮추는 방식으로 오류를 없애는 것은 보존 조건을 만족시키지 않습니다. 공통 함수를 어디에서 사용하는지 확인하고, 수정한 분기와 기존 분기를 각각 검사합니다.</p>
-<p>검사 비용이 작거나 영향관계가 불명확하면 전체 검사를 다시 실행합니다. 일부만 실행할 경우에는 생략하는 검사와 그 이유를 기록합니다. 새로운 버전에서 발생한 오류를 발견했을 때 이전 판정 근거를 일괄 폐기할 필요는 없지만, 변경의 영향을 받은 조건은 새 근거가 확보될 때까지 수용하지 않습니다.</p>
+
+
 
 <h3>영향 범위의 판정</h3>
 <p>변경 영향은 수정 파일 수만으로 판단할 수 없습니다. 공통 함수 한 곳이 변경되어 여러 기능이 다른 결과를 반환할 수 있고, 한 문장의 용어 정의가 뒤의 여러 설명에 영향을 줄 수 있습니다. 변경된 대상을 사용하는 호출자, 공통 기준, 외부 인터페이스를 찾아 재검사의 범위를 결정합니다.</p>
-<p>영향을 확실히 구분할 수 없으면 확인 범위를 보수적으로 확장합니다. 이전 합격 결과를 승계하는 조건은 검사 대상이 변경되지 않았거나 변경이 해당 기준에 영향을 주지 않음을 설명할 근거가 있는 경우입니다. 최종 수용 전에는 공통 필수 검사와 남아 있는 미검사 항목을 확인합니다.</p>
+<p>영향을 확실히 구분할 수 없으면 확인 범위를 보수적으로 확장합니다. 이전 합격 결과를 승계하는 조건은 검사 대상이 변경되지 않았거나 변경이 해당 기준에 영향을 주지 않음을 설명할 근거가 있는 경우입니다. 최종 수용 전에는 공통 필수 검사와 남아 있는 미검사 항목을 확인합니다. 일부만 실행할 경우에는 생략하는 검사와 그 이유를 기록합니다.</p>
 <p>그림 7-3처럼 변경의 영향 범위를 특정할 수 있을 때에는 관련 조건만 재검사하고, 범위가 불명확하면 검사 범위를 확대합니다.</p>
 <figure class="fig diagram" id="fig-7-3">
 <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="변경 영향 범위에 따라 재검사를 선택합니다 — 의존 관계와 공통 수용 조건을 먼저 확인" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
@@ -193,7 +193,7 @@
 </figure>
 
 
-<p>변경 영향에 따른 재검사 범위: 표 7-4에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
+<p>표 7-4는 변경 형태별 기본 재검사 대상과 범위를 넓혀야 하는 조건을 보여 줍니다.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
 <caption>표 7-4. 변경 영향에 따른 재검사 범위</caption><thead><tr><th scope="col">변경 형태</th><th scope="col">기본 재검사 대상</th><th scope="col">확장 조건</th></tr></thead><tbody>
 <tr><td>국소 자료 값 수정</td><td>해당 값과 파생 값</td><td>집계나 보고서에 연결</td></tr>
@@ -202,8 +202,8 @@
 <tr><td>검사 기준 수정</td><td>새 기준 및 이전 결과</td><td>수용 판정 변경</td></tr>
 </tbody></table></div>
 
-<h3>변경 영향의 계산 예</h3>
-<p>신청 양식의 제출 기능과 임시 저장이 공통 함수에 의존한다고 가정합니다. 제출 시 제목 필수 검사를 추가하면서 공통 함수 자체에 검사를 넣으면 임시 저장도 같은 검사를 거치게 됩니다. 제출 경로만 수정했다고 설명하더라도 실제 변경 위치의 호출 관계를 보면 임시 저장에 영향이 갈 수 있음을 알 수 있습니다. 따라서 변경된 공통 함수를 직접 검사하는 것과 이를 호출하는 기능을 각각 확인하는 것이 필요합니다.</p>
+<h3>변경 영향의 적용 예</h3>
+<p>신청 양식의 제출 기능과 임시 저장이 공통 함수에 의존한다고 가정합니다. 제출 시 제목 필수 검사를 추가하면서 공통 함수 자체에 검사를 넣으면 임시 저장도 같은 검사를 거치게 됩니다. 제출 경로만 수정했다고 설명하더라도 실제 변경 위치의 호출 관계를 보면 임시 저장에 영향이 갈 수 있음을 알 수 있습니다. 따라서 변경된 공통 함수를 직접 검사하는 것과 이를 호출하는 기능을 각각 확인하는 것이 필요합니다. 변경된 검사를 삭제하거나 기존 기대값을 낮추는 방식으로 오류를 없애는 것은 보존 조건을 만족시키지 않습니다.</p>
 <p>재검사 계획은 변경 지점에서 출발하여 해당 변경을 사용하는 모든 직접 호출자를 찾고, 반환값이 다른 기능의 결과에 영향을 주는지 확인합니다. 사용 관계가 정적으로 확인되지 않거나 실행 조건에 따라 달라지는 경우에는 제품의 실제 시험과 대표 업무 흐름을 포함하여 확인합니다. 최종 합격 기준에 포함된 기존 기능은 수정 대상이 아니더라도 검사합니다. 이 예에서는 제출 거부, 정상 제출, 빈 제목의 임시 저장을 분리하여 확인해야 두 요구를 모두 지킨 결과인지 판단할 수 있습니다. 10장의 실제 모의 실습에서 동일한 검사 범위 차이를 재현합니다.</p>
 <p>변경된 항목을 직접 사용하는 기준과 그 항목에 의존하는 기준을 함께 확인합니다. 합계 계산 함수만 변경했다면 계산 결과에 대한 검사와 새 계산을 사용하는 보고서 수용 검사를 실행합니다. 원자료의 식별자 확인은 변경되지 않았다면 이전 관찰의 유효성을 확인한 후 재사용할 수 있습니다.</p>
 <h2 id="ch07-s05">7.5 자동 검증의 한계와 사람의 판정</h2>
@@ -221,7 +221,7 @@
 <h3>검사의 오판을 확인하는 방법</h3>
 <p>검증 기능 자체를 확인할 때는 합격 자료뿐 아니라 의도적으로 조건을 어긴 자료도 입력합니다. 잘못된 결과를 감지하는지, 정상 결과를 불필요하게 거부하지 않는지 함께 확인해야 합니다. 특정 오류를 검사하지 못하는 경우 그 결과는 검사 합격으로 표현되더라도 해당 조건의 확인 근거가 되지 않습니다.</p>
 <p>자동 검사가 평가하기 어려운 항목은 담당자가 판단할 대상과 제시할 근거를 정합니다. 정황이 부족하거나 평가 주체의 결과가 충돌하면 자동 실행은 수용을 보류할 수 있습니다. 사람의 평가도 적용 조건과 대상 버전을 기록하여 이후 변경과 구분합니다.</p>
-<p>검증기의 확인 시험: 표 7-5에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
+<p>검증기를 업무에 적용하기 전에 표 7-5의 네 가지 입력으로 판정을 시험합니다.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
 <caption>표 7-5. 검증기의 확인 시험</caption><thead><tr><th scope="col">시험 입력</th><th scope="col">기대 판정</th><th scope="col">확인 목적</th></tr></thead><tbody>
 <tr><td>모든 필수 조건 충족</td><td>합격</td><td>정상 자료의 거부 여부</td></tr>
