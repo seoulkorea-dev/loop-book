@@ -43,8 +43,7 @@
 <p>전략 변경은 실행 후보 자체를 바꾸는 것입니다. 시험 실패의 증상을 반복해 수정하는 대신 원인 후보를 좁힐 다른 검사를 수행하거나 변경 범위를 축소할 수 있습니다. 전략 전환에는 기존 실패 근거와 새 전략을 구분하여 기록하고 변경 효과를 같은 합격 기준으로 평가합니다.</p>
 <p>그림 8-1에서 재시도와 전략 변경의 분리의 관계를 확인할 수 있습니다.</p>
 <figure class="fig diagram" id="fig-8-1">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="실패 원인에 따라 재시도와 전략 변경을 구분합니다 — 남은 한도와 외부 효과 조회 결과를 함께 확인" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="실패 원인에 따라 재시도와 전략 변경을 구분합니다 — 남은 한도와 외부 효과 조회 결과를 함께 확인" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>실패 원인에 따라 재시도와 전략 변경을 구분합니다</title>
 <defs><marker id="fig-8-1--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -69,12 +68,12 @@
 <text x="715.0" y="415" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">구조적 오류</text>
 <text x="715.0" y="455" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">원인 수정·전략 변경·승인 요청</text>
 </g>
-<text x="245.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">일시적</text>
-<text x="715.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">구조적</text>
-</svg>
-</div>
+<text x="205.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">일시적</text>
+<text x="675.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">구조적</text>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 8-1.</span> <span class="caption-title">재시도와 전략 변경의 분리</span></figcaption>
 </figure>
+
 
 <p>실패 대응의 선택 조건: 표 8-2에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
 <div class="table-wrap"><table>
@@ -179,8 +178,7 @@
 <p>요청 식별자를 생성하는 것만으로 멱등성이 보장되는 것은 아닙니다. 실행 대상이 해당 식별자를 저장하고 중복 요청의 처리를 정의해야 하며, 정의된 기간과 적용 범위를 알아야 합니다. 확인할 수 없는 경우에는 자동 재시도 대신 상태 조회 또는 승인된 복구 절차를 적용합니다.</p>
 <p>그림 8-3에서 불확실한 응답 이후 중복 방지의 관계를 확인할 수 있습니다.</p>
 <figure class="fig diagram" id="fig-8-3">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="불확실한 응답 뒤 외부 효과를 먼저 조회합니다 — 처리 식별자로 상태를 확인하고 무조건 재전송하지 않음" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="불확실한 응답 뒤 외부 효과를 먼저 조회합니다 — 처리 식별자로 상태를 확인하고 무조건 재전송하지 않음" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>불확실한 응답 뒤 외부 효과를 먼저 조회합니다</title>
 <defs><marker id="fig-8-3--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -211,13 +209,13 @@
 <text x="796.0" y="451.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">효과 미확인</text>
 <text x="796.0" y="475.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">추가 조회·이관</text>
 </g>
-<text x="164.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미발생</text>
-<text x="480.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">발생</text>
-<text x="796.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미확인</text>
-</svg>
-</div>
+<text x="124.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미발생</text>
+<text x="450.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">발생</text>
+<text x="756.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미확인</text>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 8-3.</span> <span class="caption-title">불확실한 응답 이후 중복 방지</span></figcaption>
 </figure>
+
 
 <p>재호출 전 확인할 외부 상태: 표 8-4에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
 <div class="table-wrap"><table>
@@ -236,8 +234,7 @@
 <p>운영에서 중복 방지 기능을 사용하는 경우에는 동일 요청을 인식하는 범위와 유지 기간, 처리 중 요청에 대한 응답, 입력이 다른 경우의 충돌 처리, 기존 결과의 조회 가능 여부를 확인합니다. 일정 기간 이후에만 중복 인식 기록을 삭제하는 기능이라면 이전 실행의 재개가 그 기간을 넘겼을 때 동일 식별자가 새 요청으로 처리될 수 있습니다. 지원 조건은 도구마다 다르므로 문서와 실제 동작으로 확인하며, 불명확한 상태에서 자동 재실행이 가능한 것으로 간주하지 않습니다. 이 판단은 실행 시도를 줄이는 최적화가 아니라 의도한 업무 효과를 보존하기 위한 통제입니다.</p>
 <p>그림 8-4의 요청 A는 이미 집행되었지만 내부 기록에는 결과가 없었던 상황입니다. 상태 조회를 거쳐 기존 효과를 연결하며 같은 제출을 다시 수행하지 않습니다.</p>
 <figure class="fig diagram" id="fig-8-4">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="765" viewBox="0 0 960 765" role="img" aria-label="응답이 유실되면 집행 상태를 확인합니다 — 요청 A의 처리 식별자를 재사용해 상태를 조회" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="765" viewBox="0 0 960 765" role="img" aria-label="응답이 유실되면 집행 상태를 확인합니다 — 요청 A의 처리 식별자를 재사용해 상태를 조회" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>응답이 유실되면 집행 상태를 확인합니다</title>
 <defs><marker id="fig-8-4--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -279,12 +276,12 @@
 <text x="480" y="160" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">요청</text>
 <text x="820" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">응답 없음</text>
 <text x="480" y="352" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">상태 조회</text>
-<text x="370" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미발생인 경우</text>
+<text x="350" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미발생인 경우</text>
 <text x="350" y="545" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">집행 확인</text>
-</svg>
-</div>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 8-4.</span> <span class="caption-title">응답 유실과 실행 효과의 확인</span></figcaption>
 </figure>
+
 
 
 <p>멱등성을 설계할 때 같은 식별자를 재사용하는 대상은 동일한 업무 요청이어야 합니다. 입력을 바꾼 요청에 이전 식별자를 재사용하면 서비스가 과거 결과를 반환할 수 있습니다. 요청의 식별자와 입력 버전을 연결하여 동일 요청에 대한 중복 실행을 차단하면서 합법적인 새 요청을 구분합니다.</p>
