@@ -72,8 +72,7 @@
 <p>관찰(Observation)은 실행 및 환경에서 수집한 판단 정보입니다. 도구의 응답, 생성된 파일, 검사 프로그램의 결과 등이 관찰에 해당합니다. 보고서를 작성하라는 요청에 대한 관찰은 실제 생성된 문서나 파일 생성 오류가 됩니다. 제어 주체는 관찰 정보를 바탕으로 다음 회차에 사용할 상태를 갱신합니다.</p>
 <p>그림 2-1의 위쪽은 한 회차의 실행과 다음 회차를 결정하는 조건을 보여 줍니다. 아래쪽은 상위 제어 주체가 하위 실행 주체에 업무를 위임하는 관계를 나타냅니다.</p>
 <figure class="fig diagram" id="fig-2-1">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="940" viewBox="0 0 960 940" role="img" aria-label="관찰과 검증 결과를 상태 전이에 연결합니다 — 하위 실행에는 제한된 목표·권한을 전달하고 상위에서 수용" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="940" viewBox="0 0 960 940" role="img" aria-label="관찰과 검증 결과를 상태 전이에 연결합니다 — 하위 실행에는 제한된 목표·권한을 전달하고 상위에서 수용" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>관찰과 검증 결과를 상태 전이에 연결합니다</title>
 <defs><marker id="fig-2-1--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -132,13 +131,13 @@
 <text x="830" y="340" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">하위 실행</text>
 <text x="480" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">근거 반환</text>
 <text x="355" y="340" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">계속 가능</text>
-<text x="164" y="690" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">충족</text>
-<text x="480" y="690" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미완료</text>
-<text x="796" y="690" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">복구 불가</text>
-</svg>
-</div>
+<text x="134" y="690" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">충족</text>
+<text x="440" y="690" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미완료</text>
+<text x="736" y="690" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">복구 불가</text>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 2-1.</span> <span class="caption-title">한 회차의 실행과 상태 전이</span></figcaption>
 </figure>
+
 
 <p>한 회차에서 모델에 전달하는 것은 승인된 목표, 현재 상태와 필요한 자료입니다. 모델이 다음 행동을 요청하면 실행 체계는 허용된 행동인지 확인한 뒤 수행합니다. 도구의 관찰 결과에는 값, 성공 여부, 출처가 포함될 수 있습니다. 검사 결과와 관찰을 현재 작업 상태에 반영하면 제어 주체가 그 근거로 정상 완료, 계속 또는 예외 종료를 선택할 수 있습니다.</p>
 <p>업무 회차의 범위는 모델 호출 횟수와 별도로 정의할 수 있습니다. 보고서 작성기가 내부에서 파일을 세 번 읽고 계산 도구를 호출했더라도, 외부 제어 프로그램은 보고서 하나가 반환될 때를 업무 회차의 경계로 삼을 수 있습니다. 회차 번호와 제어 단위를 정의해야 기록을 서로 비교할 수 있습니다.</p>
@@ -225,8 +224,7 @@
 <p>전이와 후속 행동을 서로 다른 항목으로 명세하는 이유는 상태 변경 후 프로그램이 중단될 수 있기 때문입니다. 상태는 다음 요청을 준비했다고 기록되어 있으나 실제 호출이 전달되지 않았을 수 있습니다. 재개 시에는 마지막 기록과 실제 실행 환경을 대조하여 호출이 시작되었는지 확인합니다. 특히 외부 효과가 있는 경우 상태 기록만으로 실행 결과를 단정하지 않습니다.</p>
 <p>그림 2-2에서 검사 결과의 상태 버전 대조의 관계를 확인할 수 있습니다.</p>
 <figure class="fig diagram" id="fig-2-2">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="검사 결과는 동일한 후보에 대해서만 유효합니다 — 검사 결과의 대상 식별자와 현재 버전을 먼저 확인" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="검사 결과는 동일한 후보에 대해서만 유효합니다 — 검사 결과의 대상 식별자와 현재 버전을 먼저 확인" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>검사 결과는 동일한 후보에 대해서만 유효합니다</title>
 <defs><marker id="fig-2-2--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -250,12 +248,12 @@
 <text x="715.0" y="451.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">이전 버전 결과</text>
 <text x="715.0" y="475.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">현재 상태 갱신 보류</text>
 </g>
-<text x="245.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">일치</text>
-<text x="715.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">불일치</text>
-</svg>
-</div>
+<text x="215.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">일치</text>
+<text x="675.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">불일치</text>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 2-2.</span> <span class="caption-title">검사 결과의 상태 버전 대조</span></figcaption>
 </figure>
+
 
 
 <h3>상태 전이표를 구현할 때의 결정 조건</h3>
@@ -281,8 +279,7 @@
 <p>동시에 여러 하위 작업을 할당할 때에는 충돌을 예방하는 경계를 별도로 정합니다. 두 작업이 같은 문서의 서로 다른 절을 수정하더라도 공통 목차, 표 번호, 용어 정의를 공유할 수 있습니다. 독립된 변경 후보를 반환받은 뒤 상위 주체가 통합하고 공통 조건을 다시 확인하는 방법이 있습니다. 공유 상태를 직접 수정하게 하는 방법은 변경 충돌을 처리할 수 있는 경우에만 채택합니다.</p>
 <p>그림 2-3에서 하위 실행 결과의 상위 통합의 관계를 확인할 수 있습니다.</p>
 <figure class="fig diagram" id="fig-2-3">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="545" viewBox="0 0 960 545" role="img" aria-label="하위 결과를 모은 뒤 상위 조건을 검사합니다 — 개별 작업의 수용과 전체 목표의 수용은 별개" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="545" viewBox="0 0 960 545" role="img" aria-label="하위 결과를 모은 뒤 상위 조건을 검사합니다 — 개별 작업의 수용과 전체 목표의 수용은 별개" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>하위 결과를 모은 뒤 상위 조건을 검사합니다</title>
 <defs><marker id="fig-2-3--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -307,12 +304,12 @@
 <text x="480.0" y="455.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">상위 결과 통합 판단</text>
 <text x="480.0" y="479.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">공통 조건·충돌·누락 검사</text>
 </g>
-<text x="245.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">A의 근거</text>
-<text x="715.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">B의 근거</text>
-</svg>
-</div>
+<text x="195.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">A의 근거</text>
+<text x="665.0" y="310" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">B의 근거</text>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 2-3.</span> <span class="caption-title">하위 실행 결과의 상위 통합</span></figcaption>
 </figure>
+
 
 <p>업무 위임 계약의 필수 항목: 표 2-5에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
 <div class="table-wrap"><table>
@@ -336,8 +333,7 @@
 <p>외부 프로그램이 실행을 재호출하는 구조에서는 이전 실행과 새 실행이 겹치지 않는지 확인해야 합니다. 시간 초과가 발생했지만 하위 작업이 계속 진행되고 있다면 새 호출은 중복 변경의 원인이 됩니다. 실제 실행 상태를 확인할 수 없는 경우에는 자동 재호출 대신 상태 확인 또는 담당자 개입을 선택합니다. 모든 환경에 같은 제어 패턴을 적용하는 것보다 관찰과 통제의 한계를 먼저 확인하는 편이 안전합니다.</p>
 <p>그림 2-4에서 응답 없는 실행의 후속 판단의 관계를 확인할 수 있습니다.</p>
 <figure class="fig diagram" id="fig-2-4">
-<div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="응답이 없으면 실제 실행 상태를 조회합니다 — 요청 재전송 전에 실행 여부와 효과를 관찰" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="응답이 없으면 실제 실행 상태를 조회합니다 — 요청 재전송 전에 실행 여부와 효과를 관찰" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>응답이 없으면 실제 실행 상태를 조회합니다</title>
 <defs><marker id="fig-2-4--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -367,13 +363,13 @@
 <text x="796.0" y="451.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">상태 미확인</text>
 <text x="796.0" y="475.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">추가 조회 또는 이관</text>
 </g>
-<text x="164.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">진행 중</text>
-<text x="480.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">종료</text>
-<text x="796.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미확인</text>
-</svg>
-</div>
+<text x="114.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">진행 중</text>
+<text x="450.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">종료</text>
+<text x="756.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미확인</text>
+</svg></div>
 <figcaption><span class="figure-number caption-number">그림 2-4.</span> <span class="caption-title">응답 없는 실행의 후속 판단</span></figcaption>
 </figure>
+
 
 <p>실행 인터페이스에 따른 통제 범위: 표 2-6에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
 <div class="table-wrap"><table>
