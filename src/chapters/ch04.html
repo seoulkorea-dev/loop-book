@@ -23,6 +23,7 @@
 <tr><td>산출물</td><td>합격 기준별 검사 결과</td><td>수정 후보</td></tr>
 <tr><td>업무 또는 실행 세션</td><td>업무 결과와 지속 상태</td><td>새 회차</td></tr>
 </tbody></table></div>
+<p>분류 축을 적용하여 두 구성을 비교할 때 시작 방식과 회차 내부 행동 순서를 혼동하지 않도록 합니다. 예약으로 시작되는 작업도 실행 중에는 판단·행동·관찰을 반복할 수 있습니다. 시작 방식, 반복 단위, 다음 행동 결정 주체, 완료 조건을 별도 축으로 유지하면 하나의 구조에 여러 특성이 공존할 수 있음을 설명할 수 있습니다.</p>
 <h2 id="ch04-s02">4.2 판단과 행동을 연결하는 루프</h2>
 <p>판단과 행동을 연결하는 구조에서는 모델 또는 제어 주체가 다음 행동을 선택하고 환경의 응답을 받아 다시 판단합니다. ReAct(Reasoning and Acting)는 언어 모델이 추론과 환경에 대한 행동을 번갈아 생성하도록 하는 접근으로 Yao 등의 연구에서 제시되었습니다. [<a href="#ref-4">4</a>] 이 책에서는 ReAct를 판단과 행동 및 환경 응답의 연결 구조를 이해하기 위한 개념으로 소개합니다. 실행 설계에서는 외부에 반환된 행동 요청, 도구 결과와 확인 가능한 상태를 관찰 대상으로 사용합니다.</p>
 <p>자료 탐색 에이전트는 검색 결과의 근거 충족 여부를 판단하고 추가 검색이나 원문 확인을 선택할 수 있습니다. 이미 확정된 경로를 읽는 기능과 읽을 자료 자체를 결정하는 기능은 구분합니다.</p>
@@ -35,7 +36,60 @@
 <p>판단과 행동의 연결에서는 조사 결과가 다음 후보를 얼마나 줄이는지가 중요합니다. 저장소의 오류 위치를 찾을 때 첫 읽기와 검색으로 관련 파일을 좁히고 다음 행동으로 재현 조건을 확인할 수 있습니다. 같은 파일을 같은 범위로 읽는 호출을 반복하는 경우에는 이미 확보한 정보를 상태에 연결하지 못했는지 확인합니다.</p>
 <p>각 행동의 선행 조건을 정의하면 불필요한 호출을 줄일 수 있습니다. 수정 대상이 확정되지 않았으면 읽기와 검사만 허용하고, 변경 후보가 확정되면 승인된 경로에서 수정하도록 합니다. 모델이 새 행동을 제안하는 것은 유연하게 유지하되 행동의 허용 여부는 실행기가 확인합니다. 행동 단위에 적용하는 검사와 업무 전체의 합격 기준은 분리합니다.</p>
 <p>그림 4-1에서 행동 관찰 중심 반복의 관계를 확인할 수 있습니다.</p>
-<figure tabindex="0" aria-label="그림 4-1. 행동 관찰 중심 반복"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTkwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0iZjRfMS10aXRsZSBmNF8xLWRlc2MiPjx0aXRsZSBpZD0iZjRfMS10aXRsZSI+7ZaJ64+ZIOq0gOywsCDspJHsi6wg67CY67O1PC90aXRsZT48ZGVzYyBpZD0iZjRfMS1kZXNjIj7tmITsnqwg7J6Q66OMIC0g66qp7ZGc7JmAIOq0gOywsCDquLDroZ0gLyDtlonrj5kg7YyQ64uoIC0g64uk7J2MIOyhsOyCrCDtm4Trs7Qg7ISg7YOdIC8g64+E6rWsIOyLpO2WiSAtIO2XiOyaqSDtlonrj5kg7KeR7ZaJIC8g7Iuk7ZaJIOq0gOywsCAtIOyDiCDsoJXrs7TsmYAg7Jik66WYIO2ZleuztCAvIO2YhOyerCDqt7zqsbA7IOyalOyyrTsg67CY7ZmYOyDsg4gg6re86rGwPC9kZXNjPjxkZWZzPjxtYXJrZXIgaWQ9ImY0XzEtYXJyb3ciIG1hcmtlcldpZHRoPSI5IiBtYXJrZXJIZWlnaHQ9IjkiIHJlZlg9IjgiIHJlZlk9IjQuNSIgb3JpZW50PSJhdXRvIj48cGF0aCBkPSJNMCAwIEw5IDQuNSBMMCA5WiIgZmlsbD0iIzQ3NTU2OSIvPjwvbWFya2VyPjwvZGVmcz48cmVjdCB3aWR0aD0iOTYwIiBoZWlnaHQ9IjU5MCIgZmlsbD0id2hpdGUiLz48dGV4dCB4PSI0ODAiIHk9IjQzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGMTcyQSI+7ZaJ64+ZIOq0gOywsCDspJHsi6wg67CY67O1PC90ZXh0PjxwYXRoIGlkPSJmNF8xLWVkZ2UwIiBkPSJNNDIwIDE1NiBINTM2IiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMi41IiBtYXJrZXItZW5kPSJ1cmwoI2Y0XzEtYXJyb3cpIi8+PHBhdGggaWQ9ImY0XzEtZWRnZTEiIGQ9Ik03MzAgMjEyIFYzMzYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjZjRfMS1hcnJvdykiLz48cGF0aCBpZD0iZjRfMS1lZGdlMiIgZD0iTTU0MCAzOTYgSDQyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIuNSIgbWFya2VyLWVuZD0idXJsKCNmNF8xLWFycm93KSIvPjxwYXRoIGlkPSJmNF8xLWVkZ2UzIiBkPSJNMjMwIDM0MCBWMjE2IiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMi41IiBtYXJrZXItZW5kPSJ1cmwoI2Y0XzEtYXJyb3cpIi8+PHRleHQgeD0iNDgwIiB5PSI4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPu2YhOyerCDqt7zqsbA8L3RleHQ+PHRleHQgeD0iNzE1IiB5PSIyNzkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7smpTssq08L3RleHQ+PHRleHQgeD0iNDgwIiB5PSIzMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7rsJjtmZg8L3RleHQ+PHRleHQgeD0iMjQ1IiB5PSIyNzkiIHRleHQtYW5jaG9yPSJzdGFydCIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPuyDiCDqt7zqsbA8L3RleHQ+PHRleHQgeD0iNDgwIiB5PSI1MzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIzIiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEYxNzJBIj7qs4Tsho0g7KGw6rG0IOy2qeyhsSDsi5zsl5Drp4wg64uk7J2MIOyLpO2WiSDsp4TsnoU8L3RleHQ+PHRleHQgeD0iNDgwIiB5PSI1NjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7rqqntkZwg7Lap7KGxIOuYkOuKlCDspJHri6gg7KGw6rG0IOKGkiDqsrDqs7wg67CY7ZmYPC90ZXh0PjxnIGlkPSJmNF8xLW5vZGUwIj48cmVjdCB4PSI0MCIgeT0iMTAwIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjExMiIgcng9IjEyIiBmaWxsPSIjRTBGMkZFIiBzdHJva2U9IiMwMjg0QzciIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIzMC4wIiB5PSIxNDEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEYxNzJBIj7tmITsnqwg7J6Q66OMPC90ZXh0Pjx0ZXh0IHg9IjIzMC4wIiB5PSIxNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7rqqntkZzsmYAg6rSA7LCwIOq4sOuhnTwvdGV4dD48L2c+PGcgaWQ9ImY0XzEtbm9kZTEiPjxyZWN0IHg9IjU0MCIgeT0iMTAwIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjExMiIgcng9IjEyIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjczMC4wIiB5PSIxNDEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEYxNzJBIj7tlonrj5kg7YyQ64uoPC90ZXh0Pjx0ZXh0IHg9IjczMC4wIiB5PSIxNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7ri6TsnYwg7KGw7IKsIO2bhOuztCDshKDtg508L3RleHQ+PC9nPjxnIGlkPSJmNF8xLW5vZGUyIj48cmVjdCB4PSI1NDAiIHk9IjM0MCIgd2lkdGg9IjM4MCIgaGVpZ2h0PSIxMTIiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI3MzAuMCIgeT0iMzgxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGMTcyQSI+64+E6rWsIOyLpO2WiTwvdGV4dD48dGV4dCB4PSI3MzAuMCIgeT0iNDE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzBGMTcyQSI+7ZeI7JqpIO2WieuPmSDsp5Htlok8L3RleHQ+PC9nPjxnIGlkPSJmNF8xLW5vZGUzIj48cmVjdCB4PSI0MCIgeT0iMzQwIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjExMiIgcng9IjEyIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjIzMC4wIiB5PSIzODEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEYxNzJBIj7si6Ttlokg6rSA7LCwPC90ZXh0Pjx0ZXh0IHg9IjIzMC4wIiB5PSI0MTgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7sg4gg7KCV67O07JmAIOyYpOulmCDtmZXrs7Q8L3RleHQ+PC9nPjwvc3ZnPgo=" alt="행동 관찰 중심 반복 — 현재 자료: 목표와 관찰 기록; 행동 판단: 다음 조사 후보 선택; 도구 실행: 허용 행동 집행; 실행 관찰: 새 정보와 오류 확보"><figcaption><span class="figure-number">그림 4-1.</span> 행동 관찰 중심 반복</figcaption></figure>
+<figure class="fig diagram" id="fig-4-1">
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="765" viewBox="0 0 960 765" role="img" aria-label="행동과 관찰을 연결하여 다음 행동을 선택합니다 — 현재 근거에 따라 허용된 조사 경로를 결정" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<title>행동과 관찰을 연결하여 다음 행동을 선택합니다</title>
+<defs><marker id="fig-4-1--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">행동과 관찰을 연결하여 다음 행동을 선택합니다</text>
+<text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">현재 근거에 따라 허용된 조사 경로를 결정</text>
+<polyline id="fig-4-1-e0" points="422,235.0 538,235.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-4-1--arrow)"/>
+<polyline id="fig-4-1-e1" points="730.0,295 730.0,370" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-4-1--arrow)"/>
+<polyline id="fig-4-1-e2" points="538,430.0 422,430.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-4-1--arrow)"/>
+<polyline id="fig-4-1-e3" points="230.0,370 230.0,295" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-4-1--arrow)"/>
+<polyline id="fig-4-1-e4" points="230.0,490 230,560 480,560 480.0,620" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-4-1--arrow)"/>
+<g id="fig-4-1-n0">
+<rect x="38" y="175" width="384" height="120" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+<path d="M39 187 Q39 176 50 176 H410 Q421 176 421 187 V219 H39 Z" fill="#0284C7"/>
+<text x="230.0" y="205" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">현재 자료</text>
+<text x="230.0" y="245" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">목표·관찰 기록</text>
+</g>
+<g id="fig-4-1-n1">
+<rect x="538" y="175" width="384" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M539 187 Q539 176 550 176 H910 Q921 176 921 187 V219 H539 Z" fill="#0284C7"/>
+<text x="730.0" y="205" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">행동 판단</text>
+<text x="730.0" y="245" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">다음 조사 후보 선택</text>
+</g>
+<g id="fig-4-1-n2">
+<rect x="538" y="370" width="384" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M539 382 Q539 371 550 371 H910 Q921 371 921 382 V414 H539 Z" fill="#0284C7"/>
+<text x="730.0" y="400" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">도구 실행</text>
+<text x="730.0" y="440" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">허용된 요청 집행</text>
+</g>
+<g id="fig-4-1-n3">
+<rect x="38" y="370" width="384" height="120" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<text x="230.0" y="425.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">실행 관찰</text>
+<text x="230.0" y="449.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">새 정보와 오류 확인</text>
+</g>
+<g id="fig-4-1-n4">
+<rect x="245" y="620" width="470" height="120" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
+<path d="M246 632 Q246 621 257 621 H703 Q714 621 714 632 V664 H246 Z" fill="#625D52"/>
+<text x="480.0" y="650" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">관찰 결과 반환</text>
+<text x="480.0" y="690" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">목표 충족·중단 조건</text>
+</g>
+<text x="480" y="160" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">근거 전달</text>
+<text x="820" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">요청</text>
+<text x="480" y="352" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">실제 응답</text>
+<text x="370" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">새 관찰로 판단</text>
+<text x="350" y="545" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">반환</text>
+</svg>
+</div>
+<figcaption><span class="figure-number caption-number">그림 4-1.</span> <span class="caption-title">행동 관찰 중심 반복</span></figcaption>
+</figure>
+
+
+<p>행동 중심 구조에서는 다음 도구 호출이 현재 관찰 결과와 연결되어야 합니다. 필요한 문서가 없다는 관찰을 얻었다면 동일 경로를 계속 조회하기보다 허용된 다른 경로를 확인하거나 자료 요청으로 전환하는 것이 가능한 후속 행동입니다. 새로운 관찰 없이 동일 행동을 계속 선택하는 상황은 별도 정체 정책에서 다룹니다.</p>
 <h2 id="ch04-s03">4.3 계획과 실행을 분리하는 루프</h2>
 <p>복수 단계로 이루어진 업무에서는 전체 실행 순서를 먼저 계획할 수 있습니다. 보고서의 원자료 확인, 항목별 정리, 전체 페이지 수 계산, 문서 작성이라는 순서를 정한 뒤 실행합니다. 작업 중 한 자료의 형식이 예상과 다르다는 사실을 발견하면 계획에 자료 변환 단계를 추가할 수 있습니다.</p>
 <p>재계획(Replanning)은 관찰 결과에 따라 계획을 갱신하는 과정입니다. 일시적인 오류로 파일 읽기에 실패해 같은 단계와 방법으로 다시 읽는 것은 재시도입니다. 파일 형식의 변경을 관찰하면 현재 읽기 단계의 입력 조건을 다시 평가합니다. 변환이 필요한 형식으로 확인되면 자료 변환 단계를 추가하고 변환 결과를 사용하는 후속 단계의 입력과 순서를 갱신합니다. 이 경우에는 계획 자체가 바뀝니다. 계획을 별도로 관리하면 이미 완료한 작업과 변경해야 할 작업을 구분하기 쉬워집니다. 계획 관리의 적용 범위는 단계 간 의존 관계, 실행 중 변경 가능성, 계획 생성 및 갱신 비용을 기준으로 정합니다. 순서가 확정된 단순 업무에는 고정 절차를 적용할 수 있습니다.</p>
@@ -48,7 +102,40 @@
 <p>계획은 모든 단계를 미리 확정하는 고정 목록일 필요는 없습니다. 단계마다 기대하는 산출물과 선행 조건을 기록하고 실행 결과에 따라 아직 시작하지 않은 부분을 갱신할 수 있습니다. 이미 완료된 단계가 새로운 발견 때문에 영향을 받는다면 그 단계의 결과 역시 재검사 대상으로 표시합니다. 이러한 재계획은 완료 항목을 임의로 삭제하는 방식과 다릅니다.</p>
 <p>계획을 버전으로 관리하면 이전 계획에서 수행된 결과를 새로운 계획의 어느 단계에 재사용할지 결정할 수 있습니다. 선행 조건이 바뀌지 않은 단계는 결과를 보존하고, 새 조건에 의존하는 단계만 다시 수행합니다. 계획 변경의 근거를 기록해야 후속 실행이 원래 목표를 잃지 않으며, 목표 자체의 변경이 필요한 경우에는 권한 있는 담당자의 결정을 받습니다.</p>
 <p>그림 4-2에서 계획 변경과 결과 승계의 관계를 확인할 수 있습니다.</p>
-<figure tabindex="0" aria-label="그림 4-2. 계획 변경과 결과 승계"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0iZjRfMi10aXRsZSBmNF8yLWRlc2MiPjx0aXRsZSBpZD0iZjRfMi10aXRsZSI+6rOE7ZqNIOuzgOqyveqzvCDqsrDqs7wg7Iq56rOEPC90aXRsZT48ZGVzYyBpZD0iZjRfMi1kZXNjIj7sg4gg6rSA7LCwIOqysOqzvCAtIOq4sOyhtCDqs4Ttmo0g7JiB7ZalIO2ZleyduCAvIOyYge2WpSDsl4bripQg64uo6rOEIC0g7ZmV7J2465CcIOyCsOy2nOusvCDrs7TsobQgLyDsmIHtlqUg7J6I64qUIOuLqOqzhCAtIOyerOqzhO2ajSDrsI8g7J6s6rKA7IKsIC8g7JiB7ZalIOu5hOq1kDsg7JiB7ZalIOyXhuydjDsg7JiB7ZalIOyeiOydjDwvZGVzYz48ZGVmcz48bWFya2VyIGlkPSJmNF8yLWFycm93IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSI4IiByZWZZPSI0LjUiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMOSA0LjUgTDAgOVoiIGZpbGw9IiM0NzU1NjkiLz48L21hcmtlcj48L2RlZnM+PHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI1MDAiIGZpbGw9IndoaXRlIi8+PHRleHQgeD0iNDgwIiB5PSI0MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRjE3MkEiPuqzhO2ajSDrs4Dqsr3qs7wg6rKw6rO8IOyKueqzhDwvdGV4dD48cGF0aCBpZD0iZjRfMi1lZGdlMCIgZD0iTTQxMCAxOTAgVjI1MCBIMjM1IFYzMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjZjRfMi1hcnJvdykiLz48cGF0aCBpZD0iZjRfMi1lZGdlMSIgZD0iTTYxMCAxOTAgVjI1MCBINzI1IFYzMjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjZjRfMi1hcnJvdykiLz48dGV4dCB4PSIyODgiIHk9IjIzNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPuyYge2WpSDsl4bsnYw8L3RleHQ+PHRleHQgeD0iNjcwIiB5PSIyMzciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7smIHtlqUg7J6I7J2MPC90ZXh0PjxnIGlkPSJmNF8yLW5vZGUwIj48cmVjdCB4PSIyMTAiIHk9Ijg1IiB3aWR0aD0iNTQwIiBoZWlnaHQ9IjEwNSIgcng9IjEyIiBmaWxsPSIjRTBGMkZFIiBzdHJva2U9IiMwMjg0QzciIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjQ4MC4wIiB5PSIxMjYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEYxNzJBIj7sg4gg6rSA7LCwIOqysOqzvDwvdGV4dD48dGV4dCB4PSI0ODAuMCIgeT0iMTYzIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzBGMTcyQSI+6riw7KG0IOqzhO2ajSDsmIHtlqUg7ZmV7J24PC90ZXh0PjwvZz48ZyBpZD0iZjRfMi1ub2RlMSI+PHJlY3QgeD0iMzUiIHk9IjMzMCIgd2lkdGg9IjQwMCIgaGVpZ2h0PSIxMDUiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSIyMzUuMCIgeT0iMzcxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGMTcyQSI+7JiB7ZalIOyXhuuKlCDri6jqs4Q8L3RleHQ+PHRleHQgeD0iMjM1LjAiIHk9IjQwOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPu2ZleyduOuQnCDsgrDstpzrrLwg67O07KG0PC90ZXh0PjwvZz48ZyBpZD0iZjRfMi1ub2RlMiI+PHJlY3QgeD0iNTI1IiB5PSIzMzAiIHdpZHRoPSI0MDAiIGhlaWdodD0iMTA1IiByeD0iMTIiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzk0QTNCOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iNzI1LjAiIHk9IjM3MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRjE3MkEiPuyYge2WpSDsnojripQg64uo6rOEPC90ZXh0Pjx0ZXh0IHg9IjcyNS4wIiB5PSI0MDgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7snqzqs4Ttmo0g67CPIOyerOqygOyCrDwvdGV4dD48L2c+PC9zdmc+Cg==" alt="계획 변경과 결과 승계 — 새 관찰 결과: 기존 계획 영향 확인; 영향 없는 단계: 확인된 산출물 보존; 영향 있는 단계: 재계획 및 재검사"><figcaption><span class="figure-number">그림 4-2.</span> 계획 변경과 결과 승계</figcaption></figure>
+<figure class="fig diagram" id="fig-4-2">
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="550" viewBox="0 0 960 550" role="img" aria-label="관찰 변화가 영향을 준 계획만 갱신합니다 — 기존 결과의 대상과 선행 조건을 대조" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<title>관찰 변화가 영향을 준 계획만 갱신합니다</title>
+<defs><marker id="fig-4-2--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">관찰 변화가 영향을 준 계획만 갱신합니다</text>
+<text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">기존 결과의 대상과 선행 조건을 대조</text>
+<polyline id="fig-4-2-e0" points="480.0,260 480,312 245.0,312 245.0,385" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-4-2--arrow)"/>
+<polyline id="fig-4-2-e1" points="480.0,260 480,312 715.0,312 715.0,385" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-4-2--arrow)"/>
+<g id="fig-4-2-n0">
+<rect x="245" y="140" width="470" height="120" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<text x="480.0" y="195.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">새 관찰 결과</text>
+<text x="480.0" y="219.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">기존 계획에 영향이 있는가?</text>
+</g>
+<g id="fig-4-2-n1">
+<rect x="40" y="385" width="410" height="142" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
+<path d="M41 397 Q41 386 52 386 H438 Q449 386 449 397 V429 H41 Z" fill="#625D52"/>
+<text x="245.0" y="415" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">영향 없는 단계</text>
+<text x="245.0" y="455" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">기존 확인된 산출물 보존</text>
+</g>
+<g id="fig-4-2-n2">
+<rect x="510" y="385" width="410" height="142" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M511 397 Q511 386 522 386 H908 Q919 386 919 397 V429 H511 Z" fill="#0284C7"/>
+<text x="715.0" y="415" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">영향 있는 단계</text>
+<text x="715.0" y="455" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">재계획 및 관련 기준 검사</text>
+</g>
+<text x="245.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">영향 없음</text>
+<text x="715.0" y="360" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">영향 있음</text>
+</svg>
+</div>
+<figcaption><span class="figure-number caption-number">그림 4-2.</span> <span class="caption-title">계획 변경과 결과 승계</span></figcaption>
+</figure>
+
 <p>계획 변경 시 결과 승계 조건: 표 4-2에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
 <div class="table-wrap"><table>
 <caption><span class="table-number">표 4-2.</span> 계획 변경 시 결과 승계 조건</caption><thead><tr><th scope="col">변경 사항</th><th scope="col">기존 결과 처리</th><th scope="col">확인 내용</th></tr></thead><tbody>
@@ -61,6 +148,7 @@
 <h3>계획의 선행 조건과 재계획 사례</h3>
 <p>계획을 설명할 때 순서와 의존성을 구별해야 합니다. 문서 색인 업무에서 자료 수집, 항목 작성, 첨부 파일 확인, 합계 계산, 검사를 계획했다고 가정합니다. 항목 작성과 첨부 파일 확인은 같은 원자료 버전이 확보되어 있으며 서로의 결과를 변경하지 않는다면 순서를 바꾸어 수행할 수 있습니다. 합계 계산은 항목 값이 확정되어야 수행할 수 있으므로 항목 작성에 의존합니다. 최종 검사는 작성 결과와 확인 결과가 모두 있어야 실행합니다. 단계 번호만 적은 계획은 이와 같은 차이를 표현하지 못합니다.</p>
 <p>자료 확인 중 새로운 문서가 누락되었음을 발견했다면 이미 작성한 항목과 합계에 영향을 줍니다. 이전 계획에서 완료로 표시한 부분이라도 현재 자료 기준으로는 유효하지 않을 수 있으므로 항목 목록과 합계를 다시 확인합니다. 첨부 파일이 변경되지 않았고 앞선 확인 범위가 유효하다는 근거가 있다면 해당 결과는 유지합니다. 새로운 입력이 발생할 때마다 계획을 처음부터 다시 만드는 방법보다 각 단계의 입력 및 출력 관계를 관리하는 방법이 효율적입니다. 다만 의존 관계를 잘못 정의하면 필요한 재실행이 누락될 수 있으므로 마지막 공통 검사는 유지합니다.</p>
+<p>계획을 갱신할 때 이미 검증된 단계와 앞으로 다시 실행해야 할 단계를 연결 관계로 나눕니다. 자료 수집 경로가 달라졌어도 확보된 원자료가 같은 버전이라면 그 자료의 확인 결과를 유지할 수 있습니다. 새 계획에서 요구한 데이터가 달라졌다면 해당 데이터에 의존한 계산부터 다시 실행해야 합니다.</p>
 <h2 id="ch04-s04">4.4 검증 및 개선 중심의 루프</h2>
 <p>생성한 결과를 평가하여 수정하는 구조는 문서 작성처럼 품질을 확인해야 하는 업무에 사용할 수 있습니다. 자기 검토(Self-review)는 생성 주체가 자신이 작성한 결과를 평가하는 과정입니다. 보고서를 작성한 모델이 문장을 읽고 누락된 설명을 찾는 경우입니다.</p>
 <p>별도 검토 주체 또는 근거를 활용하는 방식도 있습니다. 합계 검증 프로그램이 원자료 페이지 수를 다시 더해 보고서 수치와 비교하는 구조가 이에 해당합니다. 생성 주체와 검토 주체를 분리할 때는 승인된 평가 기준, 검토 자료의 출처와 기준 버전을 정의합니다. 기준 자료와 기대 판정을 사용하여 검토 주체의 판단 정확성을 시험합니다. 평가자가 생성 결과에 대한 의견을 반환하고 생성 주체가 그 의견을 바탕으로 결과를 개선하는 평가자-개선자 패턴(Evaluator-Optimizer)은 이러한 구조의 사례입니다. [<a href="#ref-5">5</a>]</p>
@@ -74,7 +162,59 @@
 <p>검증 중심 루프는 생성된 결과 자체를 평가합니다. 검증 대상이 문서라면 내용의 정확성과 누락, 코드라면 기능과 보존 조건에 대한 근거를 확인할 수 있습니다. 생성 과정에서 어떤 판단을 했는지 알려 주는 설명은 오류 분석에 유용하지만 결과에 대한 독립적 근거를 대체하지는 않습니다.</p>
 <p>검증기가 수정 요구를 반환할 때는 합격 항목과 실패 항목을 나누어 전달합니다. 수정 요청의 범위를 좁히면 불필요한 변경을 줄일 수 있으며, 영향 범위가 확인되지 않을 때는 필요한 재검사 범위를 넓힙니다. 반복 종료 정책에는 모든 조건 충족 외에도 같은 결과의 반복, 근거 부족, 승인 대기와 같은 상태를 정의해야 합니다.</p>
 <p>그림 4-3에서 검증 중심 수정 구조의 관계를 확인할 수 있습니다.</p>
-<figure tabindex="0" aria-label="그림 4-3. 검증 중심 수정 구조"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NjAgNTkwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0iZjRfMy10aXRsZSBmNF8zLWRlc2MiPjx0aXRsZSBpZD0iZjRfMy10aXRsZSI+6rKA7KadIOykkeyLrCDsiJjsoJUg6rWs7KGwPC90aXRsZT48ZGVzYyBpZD0iZjRfMy1kZXNjIj7sgrDstpzrrLwg7ZuE67O0IC0g7ZiE7J6sIOuyhOyghCAvIOqygOymnSAtIO2VqeqyqSDquLDspIDrs4Qg7Y+J6rCAIC8g7ZS865Oc67CxIC0g7Jik66WYIOychOy5mOyZgCDrs7TsobQg7KGw6rG0IC8g7IiY7KCVIC0g7IOIIO2bhOuztCDsg53shLEgLyDrjIDsg4E7IO2MkOyglTsg66+47Lap7KGxIOq3vOqxsDsg7IOIIO2bhOuztDwvZGVzYz48ZGVmcz48bWFya2VyIGlkPSJmNF8zLWFycm93IiBtYXJrZXJXaWR0aD0iOSIgbWFya2VySGVpZ2h0PSI5IiByZWZYPSI4IiByZWZZPSI0LjUiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMCBMOSA0LjUgTDAgOVoiIGZpbGw9IiM0NzU1NjkiLz48L21hcmtlcj48L2RlZnM+PHJlY3Qgd2lkdGg9Ijk2MCIgaGVpZ2h0PSI1OTAiIGZpbGw9IndoaXRlIi8+PHRleHQgeD0iNDgwIiB5PSI0MyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjgiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRjE3MkEiPuqygOymnSDspJHsi6wg7IiY7KCVIOq1rOyhsDwvdGV4dD48cGF0aCBpZD0iZjRfMy1lZGdlMCIgZD0iTTQyMCAxNTYgSDUzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIuNSIgbWFya2VyLWVuZD0idXJsKCNmNF8zLWFycm93KSIvPjxwYXRoIGlkPSJmNF8zLWVkZ2UxIiBkPSJNNzMwIDIxMiBWMzM2IiBmaWxsPSJub25lIiBzdHJva2U9IiM0NzU1NjkiIHN0cm9rZS13aWR0aD0iMi41IiBtYXJrZXItZW5kPSJ1cmwoI2Y0XzMtYXJyb3cpIi8+PHBhdGggaWQ9ImY0XzMtZWRnZTIiIGQ9Ik01NDAgMzk2IEg0MjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzQ3NTU2OSIgc3Ryb2tlLXdpZHRoPSIyLjUiIG1hcmtlci1lbmQ9InVybCgjZjRfMy1hcnJvdykiLz48cGF0aCBpZD0iZjRfMy1lZGdlMyIgZD0iTTIzMCAzNDAgVjIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNDc1NTY5IiBzdHJva2Utd2lkdGg9IjIuNSIgbWFya2VyLWVuZD0idXJsKCNmNF8zLWFycm93KSIvPjx0ZXh0IHg9IjQ4MCIgeT0iODAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7rjIDsg4E8L3RleHQ+PHRleHQgeD0iNzE1IiB5PSIyNzkiIHRleHQtYW5jaG9yPSJlbmQiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7tjJDsoJU8L3RleHQ+PHRleHQgeD0iNDgwIiB5PSIzMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7rr7jstqnsobEg6re86rGwPC90ZXh0Pjx0ZXh0IHg9IjI0NSIgeT0iMjc5IiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7sg4gg7ZuE67O0PC90ZXh0Pjx0ZXh0IHg9IjQ4MCIgeT0iNTM1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMyIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGMTcyQSI+7ZWE7IiYIOqygOyCrCDrr7jstqnsobEg67CPIOyImOyglSDqsIDriqUg7Iuc7JeQ66eMIOuwmOuztTwvdGV4dD48dGV4dCB4PSI0ODAiIHk9IjU2NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPu2VqeqyqSDrmJDripQg7KSR64uoIOyhsOqxtCDstqnsobEg7IucIOqysOqzvCDrsJjtmZg8L3RleHQ+PGcgaWQ9ImY0XzMtbm9kZTAiPjxyZWN0IHg9IjQwIiB5PSIxMDAiIHdpZHRoPSIzODAiIGhlaWdodD0iMTEyIiByeD0iMTIiIGZpbGw9IiNFMEYyRkUiIHN0cm9rZT0iIzAyODRDNyIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMjMwLjAiIHk9IjE0MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRjE3MkEiPuyCsOy2nOusvCDtm4Trs7Q8L3RleHQ+PHRleHQgeD0iMjMwLjAiIHk9IjE3OCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPu2YhOyerCDrsoTsoIQ8L3RleHQ+PC9nPjxnIGlkPSJmNF8zLW5vZGUxIj48cmVjdCB4PSI1NDAiIHk9IjEwMCIgd2lkdGg9IjM4MCIgaGVpZ2h0PSIxMTIiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjOTRBM0I4IiBzdHJva2Utd2lkdGg9IjIiLz48dGV4dCB4PSI3MzAuMCIgeT0iMTQxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iIzBGMTcyQSI+6rKA7KadPC90ZXh0Pjx0ZXh0IHg9IjczMC4wIiB5PSIxNzgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjIyIiBmb250LXdlaWdodD0iNDAwIiBmaWxsPSIjMEYxNzJBIj7tlanqsqkg6riw7KSA67OEIO2PieqwgDwvdGV4dD48L2c+PGcgaWQ9ImY0XzMtbm9kZTIiPjxyZWN0IHg9IjU0MCIgeT0iMzQwIiB3aWR0aD0iMzgwIiBoZWlnaHQ9IjExMiIgcng9IjEyIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiM5NEEzQjgiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjczMC4wIiB5PSIzODEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJQcmV0ZW5kYXJkLCBOb3RvIFNhbnMgQ0pLIEtSLCBNYWxndW4gR290aGljLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iNzAwIiBmaWxsPSIjMEYxNzJBIj7tlLzrk5zrsLE8L3RleHQ+PHRleHQgeD0iNzMwLjAiIHk9IjQxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjIiIGZvbnQtd2VpZ2h0PSI0MDAiIGZpbGw9IiMwRjE3MkEiPuyYpOulmCDsnITsuZjsmYAg67O07KG0IOyhsOqxtDwvdGV4dD48L2c+PGcgaWQ9ImY0XzMtbm9kZTMiPjxyZWN0IHg9IjQwIiB5PSIzNDAiIHdpZHRoPSIzODAiIGhlaWdodD0iMTEyIiByeD0iMTIiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzk0QTNCOCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHRleHQgeD0iMjMwLjAiIHk9IjM4MSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9IlByZXRlbmRhcmQsIE5vdG8gU2FucyBDSksgS1IsIE1hbGd1biBHb3RoaWMsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZpbGw9IiMwRjE3MkEiPuyImOyglTwvdGV4dD48dGV4dCB4PSIyMzAuMCIgeT0iNDE4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iUHJldGVuZGFyZCwgTm90byBTYW5zIENKSyBLUiwgTWFsZ3VuIEdvdGhpYywgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMiIgZm9udC13ZWlnaHQ9IjQwMCIgZmlsbD0iIzBGMTcyQSI+7IOIIO2bhOuztCDsg53shLE8L3RleHQ+PC9nPjwvc3ZnPgo=" alt="검증 중심 수정 구조 — 산출물 후보: 현재 버전; 검증: 합격 기준별 평가; 피드백: 오류 위치와 보존 조건; 수정: 새 후보 생성"><figcaption><span class="figure-number">그림 4-3.</span> 검증 중심 수정 구조</figcaption></figure>
+<figure class="fig diagram" id="fig-4-3">
+<div class="svg-wrap">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="765" viewBox="0 0 960 765" role="img" aria-label="검증에서 발견한 오류로 새 후보를 만듭니다 — 평가 기준을 유지하고 수정 범위를 명시" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<title>검증에서 발견한 오류로 새 후보를 만듭니다</title>
+<defs><marker id="fig-4-3--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
+<rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">검증에서 발견한 오류로 새 후보를 만듭니다</text>
+<text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">평가 기준을 유지하고 수정 범위를 명시</text>
+<polyline id="fig-4-3-e0" points="422,235.0 538,235.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-4-3--arrow)"/>
+<polyline id="fig-4-3-e1" points="730.0,295 730.0,370" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-4-3--arrow)"/>
+<polyline id="fig-4-3-e2" points="538,430.0 422,430.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-4-3--arrow)"/>
+<polyline id="fig-4-3-e3" points="230.0,370 230.0,295" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-4-3--arrow)"/>
+<polyline id="fig-4-3-e4" points="230.0,490 230,560 480,560 480.0,620" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-4-3--arrow)"/>
+<g id="fig-4-3-n0">
+<rect x="38" y="175" width="384" height="120" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+<path d="M39 187 Q39 176 50 176 H410 Q421 176 421 187 V219 H39 Z" fill="#0284C7"/>
+<text x="230.0" y="205" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">산출물 후보</text>
+<text x="230.0" y="245" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">현재 버전</text>
+</g>
+<g id="fig-4-3-n1">
+<rect x="538" y="175" width="384" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M539 187 Q539 176 550 176 H910 Q921 176 921 187 V219 H539 Z" fill="#0284C7"/>
+<text x="730.0" y="205" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">검증</text>
+<text x="730.0" y="245" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">합격 기준별 평가</text>
+</g>
+<g id="fig-4-3-n2">
+<rect x="538" y="370" width="384" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M539 382 Q539 371 550 371 H910 Q921 371 921 382 V414 H539 Z" fill="#0284C7"/>
+<text x="730.0" y="400" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">피드백</text>
+<text x="730.0" y="440" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">오류 위치·보존할 조건</text>
+</g>
+<g id="fig-4-3-n3">
+<rect x="38" y="370" width="384" height="120" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<text x="230.0" y="425.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">수정 및 재검사</text>
+<text x="230.0" y="449.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">새 후보의 기준 대조</text>
+</g>
+<g id="fig-4-3-n4">
+<rect x="245" y="620" width="470" height="120" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
+<path d="M246 632 Q246 621 257 621 H703 Q714 621 714 632 V664 H246 Z" fill="#625D52"/>
+<text x="480.0" y="650" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">후보 반환</text>
+<text x="480.0" y="690" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">합격 또는 중단 조건 충족</text>
+</g>
+<text x="480" y="160" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">검사 대상</text>
+<text x="820" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">실패 기준</text>
+<text x="480" y="352" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">수정 요청</text>
+<text x="370" y="343" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">추가 수정 가능</text>
+<text x="350" y="545" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">반환</text>
+</svg>
+</div>
+<figcaption><span class="figure-number caption-number">그림 4-3.</span> <span class="caption-title">검증 중심 수정 구조</span></figcaption>
+</figure>
+
+
 <p>검증 중심 루프의 수정 범위: 표 4-3에서 설계에 필요한 세부 조건을 확인할 수 있습니다.</p>
 <div class="table-wrap"><table>
 <caption><span class="table-number">표 4-3.</span> 검증 중심 루프의 수정 범위</caption><thead><tr><th scope="col">검사 관찰값</th><th scope="col">수정 후보</th><th scope="col">재검사 대상</th></tr></thead><tbody>
@@ -83,6 +223,7 @@
 <tr><td>기존 조건 퇴행</td><td>회귀 원인을 포함한 변경</td><td>신규 및 기존 기능</td></tr>
 <tr><td>근거 부족</td><td>자료 확보 또는 검사 보완</td><td>기존 미확인 조건</td></tr>
 </tbody></table></div>
+<p>검증 중심 구조의 실질적인 제어 입력은 점수 하나가 아니라 기준별 실패와 수정 범위입니다. 생성 주체가 스스로 결과를 재평가하면 문맥이 유지되는 장점이 있지만 동일한 오해가 반복될 수 있습니다. 결정적 값은 프로그램 검사로 확인하고 업무 해석이 필요한 항목은 독립된 검토 주체에 맡기는 방식으로 판단 범위를 나눌 수 있습니다.</p>
 <h2 id="ch04-s05">4.5 외부 반복 실행 패턴</h2>
 <p>외부 제어 프로그램은 하나의 에이전트 실행을 시작하고 종료된 실행에서 산출물과 기록을 확보할 수 있습니다. 그 결과를 확인하여 다음 회차를 요청하는 구조에서는 개별 실행과 상위 반복의 경계가 분명합니다. 새 회차에서도 필요한 자료와 기존 결과를 읽을 수 있도록 상태를 유지해야 합니다.</p>
 <p>제품 기능이 보편화되기 전의 초기 Ralph 실험은 셸(Shell)에서 에이전트를 반복 호출하고 저장소에 남은 작업 결과를 다음 회차에서 다시 이용한다는 점에 의의가 있습니다. [<a href="#ref-6">6</a>] 장시간 업무의 외부 반복은 사용자 목표, 완료 조건, 전체 실행 예산, 산출물 보존과 복구 정책을 함께 관리하는 구조로 설계합니다. 각 회차의 결과와 검증 근거를 저장하고 유효한 상태를 다음 회차의 입력으로 사용합니다. 반복문에는 정상 완료, 일시적 오류, 복구 불가 오류와 한도 도달을 구분하는 분기를 둡니다. 정상 완료는 실행을 마무리하고, 일시적 오류는 남은 예산과 재시도 정책에 따라 처리하며, 복구 불가 오류는 담당자 이관 또는 실패 상태로 연결합니다.</p>
@@ -103,44 +244,18 @@
 <tr><td>이전 업무 합격</td><td>새 입력이 있을 때만 별도 업무</td><td>이전 결과와 입력 변화</td></tr>
 <tr><td>이전 업무 보류</td><td>재개 요건 확인 후 결정</td><td>보류 원인 및 필요한 근거</td></tr>
 </tbody></table></div>
+<p>외부 반복 프로그램은 이전 실행의 상태를 읽어 새 회차의 입력을 구성합니다. 회차를 새로 시작하면 내부 대화가 유지되지 않을 수 있으므로 목표와 검사 결과, 변경한 후보의 위치를 다시 전달해야 합니다. 외부 프로그램이 실행 횟수만 세고 이전 결과를 확인하지 않으면 업무 상태의 개선 여부를 판단할 수 없습니다.</p>
 <h2 id="ch04-s06">4.6 패턴 선택과 조합의 기본 관점</h2>
 <p>패턴을 선택할 때는 무엇을 반복할지, 누가 다음 행동을 결정할지, 어떤 관찰 정보가 판단 근거가 되는지를 먼저 정합니다. 표 4-5는 이 기준으로 대표 구조를 비교합니다.</p>
-<div class="table-wrap"><table>
-<caption><span class="table-number">표 4-5.</span> 대표 실행 루프 비교</caption><thead>
-<tr>
-<th>패턴</th>
-<th>반복 단위</th>
-<th>제어 주체</th>
-<th>관찰 근거와 후속 행동</th>
-</tr>
-</thead>
+<div class="table-wrap"><table class="book-table-grid">
+<caption><span class="table-number">표 4-5.</span> 대표 실행 루프 비교</caption>
+<thead><tr><th scope="col">패턴</th><th scope="col">반복 단위</th><th scope="col">제어 주체</th><th scope="col">관찰 근거와 후속 행동</th></tr></thead>
 <tbody>
-<tr>
-<td>판단과 행동</td>
-<td>도구 호출</td>
-<td>실행 체계</td>
-<td>도구 결과를 보고 다음 도구 선택</td>
-</tr>
-<tr>
-<td>계획과 실행</td>
-<td>계획 단계</td>
-<td>계획 담당</td>
-<td>단계 결과와 환경 변화에 따라 계획 갱신</td>
-</tr>
-<tr>
-<td>검증과 개선</td>
-<td>산출물 수정</td>
-<td>작성 및 검토 담당</td>
-<td>검사 결과에 따라 수정 대상 선택</td>
-</tr>
-<tr>
-<td>외부 반복</td>
-<td>에이전트 실행</td>
-<td>상위 제어 주체</td>
-<td>산출물과 기록을 바탕으로 다음 실행 결정</td>
-</tr>
-</tbody>
-</table>
+<tr><td>판단과 행동</td><td>도구 호출</td><td>실행 체계</td><td>도구 결과를 보고 다음 도구 선택</td></tr>
+<tr><td>계획과 실행</td><td>계획 단계</td><td>계획 담당</td><td>단계 결과와 환경 변화에 따라 계획 갱신</td></tr>
+<tr><td>검증과 개선</td><td>산출물 수정</td><td>작성 및 검토 담당</td><td>검사 결과에 따라 수정 대상 선택</td></tr>
+<tr><td>외부 반복</td><td>에이전트 실행</td><td>상위 제어 주체</td><td>산출물과 기록을 바탕으로 다음 실행 결정</td></tr>
+</tbody></table>
 </div><p>표의 패턴은 업무 특성과 제어 요구에 따라 선택하는 설계 유형입니다. 선택하려는 패턴이 어떤 불확실성을 해결하는지 확인합니다. 복합 구조에서는 계획 담당에게 실행 방법과 순서의 변경 권한을 배정하고, 산출물의 검사 기준은 승인된 업무 정책으로 관리합니다. 기준 변경은 해당 승인 절차를 거쳐 반영합니다. 위임은 작업을 나누는 방식이며, 각각의 실행 단위에는 표에 제시한 패턴 중 적절한 구조를 적용할 수 있습니다.</p>
 <p>선택 과정에서는 결과를 관찰할 수 있는 시점부터 확인합니다. 도구의 응답을 받자마자 다음 행동을 변경해야 한다면 판단과 행동 구조를 적용할 수 있습니다. 여러 단계의 순서와 의존 관계가 중요하다면 계획 단위로 관리하고, 산출물의 실제 품질을 검사할 수 있는 업무라면 검증과 개선을 별도로 구성합니다. 긴 업무를 여러 실행 단위로 나누어 재개해야 할 때는 상위 제어와 외부 반복을 검토합니다.</p>
 <p>각 패턴은 서로 다른 설계 문제에 대응합니다. 계획의 복잡성, 검사 가능성, 실행 시점 및 상태 유지 요구를 기준으로 패턴을 선택하고 조합합니다. 여러 패턴을 결합할 때는 패턴별 입력, 반환 결과, 제어 주체와 다음 구조로 전달할 상태를 실행 계약으로 정의합니다. 이 계약을 통해 각 패턴의 판단과 실행 책임을 연결합니다. 이 장에서는 구조 선택의 원리를 다루며, 실행 한도와 예외 정책을 결합하는 구체적인 방법은 9장에서 다룹니다.</p>
@@ -156,4 +271,5 @@
 <h3>비용과 제어의 절충</h3>
 <p>패턴 선택은 업무 중 가장 자주 발생하는 불확실성의 위치에서 출발합니다. 행동마다 결과가 달라지는 조사에는 행동 단위 제어가 유용하고, 여러 단계의 선행 관계가 복잡하면 계획의 분리 여부를 검토합니다. 산출물 합격 여부를 명확히 검사할 수 있는 경우에는 검증에 따른 반복이 적합할 수 있습니다.</p>
 <p>패턴을 결합하면 제어 수준마다 발생하는 추가 비용도 고려해야 합니다. 개별 행동마다 확인하면서 전체 단계마다 다시 같은 검사를 수행하는 경우 검사 책임이 중복될 수 있습니다. 필수 검증은 유지하되 결과를 신뢰할 수 있는 범위에서 재사용하도록 검사 대상과 기록을 연결합니다. 패턴의 이름을 붙이는 것보다 어떤 결정을 어느 시점에 내리는지가 설계의 핵심입니다.</p>
+<p>트리아지 결과는 실행 대상을 선택하는 입력입니다. 예를 들어 자료가 이미 확보된 반복 업무는 자동 처리 대상으로, 접근 권한이 없는 건은 승인 대기로, 요구가 불명확한 건은 확인 요청 대상으로 나눌 수 있습니다. 분류 결과별로 허용되는 다음 행동을 정해 두면 작업 큐가 실행 권한을 대신 결정하는 문제가 생기지 않습니다.</p>
 </section>
