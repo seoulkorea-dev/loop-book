@@ -1,7 +1,7 @@
 name: Build and deploy book
 on:
   push:
-    branches: [main]
+    branches: [main, Branch-20261217]
   workflow_dispatch:
 permissions:
   contents: read
