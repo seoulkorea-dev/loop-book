@@ -67,8 +67,8 @@
 <rect x="338" y="335" width="284" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <path d="M339 347 Q339 336 350 336 H610 Q621 336 621 347 V379 H339 Z" fill="#0284C7"/>
 <text x="480.0" y="365" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">구조 오류</text>
-<text x="480.0" y="405" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">원인 수정·전략 변경</text>
-<text x="480.0" y="429" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">같은 실패 반복 방지</text>
+<text x="480.0" y="405" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">권한: 승인·범위 조정</text>
+<text x="480.0" y="429" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">원인 수정·전략 변경</text>
 </g>
 <g id="fig-8-1-b2">
 <rect x="651" y="335" width="284" height="120" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
@@ -120,7 +120,7 @@
 <p>그림 8-2에서 복구 실행이 끝났다는 응답은 재개의 충분한 조건이 아닙니다. 복구 결과의 일관성, 권한과 남은 작업을 확인합니다.</p>
 <figure class="fig diagram" id="fig-8-2">
 <div class="svg-wrap">
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="710" viewBox="0 0 960 710" role="img" aria-label="복구 성공 응답만으로 새 실행을 허용하지 않습니다 — 실제 효과 및 복구 결과의 일관성이 재개 판단 근거" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="915" viewBox="0 0 960 915" role="img" aria-label="복구 성공 응답만으로 새 실행을 허용하지 않습니다 — 실제 효과 및 복구 결과의 일관성이 재개 판단 근거" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>복구 성공 응답만으로 새 실행을 허용하지 않습니다</title>
 <defs><marker id="fig-8-2--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -129,6 +129,8 @@
 <polyline id="fig-8-2-e1" data-from="s0" data-to="s1" points="480.0,248 480.0,285" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-2--arrow)"/>
 <polyline id="fig-8-2-e2" data-from="s1" data-to="s2" points="480.0,393 480.0,430" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-2--arrow)"/>
 <polyline id="fig-8-2-e3" data-from="s2" data-to="s3" points="480.0,538 480.0,575" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-2--arrow)"/>
+<polyline id="fig-8-2-accept-resume" data-from="s3" data-to="allowed" points="480.0,683 480,730 265,730 265.0,790" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-2--arrow)"/>
+<polyline id="fig-8-2-block-resume" data-from="s3" data-to="blocked" points="480,730 695,730 695.0,790" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-2--arrow)"/>
 <g id="fig-8-2-s0">
 <rect x="240" y="140" width="480" height="108" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <path d="M241 152 Q241 141 252 141 H708 Q719 141 719 152 V184 H241 Z" fill="#0284C7"/>
@@ -152,9 +154,22 @@
 <text x="480.0" y="624.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">재개 판단</text>
 <text x="480.0" y="648.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">유효 권한·잔여 한도·남은 작업</text>
 </g>
+<g id="fig-8-2-allowed">
+<rect x="95" y="790" width="340" height="100" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
+<path d="M96 802 Q96 791 107 791 H423 Q434 791 434 802 V834 H96 Z" fill="#625D52"/>
+<text x="265.0" y="820" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">재개 허용</text>
+<text x="265.0" y="860" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">검증·권한·한도 유효</text>
+</g>
+<g id="fig-8-2-blocked">
+<rect x="525" y="790" width="340" height="100" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="695.0" y="835.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">재개 차단</text>
+<text x="695.0" y="859.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">불일치·권한 또는 한도 부족</text>
+</g>
 <text x="600" y="273" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">복구 가능성</text>
 <text x="600" y="418" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">실제 결과</text>
 <text x="600" y="563" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">검증 근거</text>
+<text x="318" y="765" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">충족</text>
+<text x="750" y="765" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미충족</text>
 </svg>
 </div>
 <figcaption><span class="figure-number caption-number">그림 8-2.</span> <span class="caption-title">복구 이후 재개 전 확인</span></figcaption>
@@ -190,16 +205,17 @@
 
 <p>그림 8-3은 응답을 받지 못한 상황에서 외부 효과의 발생 여부를 확인한 결과에 따라 재호출, 기존 결과 연결, 추가 조회를 구분합니다.</p>
 <figure class="fig diagram" id="fig-8-3">
-<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 960 640" role="img" aria-label="외부 효과 조회 결과가 재호출 여부를 결정합니다 — 응답 미수신만으로 효과 미발생을 단정하지 않음" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="650" viewBox="0 0 960 650" role="img" aria-label="외부 효과 조회 결과가 재호출 여부를 결정합니다 — 응답 미수신만으로 효과 미발생을 단정하지 않음" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>외부 효과 조회 결과가 재호출 여부를 결정합니다</title>
 <defs><marker id="fig-8-3--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">외부 효과 조회 결과가 재호출 여부를 결정합니다</text>
 <text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">응답 미수신만으로 효과 미발생을 단정하지 않음</text>
 <polyline id="fig-8-3-prepare" data-from="input" data-to="decision" points="480.0,224 480.0,300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-3--arrow)"/>
-<polyline id="fig-8-3-branch0" data-from="decision" data-to="b0" points="480.0,384 480,425 167.0,425 167.0,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-3--arrow)"/>
-<polyline id="fig-8-3-branch1" data-from="decision" data-to="b1" points="480,425 480.0,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-3--arrow)"/>
-<polyline id="fig-8-3-branch2" data-from="decision" data-to="b2" points="480,425 793.0,425 793.0,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-3--arrow)"/>
+<polyline id="fig-8-3-branch-b0" data-from="decision" data-to="b0" points="480.0,384 480,425 127.5,425 127.5,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-3--arrow)"/>
+<polyline id="fig-8-3-branch-b1" data-from="decision" data-to="b1" points="362.5,425 362.5,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-3--arrow)"/>
+<polyline id="fig-8-3-branch-b3" data-from="decision" data-to="b3" points="480,425 597.5,425 597.5,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-3--arrow)"/>
+<polyline id="fig-8-3-branch-b2" data-from="decision" data-to="b2" points="597.5,425 832.5,425 832.5,490" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-8-3--arrow)"/>
 <g id="fig-8-3-input">
 <rect x="230" y="140" width="500" height="84" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
 <path d="M231 152 Q231 141 242 141 H718 Q729 141 729 152 V184 H231 Z" fill="#0284C7"/>
@@ -211,27 +227,36 @@
 <text x="480.0" y="349.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">원래 요청 ID의 집행 결과?</text>
 </g>
 <g id="fig-8-3-b0">
-<rect x="25" y="490" width="284" height="120" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<path d="M26 502 Q26 491 37 491 H297 Q308 491 308 502 V534 H26 Z" fill="#0284C7"/>
-<text x="167.0" y="520" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">효과 미발생</text>
-<text x="167.0" y="560" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">허용 정책으로 재호출</text>
+<rect x="20" y="490" width="215" height="130" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M21 502 Q21 491 32 491 H223 Q234 491 234 502 V534 H21 Z" fill="#0284C7"/>
+<text x="127.5" y="520" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">미집행 확인</text>
+<text x="127.5" y="560" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">허용 정책에 따라</text>
+<text x="127.5" y="584" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">재시도</text>
 </g>
 <g id="fig-8-3-b1">
-<rect x="338" y="490" width="284" height="120" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
-<path d="M339 502 Q339 491 350 491 H610 Q621 491 621 502 V534 H339 Z" fill="#625D52"/>
-<text x="480.0" y="520" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">효과 발생</text>
-<text x="480.0" y="560" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">기존 결과 복원·검증</text>
-<text x="480.0" y="584" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">일부 효과는 복구 검사</text>
+<rect x="255" y="490" width="215" height="130" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M256 502 Q256 491 267 491 H458 Q469 491 469 502 V534 H256 Z" fill="#0284C7"/>
+<text x="362.5" y="520" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">정상 집행</text>
+<text x="362.5" y="560" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">기존 결과 복원</text>
+<text x="362.5" y="584" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">검증 후 연결</text>
+</g>
+<g id="fig-8-3-b3">
+<rect x="490" y="490" width="215" height="130" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M491 502 Q491 491 502 491 H693 Q704 491 704 502 V534 H491 Z" fill="#0284C7"/>
+<text x="597.5" y="520" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">일부 효과</text>
+<text x="597.5" y="560" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">복구 또는</text>
+<text x="597.5" y="584" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">통합 검사</text>
 </g>
 <g id="fig-8-3-b2">
-<rect x="651" y="490" width="284" height="120" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
-<text x="793.0" y="533.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">효과 미확인</text>
-<text x="793.0" y="557.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">추가 조회 또는 이관</text>
-<text x="793.0" y="581.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">자동 재호출 금지</text>
+<rect x="725" y="490" width="215" height="130" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="832.5" y="538.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">집행 미확인</text>
+<text x="832.5" y="562.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">조회·담당자 판단</text>
+<text x="832.5" y="586.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">자동 재호출 금지</text>
 </g>
-<text x="242.0" y="461" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미발생</text>
-<text x="555.0" y="461" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">발생</text>
-<text x="718.0" y="461" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미확인</text>
+<text x="175.5" y="461" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미집행</text>
+<text x="410.5" y="461" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">정상</text>
+<text x="645.5" y="461" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">부분</text>
+<text x="880.5" y="461" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">미확인</text>
 </svg></div>
 <figcaption><span class="figure-number caption-number">그림 8-3.</span> <span class="caption-title">불확실한 응답 이후 중복 방지</span></figcaption>
 </figure>

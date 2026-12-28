@@ -146,41 +146,51 @@ state.update(report=report, feedback=errors)
 <p>검사 기능을 확장할 때에는 기존 합격 예와 새 오류 예를 함께 시험합니다. 실패하는 입력이 정확히 어떤 오류를 반환하는지 확인하면 수정 함수가 어떤 피드백을 받아야 하는지 알 수 있습니다. 작성 후보가 검사 결과를 반영하지 못하는 경우 제어기가 끝없이 반복하지 않고 정체나 한도 상태를 반환하는지 확인합니다.</p>
 <p>그림 10-2는 형식 검사 이후 식별자, 항목별 페이지 수, 전체 페이지 수를 각각 확인하여 미충족 항목의 이름을 반환하는 검증 함수를 설명합니다.</p>
 <figure class="fig diagram" id="fig-10-2">
-<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="680" viewBox="0 0 960 680" role="img" aria-label="합계가 일치해도 개별 값 검사에서 실패할 수 있습니다 — 원자료 E01 12쪽 · E02 8쪽 · E03 5쪽 / 기대 합계 25쪽" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="790" viewBox="0 0 960 790" role="img" aria-label="합계가 일치해도 개별 값 검사에서 실패할 수 있습니다 — 원자료 E01 12쪽 · E02 8쪽 · E03 5쪽 / 기대 합계 25쪽" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>합계가 일치해도 개별 값 검사에서 실패할 수 있습니다</title>
 <defs><marker id="fig-10-2--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">합계가 일치해도 개별 값 검사에서 실패할 수 있습니다</text>
 <text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">원자료 E01 12쪽 · E02 8쪽 · E03 5쪽 / 기대 합계 25쪽</text>
-<polyline id="fig-10-2-test-a" data-from="schema" data-to="a" points="480.0,224 480,265 245,265 245.0,300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-10-2--arrow)"/>
-<polyline id="fig-10-2-test-b" data-from="schema" data-to="b" points="480,265 715,265 715.0,300" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-10-2--arrow)"/>
-<polyline id="fig-10-2-ra" data-from="a" data-to="result" points="245.0,450 245,505 100,505 100,597 180,597.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-10-2--arrow)"/>
-<polyline id="fig-10-2-rb" data-from="b" data-to="result" points="715.0,450 715,505 860,505 860,597 780,597.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-10-2--arrow)"/>
+<polyline id="fig-10-2-test-items" data-from="schema" data-to="items" points="480.0,248 480,290 162.5,290 162.5,350" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-10-2--arrow)"/>
+<polyline id="fig-10-2-test-counts" data-from="schema" data-to="counts" points="480,290 480.0,350" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-10-2--arrow)"/>
+<polyline id="fig-10-2-test-total" data-from="schema" data-to="total" points="480,290 797.5,290 797.5,350" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-10-2--arrow)"/>
+<polyline id="fig-10-2-ri" data-from="items" data-to="result" points="162.5,502 162.5,560 74,560 74,704 150,704.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-10-2--arrow)"/>
+<polyline id="fig-10-2-rc" data-from="counts" data-to="result" points="480.0,502 480.0,650" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-10-2--arrow)"/>
+<polyline id="fig-10-2-rt" data-from="total" data-to="result" points="797.5,502 797.5,560 886,560 886,704 810,704.0" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-10-2--arrow)"/>
 <g id="fig-10-2-schema">
-<rect x="120" y="140" width="720" height="84" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+<rect x="120" y="140" width="720" height="108" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
 <path d="M121 152 Q121 141 132 141 H828 Q839 141 839 152 V184 H121 Z" fill="#0284C7"/>
 <text x="480.0" y="170" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">형식 검사 통과 후</text>
-<text x="480.0" y="210" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">items · page_counts · total의 독립 검사</text>
+<text x="480.0" y="210" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">후보 A: 12·8·5 / 합계 24</text>
+<text x="480.0" y="234" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">후보 B: 12·9·4 / 합계 25</text>
 </g>
-<g id="fig-10-2-a">
-<rect x="30" y="300" width="430" height="150" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="245.0" y="346.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">후보 A: 합계만 오류</text>
-<text x="245.0" y="370.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">12·8·5 / 기재 합계 24</text>
-<text x="245.0" y="394.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">items 충족 · page_counts 충족</text>
-<text x="245.0" y="418.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">total 미충족</text>
+<g id="fig-10-2-items">
+<rect x="20" y="350" width="285" height="152" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M21 362 Q21 351 32 351 H293 Q304 351 304 362 V394 H21 Z" fill="#0284C7"/>
+<text x="162.5" y="380" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">식별자·중복 검사</text>
+<text x="162.5" y="420" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">items</text>
+<text x="162.5" y="444" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">A: 충족 · B: 충족</text>
 </g>
-<g id="fig-10-2-b">
-<rect x="500" y="300" width="430" height="150" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="715.0" y="346.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">후보 B: 개별 값 오류</text>
-<text x="715.0" y="370.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">12·9·4 / 기재 합계 25</text>
-<text x="715.0" y="394.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">items 충족 · total 충족</text>
-<text x="715.0" y="418.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">page_counts 미충족</text>
+<g id="fig-10-2-counts">
+<rect x="335" y="350" width="290" height="152" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M336 362 Q336 351 347 351 H613 Q624 351 624 362 V394 H336 Z" fill="#0284C7"/>
+<text x="480.0" y="380" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">항목별 페이지 검사</text>
+<text x="480.0" y="420" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">page_counts</text>
+<text x="480.0" y="444" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">A: 충족 · B: 미충족</text>
+</g>
+<g id="fig-10-2-total">
+<rect x="655" y="350" width="285" height="152" rx="12" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path d="M656 362 Q656 351 667 351 H928 Q939 351 939 362 V394 H656 Z" fill="#0284C7"/>
+<text x="797.5" y="380" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">전체 페이지 수 검사</text>
+<text x="797.5" y="420" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">total</text>
+<text x="797.5" y="444" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">A: 미충족 · B: 충족</text>
 </g>
 <g id="fig-10-2-result">
-<rect x="180" y="555" width="600" height="84" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
-<path d="M181 567 Q181 556 192 556 H768 Q779 556 779 567 V599 H181 Z" fill="#625D52"/>
-<text x="480.0" y="585" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">검사 결과</text>
-<text x="480.0" y="625" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">미충족 기준 이름과 관찰값 반환</text>
+<rect x="150" y="650" width="660" height="108" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
+<path d="M151 662 Q151 651 162 651 H798 Q809 651 809 662 V694 H151 Z" fill="#625D52"/>
+<text x="480.0" y="680" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">미충족 기준 이름·관찰값 반환</text>
+<text x="480.0" y="720" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">A: total / B: page_counts</text>
 </g>
 </svg></div>
 <figcaption><span class="figure-number caption-number">그림 10-2.</span> <span class="caption-title">색인 보고서의 개별 검사와 합계 검사</span></figcaption>

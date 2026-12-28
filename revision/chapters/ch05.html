@@ -102,40 +102,42 @@
 <p>각 조건에는 충족, 미충족, 판단 불가 상태별 처리 방법을 정합니다. 검사 결과가 없다는 것은 기대값과 관찰값의 불일치가 확인되었다는 뜻이 아닙니다. 자료 확보 후 다시 검사할 수 있는지, 담당자가 판정할지 결정할 수 있도록 상태값을 구분합니다. 최종 판정에는 필수 승인 조건과 현재 산출물의 일치 여부까지 포함합니다.</p>
 <p>그림 5-2와 같이 새 요구의 검사와 기존 동작의 검사를 모두 충족한 경우에 전체 목표를 수용합니다.</p>
 <figure class="fig diagram" id="fig-5-2">
-<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="필수 검사 하나의 실패도 다른 합격으로 상쇄할 수 없습니다 — 신규 요구와 기존 동작, 승인 및 대상 버전의 결합" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="525" viewBox="0 0 960 525" role="img" aria-label="필수 검사 하나의 실패도 다른 합격으로 상쇄할 수 없습니다 — 신규 요구와 기존 동작, 승인 및 대상 버전의 결합" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>필수 검사 하나의 실패도 다른 합격으로 상쇄할 수 없습니다</title>
 <defs><marker id="fig-5-2--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <text x="480" y="47" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#1E293B" text-anchor="middle">필수 검사 하나의 실패도 다른 합격으로 상쇄할 수 없습니다</text>
 <text x="480" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#475569" text-anchor="middle">신규 요구와 기존 동작, 승인 및 대상 버전의 결합</text>
-<polyline id="fig-5-2-ea" data-from="base" data-to="a" points="480.0,229 480,270 170,270 170.0,310" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-5-2--arrow)"/>
-<polyline id="fig-5-2-eb" data-from="base" data-to="b" points="480,270 480.0,310" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-5-2--arrow)"/>
-<polyline id="fig-5-2-ec" data-from="base" data-to="c" points="480,270 790,270 790.0,310" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-5-2--arrow)"/>
+<polyline id="fig-5-2-ea" data-from="base" data-to="a" points="480.0,229 480,270 170,270 170.0,355" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-5-2--arrow)"/>
+<polyline id="fig-5-2-eb" data-from="base" data-to="b" points="480,270 480.0,355" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-5-2--arrow)"/>
+<polyline id="fig-5-2-ec" data-from="base" data-to="c" points="480,270 790,270 790.0,355" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#fig-5-2--arrow)"/>
 <g id="fig-5-2-base">
-<rect x="120" y="145" width="720" height="84" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
-<path d="M121 157 Q121 146 132 146 H828 Q839 146 839 157 V189 H121 Z" fill="#0284C7"/>
-<text x="480.0" y="175" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">완료 조건</text>
-<text x="480.0" y="215" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">신규 요구 ∧ 보존 조건 ∧ 필수 승인</text>
+<rect x="120" y="145" width="720" height="84" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<text x="480.0" y="182.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">필수 조건별 판정</text>
+<text x="480.0" y="206.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">신규 요구 ∧ 보존 조건 ∧ 필수 승인</text>
 </g>
 <g id="fig-5-2-a">
-<rect x="30" y="310" width="280" height="140" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
-<path d="M31 322 Q31 311 42 311 H298 Q309 311 309 322 V354 H31 Z" fill="#625D52"/>
-<text x="170.0" y="340" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">수용</text>
-<text x="170.0" y="380" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">신규 충족·보존 충족</text>
-<text x="170.0" y="404" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">필수 승인 일치</text>
+<rect x="30" y="355" width="280" height="140" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
+<path d="M31 367 Q31 356 42 356 H298 Q309 356 309 367 V399 H31 Z" fill="#625D52"/>
+<text x="170.0" y="385" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">수용</text>
+<text x="170.0" y="425" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">신규 충족·보존 충족</text>
+<text x="170.0" y="449" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">필수 승인 일치</text>
 </g>
 <g id="fig-5-2-b">
-<rect x="340" y="310" width="280" height="140" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/>
-<text x="480.0" y="363.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">미충족</text>
-<text x="480.0" y="387.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">신규 충족·보존 실패</text>
-<text x="480.0" y="411.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">합격 수로 상쇄 불가</text>
+<rect x="340" y="355" width="280" height="140" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/>
+<text x="480.0" y="408.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">미충족</text>
+<text x="480.0" y="432.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">신규 충족·보존 실패</text>
+<text x="480.0" y="456.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">합격 수로 상쇄 불가</text>
 </g>
 <g id="fig-5-2-c">
-<rect x="650" y="310" width="280" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
-<text x="790.0" y="363.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">판정 보류</text>
-<text x="790.0" y="387.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">검사 또는 승인 근거 부족</text>
-<text x="790.0" y="411.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">확보 후 다시 판정</text>
+<rect x="650" y="355" width="280" height="140" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+<text x="790.0" y="408.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">판정 보류</text>
+<text x="790.0" y="432.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">검사 또는 승인 근거 부족</text>
+<text x="790.0" y="456.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">확보 후 다시 판정</text>
 </g>
+<text x="235" y="335" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">모두 충족</text>
+<text x="545" y="335" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">조건 실패</text>
+<text x="855" y="335" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">근거 부족</text>
 </svg></div>
 <figcaption><span class="figure-number caption-number">그림 5-2.</span> <span class="caption-title">필수 조건의 결합과 수용</span></figcaption>
 </figure>
@@ -269,7 +271,7 @@
 <g id="fig-5-3-result">
 <rect x="170" y="490" width="620" height="108" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
 <path d="M171 502 Q171 491 182 491 H778 Q789 491 789 502 V534 H171 Z" fill="#625D52"/>
-<text x="480.0" y="520" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">통합 수용 검사</text>
+<text x="480.0" y="520" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">각 사례의 통합 수용 검사</text>
 <text x="480.0" y="560" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">공통 용어·결합 동작·충돌 대조</text>
 <text x="480.0" y="584" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">개별 합격과 전체 합격 구분</text>
 </g>
