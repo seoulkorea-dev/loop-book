@@ -340,7 +340,7 @@
 <p>권한 밖 외부 동작을 자동 수행하거나 중단 후 어디서 다시 시작해야 할지 확인할 수 없는 업무라면 복잡한 루프 도입 자체가 해결책이 아닙니다. 변경 범위와 결과의 검증 가능성을 확인하고 위험한 구간은 수동 검토 또는 별도 권한 절차로 남길 수 있습니다. 제품의 내장 목표, 예약, 상태 재개 기능으로 업무 정책을 충족할 수 있는지 먼저 시험하고 부족한 부분만 보완합니다. 제어 기능을 많이 추가하는 것이 목적이 아니라 확인 가능한 결과를 정해진 범위에서 만들고 안전하게 멈추거나 재개하는 것이 목적입니다.</p>
 <p>앞 절의 부분 실패 사례를 실행 구조로 옮기면 그림 9-4와 같은 상위 제어가 필요합니다. 판단의 대상은 E03의 복구 여부와 전체 조건입니다. 이어지는 그림 9-5는 정상 기준선(12·8·5쪽, 합계 25쪽)을 기준으로 단일 루프와 위임형 루프의 책임 배치를 비교합니다.</p>
 <figure class="fig diagram" id="fig-9-4">
-<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="980" viewBox="0 0 960 980" role="img" aria-label="부분 실패 후 남은 하위 작업만 다시 판단합니다 — 이미 확보한 E01·E02의 근거를 버리지 않고 E03 처리 결정" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
+<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="980" viewBox="0 0 960 980" role="img" aria-label="부분 실패 후 E01·E02의 근거를 보존하고 E03만 제한 재시도하거나 승인·자료 대기 후 조건 확인 및 재개한다. 재개 결과와 통합 조건을 다시 판정한다." font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">
 <title>부분 실패 후 남은 하위 작업만 다시 판단합니다</title>
 <defs><marker id="fig-9-4--arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs>
 <rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
@@ -387,7 +387,7 @@
 <rect x="340" y="590" width="280" height="112" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
 <text x="480.0" y="629.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#1E293B" text-anchor="middle">승인·자료 대기</text>
 <text x="480.0" y="653.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">기존 근거 보존</text>
-<text x="480.0" y="677.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">조건 재확인</text>
+<text x="480.0" y="677.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#1E293B" text-anchor="middle">조건 확인 후 E03 재개</text>
 </g>
 <g id="fig-9-4-stop">
 <rect x="655" y="590" width="280" height="112" rx="12" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/>
@@ -405,7 +405,7 @@
 <text x="555" y="553" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">권한 부족</text>
 <text x="715" y="553" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">진행 불가</text>
 <text x="125" y="752" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">복구 후</text>
-<text x="568" y="797" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">승인 확보</text>
+<text x="568" y="797" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#334155" text-anchor="middle">재개 결과</text>
 </svg></div>
 <figcaption><span class="figure-number caption-number">그림 9-4.</span> <span class="caption-title">부분 실패 이후 상위 제어의 세 경로</span></figcaption>
 </figure>
