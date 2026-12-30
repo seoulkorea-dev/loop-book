@@ -90,7 +90,7 @@ BUG-102  queued  round=0
 <figcaption><span class="figure-number caption-number">그림 12-1.</span> <span class="caption-title">배압에 따른 신규 작업의 시작 조건</span></figcaption>
 </figure>
 
-<p>다음 요청을 실행하기 전에 첫 번째 후보를 아직 검토하지 않은 상태에서 <code>run</code>을 다시 호출해 봅니다. 이 예제에서 검토 대기 상한은 한 건입니다. 이미 첫 번째 요청이 대기 중이므로 두 번째 요청의 워크트리는 생성되지 않습니다. 출력 기록의 마지막 사건은 <code>backpressure</code>이며, 두 번째 요청의 실행 회차는 0으로 유지됩니다.</p>
+<p>다음 요청을 실행하기 전에 첫 번째 후보를 아직 검토하지 않은 상태에서 <code>run</code>을 다시 호출해 봅니다. 이 예제에서 검토 대기 상한은 한 건입니다. 한 요청의 자동 실행은 최대 세 회차이며 120초 제한을 새 회차 진입과 제품 호출에 적용합니다. 이미 첫 번째 요청이 대기 중이므로 두 번째 요청의 워크트리는 생성되지 않습니다. 출력 기록의 마지막 사건은 <code>backpressure</code>이며, 두 번째 요청의 실행 회차는 0으로 유지됩니다.</p>
 <pre><code class="language-sh">python pr_loop.py pr-lab run
 git -C pr-lab/BUG-101 diff -- policy.json
 </code></pre>
