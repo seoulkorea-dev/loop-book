@@ -281,7 +281,7 @@ ol.bib li:target { background: #e0f2fe; }
 
 /* 장별 간지: 사용자 제공 올리브 그레이 참고 디자인, B5 비율 */
 .chapter-divider { box-sizing:border-box; display:block; position:relative; width:100%; max-width:182mm; aspect-ratio:182/257; min-height:0; margin:0 auto 3rem; padding:1.72%; border:0; background:#fff; container-type:inline-size; }
-.chapter-divider-panel { position:relative; width:100%; height:100%; background-color:#666953; background-image:url("chapter-divider-texture.svg"); background-size:160px 160px; color:#f6f3e7; font-family:var(--font); text-align:center; }
+.chapter-divider-panel { position:relative; width:100%; height:100%; background-color:#666953; background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+PGRlZnM+PGZpbHRlciBpZD0iZ3JhaW4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIuNzMiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIi8+PGZlQ29tcG9uZW50VHJhbnNmZXI+PGZlRnVuY0EgdHlwZT0ibGluZWFyIiBzbG9wZT0iLjEyIi8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgZmlsdGVyPSJ1cmwoI2dyYWluKSIgb3BhY2l0eT0iLjQ1Ii8+PC9zdmc+"); background-size:160px 160px; color:#f6f3e7; font-family:var(--font); text-align:center; }
 .chapter-divider .chapter-divider-number { position:absolute; top:9.4%; left:0; width:100%; display:flex; align-items:center; flex-direction:column; gap:2.2cqw; margin:0; color:#f6f3e7; }
 .chapter-divider .chapter-divider-number span { display:block; width:1.2cqw; height:1.2cqw; background:#0c0e0a; }
 .chapter-divider .chapter-divider-number p { font-family:inherit; font-size:2.8cqw; font-weight:400; letter-spacing:.12em; line-height:1.5; margin:0; }
@@ -302,7 +302,7 @@ a.book-ref, a.book-ref:hover, a.book-ref:visited { color: inherit; text-decorati
 /* Approved navy divider style: all ten chapters, 2026-12-01 */
 .chapter-divider .chapter-divider-panel {
   background-color:#182330;
-  background-image:url("chapter-divider-texture.svg"), radial-gradient(ellipse at 50% 44%, #23303d 0%, #182330 62%, #141d29 100%);
+  background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiB2aWV3Qm94PSIwIDAgMTYwIDE2MCI+PGRlZnM+PGZpbHRlciBpZD0iZ3JhaW4iPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIuNzMiIG51bU9jdGF2ZXM9IjMiIHN0aXRjaFRpbGVzPSJzdGl0Y2giLz48ZmVDb2xvck1hdHJpeCB0eXBlPSJzYXR1cmF0ZSIgdmFsdWVzPSIwIi8+PGZlQ29tcG9uZW50VHJhbnNmZXI+PGZlRnVuY0EgdHlwZT0ibGluZWFyIiBzbG9wZT0iLjEyIi8+PC9mZUNvbXBvbmVudFRyYW5zZmVyPjwvZmlsdGVyPjwvZGVmcz48cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgZmlsdGVyPSJ1cmwoI2dyYWluKSIgb3BhY2l0eT0iLjQ1Ii8+PC9zdmc+"), radial-gradient(ellipse at 50% 44%, #23303d 0%, #182330 62%, #141d29 100%);
   background-size:160px 160px, 100% 100%;
   background-blend-mode:soft-light, normal;
 }
@@ -453,14 +453,14 @@ pre.prompt-input { background: #f7f7f7; border: 1px solid #d1d5db; }
 /* Review proof typography: apply author-approved 10pt body size.
    Final publisher margins and binding are determined separately. */
 @media print {
-  body { font-size: 10pt; line-height: 17pt; }
-  article .lead, article .claim { font-size: 10pt; line-height: 17pt; }
+  body { font-size: 10.5pt; line-height: 17pt; }
+  article .lead, article .claim { font-size: 10.5pt; line-height: 17pt; }
   article h2, article h3 { font-size: 12pt; }
   article table { font-size: 9pt; }
   article pre { font-size: 8.5pt; }
   article pre code { font-size: inherit; }
   article pre.prompt-input { font-size: 9pt; }
-  article .example-label { font-size: 10pt; }
+  article .example-label { font-size: 10.5pt; }
   article figure.fig figcaption, article figure.fig[id^="tbl-"] .table-note { font-size: 9pt; }
 }
 
@@ -539,4 +539,14 @@ pre.prompt-input { background: #f7f7f7; border: 1px solid #d1d5db; }
 }
 
 /* Loop manuscript layout compatibility */
-body{font-family:Pretendard,"Noto Sans CJK KR","Malgun Gothic",sans-serif;color:#2B2A26;background:#fff;line-height:1.8;max-width:860px;margin:0 auto;padding:32px 24px 80px;font-size:20px;overflow-wrap:break-word}header{padding:26px 0 32px}header h1{font-size:2.25rem;margin:0 0 8px}header p{margin:5px 0;color:#475569}nav{margin:28px 0;padding:18px 24px;background:#f5f7fa}nav ul{padding-left:22px}a{color:#036892}section{margin-top:64px;padding-top:24px}h1{font-size:1.8rem;line-height:1.4}h2{font-size:1.28rem;margin-top:32px;line-height:1.5}p{margin:14px 0}table{border:0;border-top:2px solid #738B96;border-collapse:collapse;width:100%;margin:18px 0;font-size:.94rem;color:#2B2A26;table-layout:auto}caption{caption-side:top;text-align:left;font-weight:700;padding-bottom:.6em;color:#2B2A26}.table-number{color:#036892;font-weight:700}th,td{border:0;border-bottom:1px solid #D6DCE0;padding:8px 12px;text-align:left;vertical-align:top;background:#fff;overflow-wrap:anywhere}th{background:#EFF5F7;color:#244555;font-weight:700}td:first-child{font-weight:700;white-space:nowrap}th:first-child{white-space:nowrap}pre{padding:15px;overflow:auto;background:#f1f5f9;font-size:.88rem;line-height:1.6}code{font-family:Consolas,"Noto Sans Mono CJK KR",monospace}figure{margin:24px 0;text-align:center}img{max-width:100%;height:auto;display:block;margin:auto}figcaption{font-size:.9rem;color:#2B2A26;font-weight:700;margin-top:8px}.figure-number{color:#036892}li{overflow-wrap:anywhere}@media(max-width:600px){body{padding:20px 14px}table{font-size:.94rem}.table-wrap{overflow-x:auto}.table-wide .table-scroll-body{min-width:860px}th,td{padding:8px 12px}figure{margin-inline:0;overflow-x:auto}figure img{min-width:560px;max-width:100%}}@media print{body{font-size:10pt;max-width:none}section{break-before:page}nav{break-after:page}figure{break-inside:avoid}thead{display:table-header-group}tr{break-inside:avoid}caption{break-after:avoid}}
+body{font-family:Pretendard,"Noto Sans CJK KR","Malgun Gothic",sans-serif;color:#2B2A26;background:#fff;line-height:1.8;max-width:860px;margin:0 auto;padding:32px 24px 80px;font-size:20px;overflow-wrap:break-word}header{padding:26px 0 32px}header h1{font-size:2.25rem;margin:0 0 8px}header p{margin:5px 0;color:#475569}nav{margin:28px 0;padding:18px 24px;background:#f5f7fa}nav ul{padding-left:22px}a{color:#036892}section{margin-top:64px;padding-top:24px}h1{font-size:1.8rem;line-height:1.4}h2{font-size:1.28rem;margin-top:32px;line-height:1.5}p{margin:14px 0}table{border:0;border-top:2px solid #738B96;border-collapse:collapse;width:100%;margin:18px 0;font-size:.94rem;color:#2B2A26;table-layout:auto}caption{caption-side:top;text-align:left;font-weight:700;padding-bottom:.6em;color:#2B2A26}.table-number{color:#036892;font-weight:700}th,td{border:0;border-bottom:1px solid #D6DCE0;padding:8px 12px;text-align:left;vertical-align:top;background:#fff;overflow-wrap:anywhere}th{background:#EFF5F7;color:#244555;font-weight:700}td:first-child{font-weight:700;white-space:nowrap}th:first-child{white-space:nowrap}pre{padding:15px;overflow:auto;background:#f1f5f9;font-size:.88rem;line-height:1.6}code{font-family:Consolas,"Noto Sans Mono CJK KR",monospace}figure{margin:24px 0;text-align:center}img{max-width:100%;height:auto;display:block;margin:auto}figcaption{font-size:.9rem;color:#2B2A26;font-weight:700;margin-top:8px}.figure-number{color:#036892}li{overflow-wrap:anywhere}@media(max-width:600px){body{padding:20px 14px}table{font-size:.94rem}.table-wrap{overflow-x:auto}.table-wide .table-scroll-body{min-width:860px}th,td{padding:8px 12px}figure{margin-inline:0;overflow-x:auto}figure img{min-width:560px;max-width:100%}}@media print{body{font-size:10.5pt;max-width:none}section{break-before:page}nav{break-after:page}figure{break-inside:avoid}thead{display:table-header-group}tr{break-inside:avoid}caption{break-after:avoid}}
+
+/* B5 print: body and explanatory text use the approved 10.5pt size. */
+@page { size: 182mm 257mm; }
+@media print {
+  body { font-size: 10.5pt; line-height: 17pt; }
+  body > section p:not(figure p):not(table p),
+  body > section li:not(figure li):not(table li) { font-size: 10.5pt; line-height: 17pt; }
+  body > section p:not(figure p):not(table p) code,
+  body > section li:not(figure li):not(table li) code { font-size: inherit; }
+}
