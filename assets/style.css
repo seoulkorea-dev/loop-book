@@ -550,3 +550,7 @@ body{font-family:Pretendard,"Noto Sans CJK KR","Malgun Gothic",sans-serif;color:
   body > section p:not(figure p):not(table p) code,
   body > section li:not(figure li):not(table li) code { font-size: inherit; }
 }
+
+/* Loop web section titles take precedence over manuscript compatibility rules. */
+@media screen { body > section h2 { font-size: 30px; line-height: 1.35; } }
+@media screen and (max-width: 900px) { body > section h2 { font-size: 26px; } body > section h3 { font-size: 22px; } }
