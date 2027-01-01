@@ -14,11 +14,22 @@
 
 <p>이 책에서는 반복 대상과 제어 책임에 따라 네 범위를 구분합니다. 에이전트 실행 루프(Agent Execution Loop)는 행동을, 업무 제어 루프(Task Control Loop)는 개별 업무의 결과를, 업무 운영 루프(Operations Loop)는 여러 업무의 처리 상태를, 지속 개선 루프(Continuous Improvement Loop)는 실행 체계의 성능과 품질을 관리합니다. 이는 이 책에서 사용하는 분류이며 제품 공통 표준이나 모든 시스템에 필수적인 네 개의 프로그램을 뜻하지 않습니다.</p>
 
+<p>표 2-1은 네 루프의 제어 단위, 반복 대상, 판단 기준과 목적을 비교한 것입니다. 각 범위에서 무엇을 관리하고 어떤 근거로 다음 행동을 결정하는지 확인할 수 있습니다.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
+<caption>표 2-1. 제어 책임에 따른 네 루프의 비교</caption>
+<thead><tr><th scope="col">구분</th><th scope="col">제어 단위</th><th scope="col">반복·관리 대상</th><th scope="col">다음 판단의 기준</th><th scope="col">목적</th></tr></thead>
+<tbody>
+<tr><td>에이전트 실행 루프<br>(내부 실행 루프)</td><td>한 실행 내 행동 단위</td><td>모델 판단과 도구 호출</td><td>도구 실행 결과, 현재 상태, 실행 한도</td><td>다음 행동 선택 및 결과 생성</td></tr>
+<tr><td>업무 제어 루프<br>(외부 실행 루프)</td><td>개별 업무의 회차</td><td>실행 결과와 산출물의 수정·검증</td><td>수용 조건, 검사 결과, 실행 한도</td><td>요구 조건 충족 및 업무 완료 판정</td></tr>
+<tr><td>업무 운영 루프</td><td>운영 주기</td><td>업무 유입, 배정, 대기열</td><td>우선순위, 처리 능력, 권한</td><td>업무 배분 및 안정적인 처리</td></tr>
+<tr><td>지속 개선 루프</td><td>실행 체계의 개선 주기</td><td>프롬프트, 컨텍스트, 하네스, 검사 정책</td><td>실행 기록, 실패 원인, 개선 시험 결과</td><td>반복 실패 방지 및 품질·효율 개선</td></tr>
+</tbody></table></div>
+
 <h2 id="ch02-s02">2.2 실행 단위와 반복 범위</h2>
 
 <p>실행량을 제한하거나 기록을 비교하려면 무엇을 한 번으로 세는지 먼저 정해야 합니다. 모델에 입력을 전달하는 호출 한 번에서 여러 도구 요청이 나올 수 있고, 한 에이전트 실행에는 여러 모델 호출이 포함될 수 있습니다. 업무 제어에서는 실행 결과를 검증하고 후속 행동을 결정하는 범위까지 한 업무 회차로 셀 수 있습니다. 각각의 횟수를 합산하거나 같은 값으로 해석해서는 안 됩니다.</p>
 
-<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid"><caption>표 2-1. 실행 단위와 기록 범위</caption><thead><tr><th scope="col">단위</th><th scope="col">의미와 범위</th><th scope="col">기록 또는 한도 예</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid"><caption>표 2-2. 실행 단위와 기록 범위</caption><thead><tr><th scope="col">단위</th><th scope="col">의미와 범위</th><th scope="col">기록 또는 한도 예</th></tr></thead><tbody>
 <tr><td>모델 호출(Model Call)</td><td>모델에 입력을 전달하고 출력을 받는 단위</td><td>호출 수, 토큰 사용량</td></tr>
 <tr><td>도구 호출(Tool Call)</td><td>모델이 생성한 도구 호출 요청과 하네스가 실제 실행한 행동을 구분하여 기록</td><td>요청·실행 식별자, 성공 여부</td></tr>
 <tr><td>실행(Run)</td><td>에이전트 실행기를 호출하여 결과 또는 대기 상태를 받는 범위</td><td>실행 ID, 실행 시간</td></tr>
@@ -47,7 +58,7 @@
 <p>실행의 책임을 추적하려면 모델이 생성한 요청, 하네스의 실제 실행, 관찰한 결과, 산출물에 대한 판정을 각각 기록합니다. 하나의 프로그램이 여러 역할을 담당하더라도 각 기록을 동일한 업무와 실행 식별자로 연결하면 오류가 발생한 단계와 그 원인을 구분할 수 있습니다.</p>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
-<caption>표 2-2. 한 행동을 둘러싼 역할과 확인 기록</caption><thead>
+<caption>표 2-3. 한 행동을 둘러싼 역할과 확인 기록</caption><thead>
 <tr>
 <th scope="col">단계</th>
 <th scope="col">담당 역할</th>
@@ -104,10 +115,10 @@
 
 <p>실행 실패는 발생 위치에 따라 복구 방법이 달라집니다. 실행 전에 입력값 검증에서 거부되었다면 인수를 수정하여 다시 요청할 수 있습니다. 도구 실행 중 오류가 발생했다면 이미 변경된 자원이 있는지 확인해야 합니다. 실행 결과를 받지 못했다면 기존 요청의 처리 상태를 조회합니다. 이 세 경우를 같은 실패 코드로만 기록하면 중복 변경을 일으킬 수 있습니다.</p>
 
-<p>표 2-3은 이러한 오류 발생 위치에 따라 확인할 자료와 후속 행동을 구분한 것입니다. 특히 실행 전 거부와 실행 후 응답 유실을 구분해야 이미 반영된 변경을 반복하지 않습니다.</p>
+<p>표 2-4는 이러한 오류 발생 위치에 따라 확인할 자료와 후속 행동을 구분한 것입니다. 특히 실행 전 거부와 실행 후 응답 유실을 구분해야 이미 반영된 변경을 반복하지 않습니다.</p>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
-<caption>표 2-3. 호출 처리 단계별 오류 해석</caption><thead><tr><th scope="col">오류 위치</th><th scope="col">실행 여부</th><th scope="col">확인할 자료</th><th scope="col">후속 처리</th></tr></thead><tbody>
+<caption>표 2-4. 호출 처리 단계별 오류 해석</caption><thead><tr><th scope="col">오류 위치</th><th scope="col">실행 여부</th><th scope="col">확인할 자료</th><th scope="col">후속 처리</th></tr></thead><tbody>
 <tr><td>인수 검증</td><td>미집행</td><td>요청 인수와 형식</td><td>인수 수정</td></tr>
 <tr><td>권한 검사</td><td>미집행</td><td>허용 범위 및 거부 이유</td><td>승인 또는 범위 조정</td></tr>
 <tr><td>도구 실행</td><td>미확정 또는 집행 중</td><td>도구 기록 및 대상</td><td>실패 원인 분리</td></tr>
@@ -165,7 +176,7 @@ raise RuntimeError("model call limit reached")
 <p>한 회차의 결과를 추적하고 다시 시험하려면 실행에 필요한 입력 정보와 검증 가능한 회차 반환 규칙을 정합니다. 시작 입력에는 목표, 현재 상태, 허용된 행동, 남은 한도와 이번 회차에서 해결할 조건이 포함됩니다. 회차 반환값에는 생성하거나 변경한 산출물, 실제 실행 기록, 관찰 결과, 조건별 검사 결과와 다음 판단에 필요한 오류가 포함됩니다. 실행 오류가 발생한 경우에는 호출 식별자, 실행 여부, 오류 원인과 확인 가능한 부분 결과를 반환합니다. 상위 주체는 이 정보를 바탕으로 재시도, 대체 행동, 추가 확인 또는 담당자 이관을 선택합니다.</p>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
-<caption>표 2-4. 문서 색인 보고서 수정 회차의 입력과 출력</caption>
+<caption>표 2-5. 문서 색인 보고서 수정 회차의 입력과 출력</caption>
 <thead><tr><th scope="col">구분</th><th scope="col">필수 내용</th><th scope="col">설계 목적</th></tr></thead>
 <tbody>
 <tr><td>회차 입력</td><td>목표, 현재 보고서, 미충족 조건, 유지 조건</td><td>기존 충족 조건을 유지하고 수정 범위를 지정</td></tr>
@@ -186,10 +197,10 @@ raise RuntimeError("model call limit reached")
 
 <p>작업 상태(Task State)는 현재 진행 단계뿐 아니라 산출물, 검사 근거, 남은 실행 한도와 같이 다음 판단에 필요한 정보를 포함합니다. 작성 주체가 보고서를 저장하면 제어 주체는 검사 대기로 상태를 변경합니다. 검증(Verification)은 보고서의 내용이 기준 자료와 요구 사항에 부합하는지 확인하는 과정입니다. 검사에 실패하면 수정 가능성과 남은 한도를 확인하고, 검사에 합격하면 별도 승인 여부를 확인합니다.</p>
 
-<p>표 2-5는 현재 단계에서 어떤 결과를 받았을 때 다음 단계로 이동할 수 있는지 보여 줍니다. 제어 주체는 이 조건을 적용하고 판단 근거를 남깁니다. 자료가 부족해 보류한 경우에는 자료를 확보한 뒤 같은 조건을 다시 확인합니다. 필요한 승인이 철회되면 재개 가능 여부에 따라 실행을 보류하거나 미완료로 처리합니다. 실행 한도가 소진되면 미완료로 처리하고 남은 조건을 기록합니다.</p>
+<p>표 2-6은 현재 단계에서 어떤 결과를 받았을 때 다음 단계로 이동할 수 있는지 보여 줍니다. 제어 주체는 이 조건을 적용하고 판단 근거를 남깁니다. 자료가 부족해 보류한 경우에는 자료를 확보한 뒤 같은 조건을 다시 확인합니다. 필요한 승인이 철회되면 재개 가능 여부에 따라 실행을 보류하거나 미완료로 처리합니다. 실행 한도가 소진되면 미완료로 처리하고 남은 조건을 기록합니다.</p>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
-<caption>표 2-5. 주요 상태 전환과 허용 조건</caption><thead>
+<caption>표 2-6. 주요 상태 전환과 허용 조건</caption><thead>
 <tr>
 <th scope="col">현재 상태</th>
 <th scope="col">사건과 확인 결과</th>
@@ -309,7 +320,7 @@ raise RuntimeError("model call limit reached")
 
 <p>루프를 계층별로 구분하는 이유는 제어 책임을 파악하기 위해서입니다. 그러나 제품이나 기술 문헌은 시작 조건, 반복 대상, 다음 행동을 선택하는 방식 등 다른 기준으로도 루프를 설명합니다. 한 실행 구조가 여러 명칭에 동시에 해당할 수 있으므로 이름을 나열하기보다 각각 어떤 설계 질문에 답하는지 확인해야 합니다.</p>
 
-<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid"><caption>표 2-6. 루프를 분류하는 독립적인 기준</caption><thead><tr><th scope="col">분류 기준</th><th scope="col">확인할 질문</th><th scope="col">관련 용어·구성</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid"><caption>표 2-7. 루프를 분류하는 독립적인 기준</caption><thead><tr><th scope="col">분류 기준</th><th scope="col">확인할 질문</th><th scope="col">관련 용어·구성</th></tr></thead><tbody>
 <tr><td>제어 책임</td><td>무엇의 상태와 결과를 관리하는가?</td><td>에이전트 실행, 업무 제어, 업무 운영, 지속 개선</td></tr>
 <tr><td>반복 대상</td><td>다시 수행하거나 변경하는 것은 무엇인가?</td><td>도구 호출, 계획 단계, 산출물, 업무 목록, 하네스 설정</td></tr>
 <tr><td>실행 계기와 지속 조건</td><td>누가 또는 무엇이 시작하며 언제 멈추는가?</td><td>턴 기반, 목표 기반, 시간 기반, 선제 대응형·이벤트 기반</td></tr>
@@ -328,9 +339,9 @@ raise RuntimeError("model call limit reached")
 
 <h2 id="ch02-s08">2.8 주요 제품과 기술 문헌의 루프 개념 비교</h2>
 
-<p>제품과 기술 문헌의 루프 명칭은 공통 표준으로 정해져 있지 않습니다. 따라서 같은 이름은 동일한 구현이라고 보지 않고, 다른 이름도 실제 반복 대상이 같다면 같은 제어 범위에 놓고 비교할 수 있습니다. 표 2-7은 공식 자료의 용어를 이 책의 분류와 대조한 것입니다.</p>
+<p>제품과 기술 문헌의 루프 명칭은 공통 표준으로 정해져 있지 않습니다. 따라서 같은 이름은 동일한 구현이라고 보지 않고, 다른 이름도 실제 반복 대상이 같다면 같은 제어 범위에 놓고 비교할 수 있습니다. 표 2-8은 공식 자료의 용어를 이 책의 분류와 대조한 것입니다.</p>
 
-<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid"><caption>표 2-7. 제품·기술 문헌의 용어와 설계 범위</caption><thead><tr><th scope="col">출처</th><th scope="col">공식 용어 또는 구분</th><th scope="col">이 책에서 대응하는 범위</th></tr></thead><tbody>
+<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid"><caption>표 2-8. 제품·기술 문헌의 용어와 설계 범위</caption><thead><tr><th scope="col">출처</th><th scope="col">공식 용어 또는 구분</th><th scope="col">이 책에서 대응하는 범위</th></tr></thead><tbody>
 <tr><td>OpenAI Codex [18]</td><td>Agent Loop: 사용자·모델·도구의 상호작용을 조정하는 핵심 실행 로직</td><td>에이전트 실행. 목표 기능은 업무 제어에 활용 가능</td></tr>
 <tr><td>OpenAI Agents SDK [8]</td><td>Agent loop, Run, 내부 Turn: 실행기의 도구 호출과 인계, 반환 제어</td><td>에이전트 실행; 상위 업무 조건은 별도로 정의</td></tr>
 <tr><td>Anthropic Claude Code [14]</td><td>Agentic Loop; Turn-based, Goal-based, Time-based, Proactive</td><td>에이전트 실행과 실행 시작·지속 방식. 운영에도 활용 가능</td></tr>
@@ -393,17 +404,17 @@ raise RuntimeError("model call limit reached")
 <figcaption><span class="figure-number caption-number">그림 2-4.</span> <span class="caption-title">하위 실행 결과의 상위 통합</span></figcaption>
 </figure>
 
-<p>표 2-8은 위임하는 작업에 필요한 조건과 작업이 끝난 뒤 확인할 산출물 및 근거를 전달 방향에 따라 정리한 것입니다.</p>
+<p>표 2-9는 위임하는 작업에 필요한 조건과 작업이 끝난 뒤 확인할 산출물 및 근거를 전달 방향에 따라 정리한 것입니다.</p>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
-<caption>표 2-8. 업무 위임 시 전달하고 반환할 정보</caption><thead><tr><th scope="col">전달 방향</th><th scope="col">항목</th><th scope="col">상위 판단에서의 용도</th></tr></thead><tbody>
+<caption>표 2-9. 업무 위임 시 전달하고 반환할 정보</caption><thead><tr><th scope="col">전달 방향</th><th scope="col">항목</th><th scope="col">상위 판단에서의 용도</th></tr></thead><tbody>
 <tr><td>상위→하위</td><td>하위 업무 식별자, 목표, 입력, 반환 형식</td><td>수용 대상 고정</td></tr>
 <tr><td>상위→하위</td><td>읽기·변경 권한, 검사 책임, 실행·복구 한도</td><td>업무 범위 및 자원 제한</td></tr>
 <tr><td>하위→상위</td><td>산출물 식별자, 검사 범위와 결과</td><td>대상 일치 및 품질 판정</td></tr>
 <tr><td>하위→상위</td><td>미충족 조건, 자원 소비</td><td>잔여 작업 및 한도 판단</td></tr>
 </tbody></table></div>
 
-<p>상위 실행 주체는 전체 대화가 아니라 해당 작업에 필요한 입력을 선별하여 전달합니다. 표 2-8의 반환 정보가 준비되면 공통 조건과 결과 간 충돌을 검증하여 통합 여부를 결정합니다.</p>
+<p>상위 실행 주체는 전체 대화가 아니라 해당 작업에 필요한 입력을 선별하여 전달합니다. 표 2-9의 반환 정보가 준비되면 공통 조건과 결과 간 충돌을 검증하여 통합 여부를 결정합니다.</p>
 
 <h3>루프를 연결하기 위한 관찰과 제어 조건</h3>
 
@@ -432,10 +443,10 @@ raise RuntimeError("model call limit reached")
 <figcaption><span class="figure-number caption-number">그림 2-5.</span> <span class="caption-title">응답 없는 실행의 후속 판단</span></figcaption>
 </figure>
 
-<p>최종 반환값만 받을 수 있는 실행 환경과 진행 상태를 확인하거나 취소를 요청할 수 있는 환경은 제어할 수 있는 범위가 다릅니다. 표 2-9는 인터페이스를 통해 확인할 수 있는 정보와 그 정보만으로 판정할 수 없는 사항을 구분합니다.</p>
+<p>최종 반환값만 받을 수 있는 실행 환경과 진행 상태를 확인하거나 취소를 요청할 수 있는 환경은 제어할 수 있는 범위가 다릅니다. 표 2-10은 인터페이스를 통해 확인할 수 있는 정보와 그 정보만으로 판정할 수 없는 사항을 구분합니다.</p>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
-<caption>표 2-9. 실행 인터페이스에 따른 통제 범위</caption><thead><tr><th scope="col">사용 가능 정보</th><th scope="col">할 수 있는 통제</th><th scope="col">할 수 없는 판단</th></tr></thead><tbody>
+<caption>표 2-10. 실행 인터페이스에 따른 통제 범위</caption><thead><tr><th scope="col">사용 가능 정보</th><th scope="col">할 수 있는 통제</th><th scope="col">할 수 없는 판단</th></tr></thead><tbody>
 <tr><td>최종 반환값만 제공</td><td>다음 실행의 진입 제한</td><td>중간 행동의 즉시 취소</td></tr>
 <tr><td>진행 상태 조회 제공</td><td>실행 상태 확인 후 후속 선택</td><td>상태만으로 품질 합격 판정</td></tr>
 <tr><td>취소 요청 제공</td><td>취소 요청 및 결과 조회</td><td>요청 접수만으로 취소 확정</td></tr>
