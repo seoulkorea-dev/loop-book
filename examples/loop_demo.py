@@ -5,26 +5,37 @@ import os
 import uuid
 from pathlib import Path
 
-SOURCE = {"E01": 12, "E02": 8, "E03": 5}
-POLICY = "document-index-v1"
-SCHEMA = 1
+SOURCE = {"monitor": 12, "keyboard": 8, "dock": 5}  # 만원 단위 가상 견적
+LIMITS = {"budget": 30, "approval_threshold": 20}
+POLICY = "purchase-review-v1"
+SCHEMA = 2
+
+def expected_decision():
+    total = sum(SOURCE.values())
+    if total > LIMITS["budget"]:
+        return "budget_exceeded"
+    if total >= LIMITS["approval_threshold"]:
+        return "approval_required"
+    return "no_additional_approval"
 
 def verify(report):
     if not isinstance(report, dict) or not isinstance(report.get("items"), list):
         return ["format"]
     rows = report["items"]
     if any(not isinstance(row, dict) or type(row.get("id")) is not str
-           or "pages" not in row for row in rows) or "total" not in report:
+           or "amount" not in row for row in rows) or "total" not in report or "decision" not in report:
         return ["format"]
     ids = [row["id"] for row in rows]
     errors = []
     if sorted(ids) != sorted(SOURCE):
         errors.append("items")
-    if any(type(row["pages"]) is not int or
-           row["pages"] != SOURCE.get(row["id"]) for row in rows):
-        errors.append("page_counts")
+    if any(type(row["amount"]) is not int or
+           row["amount"] != SOURCE.get(row["id"]) for row in rows):
+        errors.append("amounts")
     if type(report["total"]) is not int or report["total"] != sum(SOURCE.values()):
         errors.append("total")
+    if report["decision"] != expected_decision():
+        errors.append("decision")
     return errors
 
 def write_report(previous, feedback, mode):
@@ -32,11 +43,13 @@ def write_report(previous, feedback, mode):
     if mode == "error":
         raise OSError("simulated write failure")
     if previous is None:
-        return {"items": [{"id": k, "pages": v} for k, v in SOURCE.items()],
-                "total": 24}
+        return {"items": [{"id": k, "amount": v} for k, v in SOURCE.items()],
+                "total": 24, "decision": "no_additional_approval"}
     report = json.loads(json.dumps(previous))
     if mode == "repair" and "total" in feedback:
         report["total"] = sum(SOURCE.values())
+    if mode == "repair" and "decision" in feedback:
+        report["decision"] = expected_decision()
     return report
 
 def save(path, state):
@@ -45,7 +58,7 @@ def save(path, state):
     os.replace(temp, path)
 
 def initial(mode, budget):
-    return {"schema": SCHEMA, "policy": POLICY, "source": SOURCE.copy(),
+    return {"schema": SCHEMA, "policy": POLICY, "source": SOURCE.copy(), "limits": LIMITS.copy(),
             "run_id": uuid.uuid4().hex, "mode": mode, "budget": budget,
             "round": 0, "report": None, "feedback": [], "status": "running", "events": []}
 
@@ -53,11 +66,11 @@ def validate_checkpoint(state):
     # Check structure and consistency before using saved data.
     if not isinstance(state, dict):
         raise ValueError("checkpoint format invalid")
-    required = {"schema", "policy", "source", "run_id", "mode", "budget",
+    required = {"schema", "policy", "source", "run_id", "mode", "budget", "limits",
                 "round", "report", "feedback", "status", "events"}
     if not required.issubset(state):
         raise ValueError("checkpoint format invalid")
-    if (state["schema"], state["policy"], state["source"]) != (SCHEMA, POLICY, SOURCE):
+    if (state["schema"], state["policy"], state["source"], state["limits"]) != (SCHEMA, POLICY, SOURCE, LIMITS):
         raise ValueError("checkpoint incompatible")
     if state["status"] not in ("paused", "running"):
         raise ValueError("checkpoint is terminal")

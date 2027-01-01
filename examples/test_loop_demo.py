@@ -2,7 +2,7 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from loop_demo import run, verify, SOURCE
+from loop_demo import run, verify, SOURCE, LIMITS, expected_decision
 
 class LoopTests(unittest.TestCase):
     def setUp(self):
@@ -14,6 +14,8 @@ class LoopTests(unittest.TestCase):
         s = run(self.path)
         self.assertEqual((s["status"], s["round"], s["feedback"]), ("completed", 2, []))
         self.assertEqual(s["report"]["total"], 25)
+        self.assertEqual(s["report"]["decision"], "approval_required")
+        self.assertEqual(s["events"][0]["feedback"], ["total", "decision"])
 
     def test_stall(self):
         s = run(self.path, mode="blind")
@@ -35,9 +37,22 @@ class LoopTests(unittest.TestCase):
         s = run(self.path, mode="error")
         self.assertEqual(s["status"], "failed")
 
-    def test_duplicate_and_wrong_pages(self):
-        report = {"items": [{"id": "E01", "pages": 0}, {"id": "E01", "pages": 12}], "total": 25}
-        self.assertEqual(verify(report), ["items", "page_counts"])
+    def test_duplicate_and_wrong_amounts(self):
+        report = {"items": [{"id": "monitor", "amount": 0}, {"id": "monitor", "amount": 12}], "total": 25, "decision": "approval_required"}
+        self.assertEqual(verify(report), ["items", "amounts"])
+
+    def test_decision_independent_of_total(self):
+        report = {"items": [{"id": k, "amount": v} for k, v in SOURCE.items()],
+                  "total": 25, "decision": "no_additional_approval"}
+        self.assertEqual(verify(report), ["decision"])
+
+    def test_checkpoint_limits_mismatch(self):
+        run(self.path, pause_after=1)
+        state = json.loads(self.path.read_text())
+        state["limits"]["approval_threshold"] = 30
+        self.path.write_text(json.dumps(state))
+        with self.assertRaisesRegex(ValueError, "checkpoint incompatible"):
+            run(self.path, resume=True)
 
     def test_checkpoint_policy_mismatch(self):
         run(self.path, pause_after=1)
@@ -49,16 +64,16 @@ class LoopTests(unittest.TestCase):
 
     def test_source_unchanged(self):
         run(self.path)
-        self.assertEqual(SOURCE, {"E01": 12, "E02": 8, "E03": 5})
+        self.assertEqual(SOURCE, {"monitor": 12, "keyboard": 8, "dock": 5})
 
     def test_invalid_report_shape(self):
         for report in (None, [], {}, {"items": {}}, {"items": [None], "total": 0},
-                       {"items": [{"id": 1, "pages": 100}], "total": 0}):
+                       {"items": [{"id": 1, "amount": 100}], "total": 0}):
             with self.subTest(report=report):
                 self.assertEqual(verify(report), ["format"])
 
     def test_invalid_report_total_type(self):
-        report = {"items": [{"id": k, "pages": v} for k, v in SOURCE.items()], "total": "25"}
+        report = {"items": [{"id": k, "amount": v} for k, v in SOURCE.items()], "total": "25", "decision": "approval_required"}
         self.assertEqual(verify(report), ["total"])
 
     def test_terminal_resume_denied(self):

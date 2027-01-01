@@ -1,26 +1,27 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>루프 엔지니어링 — 저자 검토용</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header><h1>루프 엔지니어링</h1><p>Loop Engineering</p><p>AI 에이전트의 반복 실행과 통제·검증 실무 가이드</p><p>저자 검토용</p></header><nav><strong>목차</strong><ul><li><a href="../chapters/author.html">저자 소개 — 인정우</a></li><li><a href="../chapters/prologue.html">시작하며 — 에이전트는 왜 일을 끝내지 못하는가</a></li><li><strong>Part 1. 이해</strong><ul><li><a href="../chapters/ch01.html">1장. 루프 엔지니어링이란 무엇인가</a></li><li><a href="../chapters/ch02.html">2장. 루프의 개념과 실행 체계</a></li><li><a href="../chapters/ch03.html">3장. 하네스 엔지니어링과 루프 엔지니어링 비교</a></li><li><a href="../chapters/ch04.html">4장. 실행 루프의 유형과 설계 패턴</a></li></ul></li><li><strong>Part 2. 설계</strong><ul><li><a href="../chapters/ch05.html">5장. 목표와 완료 조건의 설계</a></li><li><a href="../chapters/ch06.html">6장. 작업 상태와 실행의 연속성</a></li><li><a href="../chapters/ch07.html">7장. 검증과 피드백 루프의 설계</a></li><li><a href="../chapters/ch08.html">8장. 실패 분석과 복구 전략</a></li><li><a href="../chapters/ch09.html">9장. 반복의 제어와 종료</a></li></ul></li><li><strong>Part 3. 구현</strong><ul><li><a href="../chapters/ch10.html">10장. 루프 엔지니어링 구현과 실습</a></li><li><a href="../chapters/ch11.html">11장. 실행 루프의 평가와 최적화</a></li><li><a href="../chapters/ch12.html">12장. 루프 엔지니어링 실무 프로젝트</a></li><li><a href="../chapters/ch13.html">13장. 루프 시스템의 운영과 지속적 개선</a></li></ul></li><li><a href="../chapters/epilogue.html">마치며 — 목표를 달성하는 에이전트</a></li><li><a href="../appendix/appendix.html">부록. 실습 코드와 설계 템플릿</a></li><li><a href="../appendix/references.html">참고 문헌 및 기술 자료</a></li></ul></nav><p><a href="../index.html">전체 목차</a></p><section id="ch10"><h1>10장. 루프 엔지니어링 구현과 실습</h1>
 <p><strong>반복 제어의 핵심은 작성 함수와 검증 함수, 다음 행동을 결정하는 제어 함수를 구분하고 서로 연결하는 데 있습니다.</strong></p>
-<p>문서 색인 보고서를 작성하는 Python 프로그램으로 이 구조를 구현합니다. 모의 작성기가 고정된 오류를 반환하도록 하여 검사 결과가 수정 요청으로 전달되는지, 정체나 한도 도달을 올바르게 처리하는지, 저장된 상태에서 다시 시작할 수 있는지 확인합니다.</p>
+<p>구매 검토서를 작성하는 Python 모의 프로그램으로 이 구조를 구현합니다. 첫 후보에는 총액과 추가 승인 필요 여부에 오류를 넣어, 검사 결과가 다음 수정에 전달되는지 확인합니다. 정체, 실행 한도 및 저장 상태에서 재개하는 과정도 시험합니다.</p>
 <p>신청 양식의 제출 기능 변경 실습에서는 새로운 요구를 충족하는 동시에 기존 임시 저장 기능을 보존하는지 검사합니다. 모의 프로그램으로 확인하는 것은 반복 제어의 정확성이며 실제 언어 모델의 수정 성능은 별도로 평가해야 합니다.</p>
 <h2 id="ch10-s01">10.1 실습 목표와 실행 환경</h2>
 <p>이 장에서는 실제 언어 모델의 응답 대신 모의 작성 함수를 사용합니다. 반복 제어가 정확하게 작동하는지와 모델이 좋은 결과를 만들어 내는지는 서로 다른 문제이기 때문입니다. 작성 결과를 일정한 조건에서 재현할 수 있어야 오류 피드백과 실행 한도가 의도한 순서로 적용되는지 시험할 수 있습니다. 실습에는 Python 3를 사용하며 예제 명령은 Linux와 Python 3.12.16에서 확인했습니다. 외부 패키지나 응용 프로그램 인터페이스(Application Programming Interface, API) 인증 키는 필요하지 않습니다. 실습 파일은 <code>examples</code> 디렉터리에 있습니다. <code>loop_demo.py</code>는 반복 제어 프로그램이고 <code>test_loop_demo.py</code>는 동작을 확인하는 단위 테스트입니다. <code>evaluate.py</code>는 두 실행 전략의 결과를 비교하며, <code>form_regression.py</code>는 신청 양식 변경으로 기존 기능이 깨지는 현상을 확인하는 프로그램입니다.</p>
 <p>제품 활용을 함께 검토하려는 독자는 Claude Code 또는 Codex에서 별도의 시험용 프로젝트를 준비합니다. 업무 자료는 가상으로 만들고 현재 작업 중인 파일이나 운영 자료를 변경할 수 없는 환경을 선택합니다. 버전을 확인하고 도구 호출 권한, 보호할 파일, 테스트 실행 가능 여부를 검토합니다. Codex Goal 지원 안내는 0.128.0 이상 빌드를 전제로 하며, Claude Code는 해당 설치본에서 <code>/goal</code>과 <code>/loop</code> 지원을 확인합니다.[<a href="../appendix/references.html#ref-15">15</a>, <a href="../appendix/references.html#ref-16">16</a>, <a href="../appendix/references.html#ref-19">19</a>]</p>
 <p>실습은 두 종류로 구성합니다. Python 독립 실행은 제어 구조의 동작을 코드와 저장 결과로 확인합니다. 후반의 Claude Code와 Codex 안내는 공식 제품 문서에 기반한 사용 절차입니다. 독립 실습에서는 실행, 검증, 상태 갱신, 후속 행동 판단을 순서대로 추적합니다.</p>
-<p>프로그램에는 E01~E03의 문서별 페이지 수가 고정 입력으로 정의되어 있습니다. 실행 결과는 자료 구조를 텍스트로 저장하는 형식인 JSON(JavaScript Object Notation) 체크포인트 파일에 기록합니다. 실행하기 전에 Python 버전과 예제 파일이 준비되었는지 확인하고, 실제 업무 파일이나 외부 서비스에 영향을 주지 않는 별도 실습 환경을 준비합니다. 기존 자료를 보존할 수 있도록 이전에 사용하지 않은 체크포인트 파일 경로를 정합니다. 명령을 입력하는 터미널에서 <code>examples</code> 디렉터리로 이동하여 다음 명령을 실행합니다.</p>
+<p>프로그램의 고정 입력은 모니터 12만원, 키보드 8만원, 도킹 스테이션 5만원의 가상 견적, 예산 30만원, 20만원 이상 추가 승인 기준입니다. 결과는 JSON(JavaScript Object Notation) 체크포인트에 저장합니다. Python과 예제 파일이 준비된 별도 실습 환경에서 이전에 사용하지 않은 체크포인트 경로를 지정하고 examples 디렉터리에서 명령을 실행합니다.</p>
 <div class="book-example" id="example-10-1">
 <p class="example-label" id="example-10-1-block-1-label">실행 명령</p>
 <pre class="example-command" aria-labelledby="example-10-1-block-1-label"><code class="language-sh">python loop_demo.py --checkpoint normal.json</code></pre>
 <p class="example-label" id="example-10-1-block-2-label">출력 결과</p>
-<pre class="example-output" aria-labelledby="example-10-1-block-2-label"><code class="language-json">{&quot;status&quot;: &quot;completed&quot;, &quot;round&quot;: 2, &quot;feedback&quot;: [], &quot;report&quot;: {&quot;items&quot;: [{&quot;id&quot;: &quot;E01&quot;, &quot;pages&quot;: 12}, {&quot;id&quot;: &quot;E02&quot;, &quot;pages&quot;: 8}, {&quot;id&quot;: &quot;E03&quot;, &quot;pages&quot;: 5}], &quot;total&quot;: 25}}</code></pre>
+<pre class="example-output" aria-labelledby="example-10-1-block-2-label"><code class="language-json">{&quot;status&quot;: &quot;completed&quot;, &quot;round&quot;: 2, &quot;feedback&quot;: [], &quot;report&quot;: {&quot;items&quot;: [{&quot;id&quot;: &quot;monitor&quot;, &quot;amount&quot;: 12}, {&quot;id&quot;: &quot;keyboard&quot;, &quot;amount&quot;: 8}, {&quot;id&quot;: &quot;dock&quot;, &quot;amount&quot;: 5}], &quot;total&quot;: 25, &quot;decision&quot;: &quot;approval_required&quot;}}</code></pre>
 </div>
 
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
 <caption>표 10-1. 실습 입력과 결과</caption>
 <thead><tr><th scope="col">구분</th><th scope="col">값</th></tr></thead>
 <tbody>
-<tr><td>원자료</td><td>E01: 12쪽, E02: 8쪽, E03: 5쪽</td></tr>
-<tr><td>첫 회차 결과</td><td>전체 페이지 수 24쪽</td></tr>
-<tr><td>합격 전체 페이지 수</td><td>25쪽</td></tr>
+<tr><td>원자료</td><td>모니터 12만원, 키보드 8만원, 도킹 스테이션 5만원</td></tr>
+<tr><td>첫 회차 결과</td><td>총액 24만원, 승인 불필요</td></tr>
+<tr><td>합격 검토 판정</td><td>총액 25만원, 추가 승인 필요</td></tr>
+<tr><td>구매 기준</td><td>예산 30만원, 20만원 이상 추가 승인</td></tr>
 <tr><td>기본 한도</td><td>최대 3회차</td></tr>
 <tr><td>산출물</td><td>JSON 체크포인트 파일에 저장된 보고서와 실행 기록</td></tr>
 </tbody></table>
@@ -41,10 +42,12 @@
 </tbody></table></div>
 <p>실습 환경에서는 원자료와 후보 상태를 각각 구분하고 실행 명령을 수행할 때마다 별도 작업 위치를 사용합니다. 실제 제품의 세션이나 권한 관리 환경과 달리 이 모의 프로그램은 Python 상태 파일에 저장한 값을 기준으로 실행합니다. 이 실습에서 확인하는 것은 반복 제어의 동작이며, 실제 모델의 추론 시간은 측정하지 않습니다.</p>
 <h2 id="ch10-s02">10.2 최소 실행 루프 구현</h2>
-<p>최소 실행 루프는 현재 상태를 읽고 작성 함수를 실행한 뒤 검증 결과로 다음 행동을 결정합니다. <code>loop_demo.py</code>의 <code>run</code> 함수가 상태를 초기화하거나 체크포인트에서 복원하고, <code>write_report</code> 함수에 산출물과 피드백을 전달합니다. 첫 회차에는 올바른 개별 쪽수와 시험용 오류값 24쪽을 반환합니다. 다음 회차는 이전 보고서와 검사 오류를 입력받아 정해진 작성 전략에 따라 새 결과를 반환합니다.</p>
-<p>다음은 작성 함수에서 전체 페이지 수를 수정하는 부분입니다. <code>report</code>는 이전 산출물의 복사본이고 <code>feedback</code>은 미충족 검사 항목 목록입니다. <code>SOURCE</code>는 기준 원자료, <code>mode</code>는 실습의 작성 전략입니다.</p>
+<p>최소 실행 루프는 현재 상태를 읽고 작성 함수를 실행한 뒤 검증 결과로 후속 행동을 결정합니다. <code>loop_demo.py</code>의 <code>run</code> 함수는 상태를 초기화하거나 체크포인트에서 복원하고, <code>write_report</code> 함수에 검토서와 피드백을 전달합니다. 첫 회차는 총액 24만원과 승인 불필요라는 오류를 반환하고 다음 회차는 오류 목록에 따라 수정합니다.</p>
+<p>다음은 모의 작성기가 총액과 승인 판정을 수정하는 부분입니다. <code>report</code>는 이전 검토서의 복사본이고 <code>feedback</code>은 검사 오류 목록입니다. <code>expected_decision()</code>은 견적 합계와 예산 및 승인 기준을 대조하여 기대 판정을 계산합니다.</p>
 <pre><code class="language-python">if mode == "repair" and "total" in feedback:
     report["total"] = sum(SOURCE.values())
+if mode == "repair" and "decision" in feedback:
+    report["decision"] = expected_decision()
 return report
 </code></pre>
 <p>제어 프로그램의 핵심 처리 부분은 다음과 같습니다. <code>state</code>는 현재 상태를 담은 키와 값의 쌍을 저장하는 사전 자료 구조입니다. 그 안의 <code>report</code>는 보고서, <code>feedback</code>은 오류 목록, <code>round</code>는 회차 번호입니다. <code>prior_errors</code>는 이전 검증에서 발견한 오류 목록, <code>previous</code>는 이전 보고서이며 <code>errors</code>에는 이번 검증의 오류 목록을 저장합니다.</p>
@@ -56,7 +59,7 @@ errors = verify(report)
 state.update(report=report, feedback=errors)
 </code></pre>
 <p>이 코드는 <code>run</code> 함수의 핵심 처리 순서를 발췌한 부분 코드입니다. 제어 프로그램은 이전 상태와 피드백을 읽고 실행 횟수를 증가시킨 뒤 작성 함수를 호출합니다. 반환된 산출물에 검증 함수를 적용하고 결과를 현재 상태에 반영합니다. 전체 함수는 필수 조건의 충족 여부와 실행 한도를 기준으로 다음 행동을 결정합니다.</p>
-<p>한 회차의 데이터 흐름은 이전 상태에서 작성 결과, 검사 결과, 갱신된 상태로 이어집니다. 작성 함수의 산출물은 검사 함수의 입력이 되고, 검사 결과는 후속 회차의 작성 함수에 전달됩니다. 이 입출력 관계를 유지하면 작성 함수를 실제 모델 호출로 교체할 수 있습니다. 모의 작성기의 수정 범위는 최초 보고서에 기재된 합계 오류이며 일반적인 모델의 오류 수정 능력은 별도의 평가 대상입니다.</p>
+<p>작성 함수의 산출물은 검증 함수의 입력이 되며, 검사 결과는 다음 회차의 작성 함수로 전달됩니다. 이러한 입출력 관계를 유지하면 모의 작성 함수를 실제 모델로 교체할 수 있습니다. 실습은 총액과 승인 판정의 오류를 수정하는 범위로 제한되며 실제 모델의 오류 해결 능력은 별도 시험 대상입니다.</p>
 <p>모의 작성기를 실제 모델 기반 작성기로 교체할 경우 제어 프로그램과 작성 주체의 경계를 유지합니다. 입력 규칙에는 현재 산출물, 목표와 미충족 조건, 허용된 행동을 포함하고, 반환 규칙에는 실제 산출물과 실행 기록을 포함합니다. 생성된 응답이 반환 규칙에 맞는지 확인하고 도구 요청은 하네스의 권한 검사 후 실행합니다. 작성기를 바꾸더라도 검사 기준과 상태 전환 규칙을 그대로 유지할 수 있어야 제어 정책의 효과를 분리하여 확인할 수 있습니다.</p>
 <p>확장 구조에는 호출 결과와 산출물 검사 결과의 처리 경로를 각각 정의합니다. 연결 장애 등으로 출력이 없으면 외부 호출 복구 정책을 적용하고, 산출물이 필수 검사에 실패하면 해당 근거를 수정 피드백으로 전달합니다. 기존 모의 작성기와 새 작성 주체를 별도로 연결하면 검증과 상태 전환 기능을 독립적으로 시험할 수 있습니다. 이 내용은 실제 API 호출 결과가 아닌 연동 설계 방법입니다.</p>
 <p>이 구조는 작성기, 검사기, 제어 프로그램의 세 책임을 보여 줍니다. 작성기의 반환 형태, 검사 결과의 의미, 다음 행동 선택의 규칙을 분리하면 각 부분을 독립적으로 시험할 수 있습니다. 실제 에이전트에는 기존 SDK의 실행 기능을 활용하고 업무 수준의 판정에 필요한 기능을 추가할 수 있습니다.</p>
@@ -87,44 +90,36 @@ state.update(report=report, feedback=errors)
 </tbody></table></div>
 
 <h3>모의 실행의 실제 데이터 흐름</h3>
-<p>실습의 기준 자료에는 E01 12쪽, E02 8쪽, E03 5쪽이 기록되어 있으며 합계는 25쪽입니다. 작성 함수는 첫 번째 후보의 개별 값을 그대로 옮기지만 전체 합계는 시험용 오류값인 24로 설정하여 반환합니다. 검증 함수는 문서 식별자와 항목별 쪽수, 전체 합계를 각각 검사하고 합계 오류를 전달합니다. 수리 전략에서는 다음 회차에 전달된 오류 목록에 total이 포함되어 있으면 기준 자료의 합계를 계산하여 후보를 수정합니다. 이처럼 다시 실행하는 이유와 수정할 내용은 앞선 검사 결과에 따라 결정됩니다.</p>
-<p>같은 입력에 정체 전략을 적용하면 작성 함수는 이전 후보를 유지합니다. 그러면 첫 후보와 다음 후보, 오류 목록이 동일하게 나타납니다. 제어 함수는 동일한 후보와 오류가 반복되는 것을 정체로 판정하고 실행을 멈춥니다. 작성 전략이 성공하지 못하더라도 제어 함수가 불필요한 반복을 막는 것을 확인할 수 있습니다. 작성 함수가 모든 오류를 자동으로 해결할 수 있는 것은 아닙니다. 예제의 수정 전략은 합계 오류만 해결하며, 실제 업무에 적용하려면 다른 오류 유형에 대한 수정 후보 생성과 그 검증이 추가로 설계되어야 합니다.</p>
+<p>견적 금액 합계는 25만원이고 예산 30만원 이내지만 추가 승인 기준 20만원 이상이므로 기대 판정은 <code>approval_required</code>입니다. 첫 후보는 올바른 품목별 견적과 잘못된 총액 24만원 및 <code>no_additional_approval</code>을 반환합니다. 검사기의 <code>total</code>과 <code>decision</code> 오류를 수정 모드에서 반영하면 두 번째 후보가 네 조건을 충족합니다. 검토 완료가 구매 승인을 뜻하지는 않습니다.</p>
+<p>피드백 미사용 전략에서는 작성 함수가 이전 후보를 유지합니다. 제어 함수는 같은 후보와 오류 목록이 반복되면 정체로 판정하여 실행을 멈춥니다. 모의 작성기가 수정하는 범위는 총액과 승인 판정이며, 다른 오류 유형에 대해서는 별도의 수정 전략을 설계해야 합니다.</p>
 <p>실습의 run 함수는 한 회차에서 먼저 회차 값을 증가시키고 작성 함수의 후보를 verify에 전달합니다. 오류 목록이 비어 있으면 completed, 이전 후보와 이전 오류가 모두 같으면 stalled, 그다음 허용 회차를 소진했으면 budget_exhausted로 기록합니다. 계획된 일시 중단은 이 조건들에 해당하지 않는 경우에 적용합니다. 이어서 사건 기록을 추가하고 체크포인트에 저장한 상태가 running일 때만 반복을 계속합니다.</p>
-<p>이 순서를 바꿔 마지막 회차라는 조건을 검증 결과보다 먼저 검사하면 마지막 회차에 합격한 후보를 미완료로 반환하는 오류가 발생할 수 있습니다. 실습에서 repair 모드는 2회차에 전체 합계 25를 확보하며, 한도가 2회인 경우에도 completed를 반환합니다. blind 모드는 같은 후보와 오류를 유지하므로 정체를 확인합니다. 이 작은 시험으로 작성 함수의 성공 여부와 제어 정책의 정확성을 분리하여 확인할 수 있습니다.</p>
+<p>마지막 회차 조건을 검증보다 먼저 판단하면 마지막 회차에 합격한 후보를 미완료로 반환할 수 있습니다. 실습의 <code>repair</code> 모드는 두 번째 회차에 총액과 승인 판정이 올바르게 수정되므로 한도가 2회라도 <code>completed</code>를 반환합니다. <code>blind</code> 모드는 동일한 실패를 반복하므로 정체를 확인합니다.</p>
 <h2 id="ch10-s03">10.3 검증과 피드백 연결</h2>
-<p>검증 함수는 작성 함수가 반환한 보고서가 각 필수 합격 기준을 충족하는지 확인합니다. <code>verify</code> 함수는 항목 식별자, 개별 쪽수, 전체 합계의 세 조건을 기준 자료와 대조합니다. 정렬한 항목 목록으로 누락이나 중복을 확인하고 쪽수의 자료형과 값을 검사합니다. 전체 합계는 보고서의 기재값과 기준 자료에서 독립적으로 계산한 값을 비교합니다. 합계만 검사하면 개별 값의 오류를 놓칠 수 있습니다.</p>
-<p>첫 회차의 검사 결과는 <code>['total']</code>입니다. 여기서 <code>items</code>는 항목 식별자 검사, <code>page_counts</code>는 항목별 페이지 수 검사, <code>total</code>은 전체 페이지 수 검사를 뜻합니다. 작성 함수는 이 값을 근거로 전체 페이지 수를 다시 계산합니다. 수정된 산출물에 대해서는 세 조건을 모두 다시 검사합니다. 오류 목록이 비어 있을 때 제어 프로그램은 <code>completed</code>(정상 완료) 상태를 기록합니다. 첫 회차 직후 일시 중단한 체크포인트에서는 보고서의 전체 페이지 수 24쪽과 <code>total</code> 오류를 확인할 수 있습니다. 두 번째 회차까지 정상 완료하면 최종 보고서의 전체 페이지 수는 25쪽이며 오류 목록은 <code>[]</code>(빈 목록)입니다. 회차별 실행 기록에는 각 회차의 오류 목록이 남습니다.</p>
+<p><code>verify</code> 함수는 품목 목록, 품목별 견적 금액, 전체 금액 및 예산·승인 조건에 따른 판정을 검사합니다. 품목 목록은 누락과 중복을 확인하고, 금액과 총액은 승인된 견적에서 독립적으로 대조합니다. 판정은 현재 견적 총액에 예산 및 승인 기준을 적용해 계산한 기대값과 비교합니다.</p>
+<p>첫 회차의 검사 결과는 <code>["total", "decision"]</code>입니다. <code>items</code>는 품목 식별자, <code>amounts</code>는 개별 견적 금액, <code>total</code>은 총액, <code>decision</code>은 규정에 따른 판정을 뜻합니다. 첫 회차에서 일시 중단하면 두 오류와 24만원, 승인 불필요 판정을 확인할 수 있습니다. 두 번째 회차에서 25만원과 추가 승인 필요로 수정되고 네 검사에 합격하면 오류 목록은 비어 있습니다.</p>
 <p>최소 실습의 피드백은 미충족 검사 항목명의 목록입니다. 실제 업무로 확장할 때는 조건 식별자에 오류 위치, 기대값, 관찰값과 근거를 연결합니다. 외부 모델 출력은 형식 검사와 업무 조건 검사를 거치도록 하고 호출 자체의 실행 오류는 별도의 상태로 관리합니다.</p>
-<p>검사는 자료 구조의 적합성을 먼저 확인한 뒤 업무 내용에 대한 판정을 수행합니다. 보고서는 JSON 객체(이름과 값을 묶은 자료 구조)이고 항목 목록에는 식별자와 페이지 수가 있어야 합니다. 이 조건에 맞지 않는 자료 구조는 <code>format</code>(형식 오류)으로 기록합니다. 형식 검사를 통과한 산출물을 내용 검사의 대상으로 삼고 모든 필수 조건을 충족하면 완료로 판정합니다. 모의 작성기의 복구 범위는 기재된 합계 오류이므로 외부 모델을 연결할 때 형식 오류의 재생성 정책을 별도로 설계합니다.</p>
+<p>검사는 먼저 JSON 객체인지, 품목 목록에 식별자와 금액이 있는지, 총액과 판정 필드가 있는지 확인합니다. 기준 구조를 갖추지 못하면 <code>format</code>을 반환합니다. 형식이 맞는 후보는 네 필수 검사를 모두 통과해야 완료로 판정합니다. 모의 작성기의 복구 범위는 총액과 승인 판정 오류이므로 다른 오류의 재생성 정책은 별도로 설계해야 합니다.</p>
 <p>검사 결과를 모델에 전달할 때 수정할 값, 기대 기준, 유지할 항목을 명시하여 다음 실행의 수정 범위를 구체화합니다. 이후의 완료 판정에는 새 산출물을 검사한 결과만 사용합니다. 작성 전략과 검증 기준을 독립적으로 관리하여 작성기를 변경한 이후에도 승인된 검사 기준을 유지합니다.</p>
-<p>검증 로직이 잘못된 개별 값을 찾아내는지도 시험할 수 있습니다. E01~E03의 값을 12, 7, 6으로 기록한 보고서의 합계는 25입니다. 이 경우 식별자 검사와 전체 합계 검사는 통과하지만 기준 자료의 항목별 값과 비교하면 오류가 발견되므로 검사 함수는 <code>page_counts</code>를 반환합니다. 항목의 누락이나 중복을 별도로 검사하는 이유도 같습니다. 현재 작성 함수는 합계 오류만 고치도록 설계되었으므로 다른 오류는 이 전략으로 해결할 수 없습니다. 실제 제어 프로그램이라면 개별 쪽수가 틀렸을 때 해당 문서에 기록된 기준값을 다시 읽어 수정하고, 중복이나 누락이 있으면 기준 자료의 식별자 목록과 보고서를 대조하도록 전략을 연결할 수 있습니다. 필요한 기준 자료를 읽지 못했다면 값을 추정하지 말고 추가 자료를 요청합니다.</p>
+<p>세 품목의 견적 금액이 12, 7, 6만원으로 잘못 기록된 후보를 생각해 보겠습니다. 총액 25만원과 승인 필요 판정이 맞더라도 <code>amounts</code> 오류가 발생합니다. 반대로 모든 금액이 올바르지만 승인 불필요라고 표시하면 <code>decision</code> 오류가 반환됩니다. 서로 다른 검사로 오류를 찾아내되 모의 작성기는 지정된 오류만 고칩니다.</p>
 
 <h3>검사 순서와 결함 탐지</h3>
-<p>합계를 검사하는 조건과 항목별 값을 검사하는 조건은 서로 대체하지 않습니다. 개별 값의 오류가 상쇄되어 합계가 맞을 수 있고, 모든 개별 항목이 맞더라도 보고서의 합계가 잘못 기록될 수 있습니다. 항목 식별자와 중복 여부까지 확인해야 원자료와 일관된 결과인지 판단할 수 있습니다.</p>
+<p>총액 검사와 품목 금액 검사는 서로 대체하지 못합니다. 또한 견적이 모두 정확해도 승인 조건에 대한 판단이 틀릴 수 있습니다. 네 가지 조건은 구매 검토서의 서로 다른 요구를 확인하므로 각각 수행합니다.</p>
 <p>검사 기능을 확장할 때에는 기존 합격 예와 새 오류 예를 함께 시험합니다. 실패하는 입력이 정확히 어떤 오류를 반환하는지 확인하면 수정 함수가 어떤 피드백을 받아야 하는지 알 수 있습니다. 작성 후보가 검사 결과를 반영하지 못하는 경우 제어기가 끝없이 반복하지 않고 정체나 한도 상태를 반환하는지 확인합니다.</p>
-<p>그림 10-2는 형식 검사 이후 식별자, 항목별 페이지 수, 전체 페이지 수를 각각 확인하여 미충족 항목의 이름을 반환하는 검증 함수를 설명합니다.</p>
-<figure class="fig diagram" id="fig-10-2">
-<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="778" viewBox="0 0 960 778" role="img" aria-label="합계 일치와 개별 값 일치는 다른 검사입니다" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif"><title>합계 일치와 개별 값 일치는 다른 검사입니다</title><defs><marker id="loop-10-2-arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs><rect x="20" y="16" width="920" height="96" rx="14" fill="white" stroke="#0284C7" stroke-width="1.6"/><text x="480" y="53" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#0F172A">합계 일치와 개별 값 일치는 다른 검사입니다</text><text x="480" y="88" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#475569">원자료 E01 12쪽 · E02 8쪽 · E03 5쪽 / 기대 합계 25쪽</text><rect x="40" y="140" width="270" height="54" rx="5" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/><text x="175.0" y="175" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">검사 기준</text><rect x="310" y="140" width="305" height="54" rx="5" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/><text x="462.5" y="175" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">후보 A</text><rect x="615" y="140" width="305" height="54" rx="5" fill="#0284C7" stroke="#0284C7" stroke-width="1.6"/><text x="767.5" y="175" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">후보 B</text><rect x="40" y="194" width="270" height="90" rx="3" fill="#E0F2FE" stroke="#CBD5E1" stroke-width="1.6"/><text x="175.0" y="246.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0F172A">후보의 값</text><rect x="310" y="194" width="305" height="90" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/><text x="462.5" y="246.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">12·8·5 / 합계 24</text><rect x="615" y="194" width="305" height="90" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/><text x="767.5" y="246.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">12·9·4 / 합계 25</text><rect x="40" y="284" width="270" height="90" rx="3" fill="#E0F2FE" stroke="#CBD5E1" stroke-width="1.6"/><text x="175.0" y="336.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0F172A">items · 식별자</text><rect x="310" y="284" width="305" height="90" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/><text x="462.5" y="336.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">충족</text><rect x="615" y="284" width="305" height="90" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/><text x="767.5" y="336.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">충족</text><rect x="40" y="374" width="270" height="90" rx="3" fill="#E0F2FE" stroke="#CBD5E1" stroke-width="1.6"/><text x="175.0" y="426.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0F172A">page_counts</text><rect x="310" y="374" width="305" height="90" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/><text x="462.5" y="426.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">충족</text><rect x="615" y="374" width="305" height="90" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/><text x="767.5" y="426.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">미충족</text><rect x="40" y="464" width="270" height="90" rx="3" fill="#E0F2FE" stroke="#CBD5E1" stroke-width="1.6"/><text x="175.0" y="516.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0F172A">total · 합계</text><rect x="310" y="464" width="305" height="90" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/><text x="462.5" y="516.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">미충족</text><rect x="615" y="464" width="305" height="90" rx="3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/><text x="767.5" y="516.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">충족</text><rect x="40" y="554" width="270" height="90" rx="3" fill="#E0F2FE" stroke="#CBD5E1" stroke-width="1.6"/><text x="175.0" y="606.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#0F172A">실패 기준 반환</text><rect x="310" y="554" width="305" height="90" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/><text x="462.5" y="606.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">total</text><rect x="615" y="554" width="305" height="90" rx="3" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/><text x="767.5" y="606.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">page_counts</text><rect x="40" y="667" width="880" height="78" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/><text x="480.0" y="714.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#0F172A">형식 검사 후 모든 필수 기준을 개별 확인</text></svg></div>
-<figcaption><span class="figure-number caption-number">그림 10-2.</span> <span class="caption-title">색인 보고서의 개별 검사와 합계 검사</span></figcaption>
-</figure>
-
-
-
-
-
-<p>합계만 확인하는 검사는 같은 합계를 가진 잘못된 개별 값까지 구별하지 못합니다. 표 10-4는 오류 형태별로 어떤 검사가 필요한지 설명하므로, 왜 보고서에 서로 다른 검사를 적용하는지 이해하는 데 활용할 수 있습니다.</p>
+<p>검증기는 형식 확인 이후 품목, 견적 금액, 총액과 구매 기준에 따른 판정을 별도로 확인합니다.</p>
+<p>표 10-4는 오류 유형별로 어떤 검사가 필요한지 정리합니다. 총액 검사만으로 다른 조건의 정확성을 보장할 수 없다는 점이 핵심입니다.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
-<caption>표 10-4. 색인 보고서의 오류 검출 범위</caption><thead><tr><th scope="col">오류 유형</th><th scope="col">확인 항목</th><th scope="col">합계 검사만의 한계</th></tr></thead><tbody>
+<caption>표 10-4. 구매 검토서의 오류 검출 범위</caption><thead><tr><th scope="col">오류 유형</th><th scope="col">확인 항목</th><th scope="col">합계 검사만의 한계</th></tr></thead><tbody>
 <tr><td>항목 누락</td><td>원자료와 후보의 정렬된 식별자 목록</td><td>값의 상쇄 가능</td></tr>
 <tr><td>항목 중복</td><td>식별자 개별 발생 횟수</td><td>합계만으로 구별 불가</td></tr>
-<tr><td>개별 페이지 수 오류</td><td>항목별 원자료 대조</td><td>합계가 같을 수 있음</td></tr>
-<tr><td>전체 페이지 수 오류</td><td>원자료 전체 페이지 수를 독립 합산하여 기재 합계와 대조</td><td>개별 값의 정확성은 보장하지 않음</td></tr>
+<tr><td>품목별 견적 금액 오류</td><td>항목별 원자료 대조</td><td>합계가 같을 수 있음</td></tr>
+<tr><td>총액 오류</td><td>견적 금액을 독립 합산하여 기재 총액과 대조</td><td>개별 금액의 정확성은 보장하지 않음</td></tr>
+<tr><td>승인 판정 오류</td><td>예산 및 추가 승인 기준과 대조</td><td>총액이 맞아도 승인 판정은 틀릴 수 있음</td></tr>
 </tbody></table></div>
-<p>verify 함수는 후보 전체가 객체인지, items가 목록인지, 각 항목에 문자열 식별자와 pages가 있으며 total이 있는지 먼저 확인합니다. 이 형식이 맞지 않으면 format 오류를 반환합니다. 이후에는 원자료의 정렬된 식별자 목록과 후보 목록을 비교하므로 중복이나 누락을 확인할 수 있습니다. 개별 페이지 수와 total은 정수 여부와 원자료의 기대값을 따로 대조합니다.</p>
-<p>직접 만든 시험 후보의 값이 12·9·4이고 합계가 25라면 식별자 검사와 합계 검사는 통과하지만 page_counts 오류가 반환되어야 합니다. E03을 누락하고 합계가 20이라면 items와 total이 미충족입니다. 이러한 반례로 기대값이 다르거나 검사 목록이 누락될 때 실제 반환된 오류 목록이 맞는지 확인합니다. 모의 작성기의 repair 전략은 total 오류를 수정하는 범위만 구현하므로 개별 값 오류를 자동으로 해결한다고 해석하지 않습니다.</p>
+<p><code>verify</code> 함수는 <code>items</code> 목록과 각 항목의 <code>id</code>, <code>amount</code>, 검토서의 <code>total</code>, <code>decision</code> 필드를 확인합니다. 품목 목록은 정렬하여 누락·중복 여부를 비교하고 금액은 정수 여부와 견적값을 대조합니다. 승인 판정은 독립적으로 계산한 기대 판정과 비교합니다.</p>
+<p>시험 후보에 도킹 스테이션을 누락하고 총액을 20만원으로 기록하면 <code>items</code>, <code>total</code> 오류가 반환됩니다(승인 판정이 맞는 경우). 품목과 금액, 총액이 모두 맞지만 승인 불필요라고 기록한 경우에는 <code>decision</code>만 실패합니다. 모의 작성기의 수정 전략은 <code>total</code>, <code>decision</code>에 한정되어 있습니다.</p>
 <h2 id="ch10-s04">10.4 체크포인트 복구, 재개 및 실행 한도 적용</h2>
 <p>상태 파일을 직접 덮어쓰는 중 프로그램이 멈추면 이전 상태와 새 상태를 모두 읽지 못할 수 있습니다. 이 위험을 줄이기 위해 실습의 제어 프로그램은 새 상태와 기록을 별도의 임시 파일에 먼저 씁니다. 작성을 마친 뒤 Python의 <code>os.replace</code> 함수로 체크포인트 파일을 교체합니다. 교체가 성공하면 해당 파일 경로가 이전 파일에서 새 파일로 원자적으로 전환됩니다.[<a href="../appendix/references.html#ref-10">10</a>] 이 방식은 다른 프로그램이 교체 과정에서 일부만 기록된 상태 파일을 읽을 위험을 줄입니다. 이 실습의 적용 범위는 단일 실행 프로세스의 파일 교체입니다. 저장 장치 장애에 대한 내구성과 여러 실행 주체가 동시에 상태를 갱신하는 상황은 별도의 설계가 필요합니다.</p>
-<p>실행 추적(Execution Tracing)은 실행과 회차별 사건을 식별자로 연결하여 기록하는 방식입니다. 이 실습에서 <code>run_id</code>는 실행 식별자입니다. <code>round</code>와 함께 사용하면 해당 실행의 개별 회차를 식별할 수 있습니다. 각 회차의 상태와 피드백을 기록하므로 중단 후 재개하더라도 이전 실행과 이어지는지 확인할 수 있습니다. 예를 들어 중단 실습의 실행 기록인 <code>events</code> 목록에는 첫 회차의 <code>paused</code> 상태와 기재 합계 오류, 재개 후 두 번째 회차의 <code>completed</code> 상태와 빈 오류 목록이 동일한 실행 식별자로 남습니다.</p>
+<p>실행 추적(Execution Tracing)은 실행과 회차별 사건을 식별자로 연결하여 기록하는 방식입니다. <code>run_id</code>와 <code>round</code>를 연결하면 재개 시에도 같은 실행인지 확인할 수 있습니다. 일시 중단 기록에는 첫 회차의 <code>paused</code> 상태와 총액·승인 판정 오류, 재개 후 두 번째 회차의 <code>completed</code> 상태와 빈 오류 목록이 남습니다.</p>
 <p>명령의 <code>--checkpoint</code>는 저장 경로, <code>--pause-after</code>는 중단할 회차, <code>--resume</code>은 기존 상태에서 재개하라는 옵션입니다. 첫 회차가 끝난 뒤 중단하는 실습은 다음과 같습니다. 두 번째 명령은 동일한 모드와 실행 한도를 유지하여 저장된 상태에서 재개합니다.</p>
 <pre><code class="language-sh">python loop_demo.py --checkpoint resume.json --pause-after 1
 python loop_demo.py --checkpoint resume.json --resume
@@ -185,10 +180,10 @@ python loop_demo.py --checkpoint fail.json --mode error
 <h3>상태 기록과 복구 시험의 구성</h3>
 <p>회차를 중단한 뒤 다시 실행하면 동일 업무가 이어지는지를 확인합니다. 실행을 재개하면 이전까지 수행한 회차 수와 검사 결과가 유지됩니다. 따라서 이미 수행한 회차를 처음부터 반복하지 않고 다음 회차부터 실행할 수 있습니다. 이전 검사와 수정 기록이 이어지는지도 확인합니다. 반대로 상태 파일의 형식이나 원자료 값이 맞지 않는 입력을 만들어 복원 조건이 이를 감지하는지 시험할 수 있습니다.</p>
 <p>정상 재개 시험은 저장된 결과를 활용하여 이미 수행한 회차를 반복하지 않는지 확인합니다. 손상된 상태 입력을 사용한 시험은 잘못된 체크포인트에서 실행을 시작하지 않는지 확인합니다. 외부 서비스를 변경하는 실제 업무에 적용하려면 본 실습에 없는 처리 상태 조회와 중복 실행 방지 기능도 별도로 시험해야 합니다.</p>
-<p>그림 10-3은 저장된 상태와 실행 제약을 먼저 검증하는 재개 흐름입니다. 이미 종료된 실행이나 설정이 일치하지 않는 요청은 실패로 반환하며 이전 기록을 변경하지 않습니다.</p>
+<p>그림 10-2은 저장된 상태와 실행 제약을 먼저 검증하는 재개 흐름입니다. 이미 종료된 실행이나 설정이 일치하지 않는 요청은 실패로 반환하며 이전 기록을 변경하지 않습니다.</p>
 <figure class="fig diagram" id="fig-10-3">
 <div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="504" viewBox="0 0 960 504" role="img" aria-label="현재 실행 조건과 일치할 때만 재개합니다" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif"><title>현재 실행 조건과 일치할 때만 재개합니다</title><defs><marker id="loop-10-3-arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs><rect x="20" y="16" width="920" height="96" rx="14" fill="white" stroke="#0284C7" stroke-width="1.6"/><text x="480" y="53" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#0F172A">현재 실행 조건과 일치할 때만 재개합니다</text><text x="480" y="88" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#475569">같은 실행 ID·회차·사용량·검사 기록 유지</text><rect x="230" y="145" width="500" height="120" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/><text x="480.0" y="201.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#0F172A">저장 상태의 재개 조건 충족?</text><text x="480.0" y="229.0" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">스키마·원자료·정책·모드·한도 대조</text><path d="M480 265 L480 300" fill="none" stroke="#475569" stroke-width="2.2"/><path d="M254.0 300 L706.0 300" fill="none" stroke="#475569" stroke-width="2.2"/><path d="M254.0 300 L254.0 330" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#loop-10-3-arrow)"/><text x="254.0" y="289" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#475569">유효</text><rect x="40.0" y="330" width="428.0" height="150" rx="10" fill="white" stroke="#78716C" stroke-width="1.6"/><path d="M50.0 330 H458.0 Q468.0 330 468.0 340 V374 H40.0 V340 Q40.0 330 50.0 330 Z" fill="#625D52"/><text x="254.0" y="359" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">동일 실행 재개</text><text x="254.0" y="401" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">앞선 기록 유지</text><text x="254.0" y="426" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">남은 한도에서 시작</text><path d="M706.0 300 L706.0 330" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#loop-10-3-arrow)"/><text x="706.0" y="289" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#475569">불일치</text><rect x="492.0" y="330" width="428.0" height="150" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/><text x="706.0" y="388.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#0F172A">재개 요청 거부</text><text x="706.0" y="416.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">이미 끝난 실행·설정 불일치</text><text x="706.0" y="441.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">기존 기록 보존</text></svg></div>
-<figcaption><span class="figure-number caption-number">그림 10-3.</span> <span class="caption-title">모의 실행의 재개 확인 흐름</span></figcaption>
+<figcaption><span class="figure-number caption-number">그림 10-2.</span> <span class="caption-title">모의 실행의 재개 확인 흐름</span></figcaption>
 </figure>
 
 
@@ -204,10 +199,10 @@ python loop_demo.py --checkpoint fail.json --mode error
 <tr><td>원자료 불일치</td><td>복원 거부(checkpoint incompatible)</td><td>다른 업무 상태 혼용 방지</td></tr>
 <tr><td>한도에 도달한 상태</td><td>완료·중단 상태는 재개 거부, 진행 상태의 한도 소진도 거부</td><td>재개에 의한 한도 초기화 방지</td></tr>
 </tbody></table></div>
-<p>재개 시험에서는 기존 체크포인트의 run_id가 유지되고 이전 사건의 회차와 피드백이 보존되는지를 확인합니다. 첫 회차 직후 pause_after=1로 중단한 경우 후보 합계 24, feedback에 total, status에는 paused가 남습니다. 같은 모드와 한도로 재개하면 두 번째 회차에서 합계 25가 되고 피드백이 빈 목록으로 바뀌는 것이 기대 결과입니다.</p>
+<p>재개 시험에서는 체크포인트의 <code>run_id</code>가 유지되는지 확인합니다. 첫 회차 후에는 총액 24만원, 승인 불필요 판정, <code>feedback=["total", "decision"]</code>와 <code>paused</code> 상태가 남습니다. 같은 모드와 한도로 재개하면 두 번째 회차에서 25만원과 추가 승인 필요로 수정되고 피드백은 빈 목록이 됩니다.</p>
 <p>다른 조건의 재개도 구분해서 시험합니다. 저장된 원자료가 기존 SOURCE와 다르면 checkpoint incompatible로 거부되고, 현재 모드 또는 한도가 저장 당시와 다르면 mode and budget must match checkpoint로 거부됩니다. 완료 상태에서 재개하면 checkpoint is terminal로 반환합니다. 이러한 검사는 기존 파일의 존재 여부만 확인하는 것이 아니라 현재 실행 조건과 저장된 상태를 대조하는 시험입니다. 다만 외부 실행 효과를 조회하거나 여러 실행 주체의 동시 저장을 제어하는 기능은 이 최소 프로그램의 범위 밖입니다.</p>
 <h2 id="ch10-s05">10.5 실습 결과 분석과 실무 적용 조건</h2>
-<p>실습 결과는 사용한 회차 수가 아니라 최종 검사 결과와 실행을 마친 이유로 해석합니다. 정상 완료와 정체는 모두 두 회차를 사용하지만 정상 완료는 오류 목록이 비어 있고 정체 사례에는 합계 오류가 남아 있습니다. 표 10-7은 실제 시험별 최종 상태, 실행 회차와 반환 코드를 한국어 상태명으로 정리한 것입니다. 모의 실습으로 확인한 제어 동작과 실제 모델을 사용할 때 확인해야 할 성능은 구분합니다.</p>
+<p>정상 완료와 정체는 모두 두 회차를 사용하지만 정상 완료는 오류 목록이 비어 있고 정체에는 총액과 승인 판정 오류가 남습니다. 표 10-7은 시험별 상태, 회차, 반환 코드를 정리합니다. 이러한 제어 동작의 실증은 실제 모델 성능의 검증과 구분합니다.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
 <caption>표 10-7. 실제 실행 결과</caption><thead>
 <tr>
@@ -259,7 +254,7 @@ python loop_demo.py --checkpoint fail.json --mode error
 </div><p>다음 명령으로 구현된 시험을 실행합니다.</p>
 <pre><code class="language-sh">python -m unittest -v
 </code></pre>
-<p>단위 테스트는 총 16건이며 실행 뒤 요약의 시험 건수와 <code>OK</code>를 함께 확인합니다. 테스트는 정상 완료, 정체, 한도, 중단 및 재개, 실패, 중복 식별 정보와 잘못된 페이지 수, 정책 불일치, 원자료 보존, 잘못된 자료 구조와 손상된 상태, 종료된 실행의 재개 제한을 확인합니다. 확인된 결과의 적용 범위는 모의 작성기를 사용하는 제어 구조이며 실제 모델의 작성 정확도는 별도의 평가 대상입니다.</p>
+<p>구매 검토 모의 프로그램의 단위 테스트는 18건입니다. 정상 완료, 정체, 한도, 중단과 재개, 실패, 중복 품목 및 견적 오류, 잘못된 승인 판정, 구매 기준 불일치, 원자료 보존, 형식 오류와 손상된 상태, 실행 완료 후 재개 제한 등을 확인합니다. 단위 테스트의 결과는 모의 작성기를 사용하는 제어 프로그램에 한정됩니다.</p>
 <p>정상 완료와 정체를 구별하는 핵심 근거는 오류 목록입니다. 회차 수가 같아도 최종 판정이 다르므로 표 10-7의 실행 결과를 읽을 때 회차, 상태, 미충족 조건을 함께 확인합니다.</p>
 <h3>코드 수정 실습: 제출 검사를 추가하고 임시 저장을 지키기</h3>
 <p>신청 양식에는 새로 추가할 요구와 유지할 기존 동작이 있습니다. <strong>제출할 때는 제목이 필수이고, 임시 저장할 때는 제목을 비워 둘 수 있습니다.</strong> 이 두 규칙을 확인하기 위해 제목 없는 제출의 거부와 제목 있는 제출의 성공을 각각 검사하고, 제목 없는 임시 저장도 검사합니다. 요구는 두 가지이지만 검사는 세 가지입니다. 초기 코드는 제목 검사 추가 전의 기준 구현입니다. 첫 수정은 공통 처리 경로에 제목 검사를 적용하여 새 제출 조건을 충족하지만 기존 임시 저장 기능에 퇴행을 일으킵니다.</p>
@@ -308,7 +303,7 @@ python loop_demo.py --checkpoint fail.json --mode error
 <p>현재 목표의 상태를 확인하고, 필요하면 <code>/goal pause</code>로 일시 중지한 뒤 변경 내용을 직접 검토합니다. 작업을 이어가기로 결정하면 <code>/goal resume</code>을 사용하고 목표를 제거할 때는 <code>/goal clear</code>를 사용합니다. Claude Code의 목표 조건에 적는 턴 한도와 Codex Goal의 예산 처리 정책은 동일한 옵션이 아닙니다.[<a href="../appendix/references.html#ref-15">15</a>, <a href="../appendix/references.html#ref-19">19</a>] 목표 평가 방식도 제품별로 구분해야 합니다.</p>
 <p>두 입력은 동일한 수용 기준을 사용합니다. 제출 검사와 임시 저장 검사의 합격 여부, 변경 파일의 승인 범위 및 실제 검사 출력과 산출물의 일치 여부를 확인합니다. 빈 제목의 제출 거부, 제목이 있는 정상 제출, 빈 제목의 임시 저장 허용이라는 세 필수 시험과 변경 범위 조건을 모두 충족하는 것이 기대 결과입니다. 이 사용 예는 문서에 기반한 절차이며 두 제품의 실제 실행 결과는 별도로 확인해야 합니다.</p>
 <p>제품 기능을 실습할 때는 설치 버전, 실행 환경, 저장소 상태, 권한 설정을 먼저 기록합니다. 실행 전후의 변경 목록과 검사 명령의 실제 반환 값을 보존하고, 같은 입력에서 기대한 결과와 실제 결과가 일치하는지 비교합니다. 실습 성공 여부는 실제 실행 기록과 산출물 검사 결과를 대조하여 판단합니다. 제품별 실행 시험이 없는 예제는 문서 기반 사용 예로 구분하며, 독립 Python 실습의 결과를 제품 기능의 실행 증거로 사용하지 않습니다.</p>
-<p>앞의 모의 실습은 두 가지 제어 책임을 확인합니다. 색인 보고서는 실패 근거가 다음 회차로 전달되는지를, 신청 양식은 새 요구와 기존 기능을 함께 검사하는지를 시험했습니다. 실제 제품에 연결하더라도 이 두 검증 책임을 유지해야 합니다.</p>
+<p>구매 검토서는 검사에서 확인한 금액과 승인 판정 오류가 다음 회차 수정으로 이어지는지를 확인하고, 신청 양식은 새 요구와 기존 기능을 함께 검사하는지를 확인합니다. 실제 제품에 연결할 때도 두 검증 책임을 유지해야 합니다.</p>
 
 <h3>독립 실습에서 실제 작업 환경으로 확장하기</h3><p>이 실습에서는 모의 함수와 고정 입력으로 반복 제어의 동작을 확인했습니다. 실제 모델을 연결할 때에는 모델의 응답을 실행 결과로 그대로 받아들이지 않고, 도구의 실행 기록과 산출물에 대한 검사 결과가 일치하는지 별도로 확인해야 합니다. 모의 실습의 성공은 실제 모델이 모든 업무를 정확하게 수행한다는 근거가 아닙니다.</p>
 <h3>실습에서 네 가지 엔지니어링의 역할 확인하기</h3>
@@ -318,11 +313,7 @@ python loop_demo.py --checkpoint fail.json --mode error
 <h2 id="ch10-summary">핵심 정리와 점검 질문</h2>
 <p>Python 모의 실습에서는 작성 함수, 검증 함수, 실행 제어를 분리하여 오류 피드백과 체크포인트, 재개, 실행 한도가 어떻게 연결되는지 확인했습니다. 정상적인 결과뿐 아니라 실패와 기존 기능의 퇴행 사례를 실행하여 각각 어떤 근거로 상태를 판정하는지 살펴봤습니다.</p>
 <p>실습에 합격했다는 것은 해당 모의 프로그램과 시험 조건에서 동작을 확인했다는 뜻입니다. 실제 에이전트 제품을 업무에 연결할 때는 권한, 상태 저장, 검증 결과를 전달할 위치가 적절한지 해당 환경에서 다시 확인해야 합니다.</p>
-<ul>
-<li>실습에서 작성 함수와 검증 함수, 제어 함수가 각각 어떤 조건과 결과를 다루는지 설명할 수 있습니까?</li>
-<li>잘못된 합계, 개별 값 오류, 한도 도달이나 재개 실패를 어떤 시험으로 확인합니까?</li>
-<li>실제 제품에 적용할 때 모의 프로그램과 달라지는 권한 및 상태 저장 조건은 무엇입니까?</li>
-</ul>
+<p>작성 함수와 검증 함수, 제어 함수가 각각 무엇을 다루는지 설명할 수 있습니까? 총액이나 승인 판정 오류, 실행 한도 도달과 재개 실패를 어떻게 시험할 수 있습니까? 실제 제품 적용 시 권한과 상태 저장 조건은 어떻게 달라집니까?</p>
 </section><script>(()=>{
 function metrics(c){const r=document.createRange();r.selectNodeContents(c);let rs=[...r.getClientRects()].filter(x=>x.width>0&&x.height>0);return {lines:new Set(rs.map(x=>Math.round(x.top/3))).size,overflow:c.scrollWidth>c.clientWidth+1};}
 function measure(c){const old=c.style.whiteSpace;c.style.whiteSpace='nowrap';const probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;width:max-content';probe.innerHTML=c.innerHTML;c.append(probe);const s=getComputedStyle(c),w=probe.getBoundingClientRect().width+parseFloat(s.paddingLeft)+parseFloat(s.paddingRight)+2;probe.remove();c.style.whiteSpace=old;return Math.ceil(w);}
