@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>루프 엔지니어링 — 저자 검토용</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header><h1>루프 엔지니어링</h1><p>Loop Engineering</p><p>AI 에이전트의 반복 실행과 통제·검증 실무 가이드</p><p>저자 검토용</p></header><nav><strong>목차</strong><ul><li><a href="../chapters/author.html">저자 소개 — 인정우</a></li><li><a href="../chapters/prologue.html">시작하며 — 에이전트는 왜 일을 끝내지 못하는가</a></li><li><strong>Part 1. 이해</strong><ul><li><a href="../chapters/ch01.html">1장. 루프 엔지니어링이란 무엇인가</a></li><li><a href="../chapters/ch02.html">2장. 에이전트의 실행 루프와 작동 원리</a></li><li><a href="../chapters/ch03.html">3장. 하네스 엔지니어링과 루프 엔지니어링 비교</a></li><li><a href="../chapters/ch04.html">4장. 실행 루프의 유형과 설계 패턴</a></li></ul></li><li><strong>Part 2. 설계</strong><ul><li><a href="../chapters/ch05.html">5장. 목표와 완료 조건의 설계</a></li><li><a href="../chapters/ch06.html">6장. 작업 상태와 실행의 연속성</a></li><li><a href="../chapters/ch07.html">7장. 검증과 피드백 루프의 설계</a></li><li><a href="../chapters/ch08.html">8장. 실패 분석과 복구 전략</a></li><li><a href="../chapters/ch09.html">9장. 반복의 제어와 종료</a></li></ul></li><li><strong>Part 3. 구현</strong><ul><li><a href="../chapters/ch10.html">10장. 루프 엔지니어링 구현과 실습</a></li><li><a href="../chapters/ch11.html">11장. 실행 루프의 평가와 최적화</a></li><li><a href="../chapters/ch12.html">12장. 루프 엔지니어링 실무 프로젝트</a></li><li><a href="../chapters/ch13.html">13장. 루프 시스템의 운영과 지속적 개선</a></li></ul></li><li><a href="../chapters/epilogue.html">마치며 — 목표를 달성하는 에이전트</a></li><li><a href="../appendix/appendix.html">부록. 실습 코드와 설계 템플릿</a></li><li><a href="../appendix/references.html">참고 문헌 및 기술 자료</a></li></ul></nav><p><a href="../index.html">전체 목차</a></p><section id="appendix"><h1>부록. 실습 코드와 설계 템플릿</h1>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>루프 엔지니어링 — 저자 검토용</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header><h1>루프 엔지니어링</h1><p>Loop Engineering</p><p>AI 에이전트의 반복 실행과 통제·검증 실무 가이드</p><p>저자 검토용</p></header><nav><strong>목차</strong><ul><li><a href="../chapters/author.html">저자 소개 — 인정우</a></li><li><a href="../chapters/prologue.html">시작하며 — 에이전트는 왜 일을 끝내지 못하는가</a></li><li><strong>Part 1. 이해</strong><ul><li><a href="../chapters/ch01.html">1장. 루프 엔지니어링이란 무엇인가</a></li><li><a href="../chapters/ch02.html">2장. 루프의 개념과 실행 체계</a></li><li><a href="../chapters/ch03.html">3장. 하네스 엔지니어링과 루프 엔지니어링 비교</a></li><li><a href="../chapters/ch04.html">4장. 실행 루프의 유형과 설계 패턴</a></li></ul></li><li><strong>Part 2. 설계</strong><ul><li><a href="../chapters/ch05.html">5장. 목표와 완료 조건의 설계</a></li><li><a href="../chapters/ch06.html">6장. 작업 상태와 실행의 연속성</a></li><li><a href="../chapters/ch07.html">7장. 검증과 피드백 루프의 설계</a></li><li><a href="../chapters/ch08.html">8장. 실패 분석과 복구 전략</a></li><li><a href="../chapters/ch09.html">9장. 반복의 제어와 종료</a></li></ul></li><li><strong>Part 3. 구현</strong><ul><li><a href="../chapters/ch10.html">10장. 루프 엔지니어링 구현과 실습</a></li><li><a href="../chapters/ch11.html">11장. 실행 루프의 평가와 최적화</a></li><li><a href="../chapters/ch12.html">12장. 루프 엔지니어링 실무 프로젝트</a></li><li><a href="../chapters/ch13.html">13장. 루프 시스템의 운영과 지속적 개선</a></li></ul></li><li><a href="../chapters/epilogue.html">마치며 — 목표를 달성하는 에이전트</a></li><li><a href="../appendix/appendix.html">부록. 실습 코드와 설계 템플릿</a></li><li><a href="../appendix/references.html">참고 문헌 및 기술 자료</a></li></ul></nav><p><a href="../index.html">전체 목차</a></p><section id="appendix"><h1>부록. 실습 코드와 설계 템플릿</h1>
 <h2 id="appendix-s01">실습 파일과 실행 방법</h2>
 <p>실습 코드는 <code>examples</code>에 있습니다. <code>loop_demo.py</code>, <code>test_loop_demo.py</code>, <code>evaluate.py</code>는 문서 색인 보고서 사례에 사용하고, <code>form_regression.py</code>는 신청 양식의 코드 수정과 퇴행 검사에 사용합니다. 네 파일은 Python 표준 라이브러리만 사용합니다. <code>examples</code> 디렉터리에서 명령을 실행하세요. 체크포인트 파일 이름은 새 실행마다 다르게 지정합니다.</p>
 <pre><code class="language-sh">python loop_demo.py --checkpoint demo.json
@@ -121,8 +121,36 @@ python -m unittest -v
 <td>모델과 하네스가 결합하여 업무를 수행하는 체계</td>
 </tr>
 <tr>
+<td>에이전트 실행 루프(내부 실행 루프)</td>
+<td>한 에이전트 실행에서 모델의 행동 선택, 도구 실행과 관찰을 연결하는 반복</td>
+</tr>
+<tr>
+<td>업무 제어 루프(외부 실행 루프)</td>
+<td>개별 업무의 결과 검증, 필요 시 재실행, 수용 또는 중지 판단을 담당하는 반복</td>
+</tr>
+<tr>
+<td>업무 운영 루프</td>
+<td>유입 업무의 분류, 실행 배정, 대기열과 처리 능력을 관리하는 반복</td>
+</tr>
+<tr>
+<td>지속 개선 루프</td>
+<td>여러 업무의 실행 기록을 분석해 이후 실행 체계의 변경을 시험하고 승인하는 반복</td>
+</tr>
+<tr>
 <td>에이전틱 루프 / 에이전트 루프</td>
-<td>Claude Code와 Codex에서 각각 설명하는 모델 판단과 도구 호출 및 결과의 반복</td>
+<td>Claude Code와 Codex 등에서 모델 판단과 도구 사용의 반복을 설명하는 관련 용어. 범위는 문헌별 정의를 확인</td>
+</tr>
+<tr>
+<td>도구 호출 루프</td>
+<td>도구 요청과 실행 결과를 모델에 전달하여 다음 행동을 정하는 반복</td>
+</tr>
+<tr>
+<td>실행(Run)</td>
+<td>에이전트 실행기를 호출하여 결과 또는 대기 상태를 받는 범위</td>
+</tr>
+<tr>
+<td>업무 회차</td>
+<td>업무 제어기가 실행 결과를 검증하고 다음 행동을 판단하는 단위</td>
 </tr>
 <tr>
 <td>워크플로</td>
@@ -134,7 +162,7 @@ python -m unittest -v
 </tr>
 <tr>
 <td>턴</td>
-<td>하나의 요청 또는 후속 실행 시작에서 에이전트가 작업해 결과를 반환하는 단위</td>
+<td>제품이 정한 실행 단위. Codex에서는 한 사용자 입력의 처리 범위이며 Agents SDK에서는 내부 모델 호출을 세는 단위로 사용</td>
 </tr>
 <tr>
 <td>턴 기반, 목표 기반, 시간 기반, 선제 대응형 루프</td>
