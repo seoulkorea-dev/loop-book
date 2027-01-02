@@ -2,7 +2,7 @@
 <h2 id="appendix-s01">실습 파일과 실행 방법</h2>
 <p>실습 코드는 <code>examples</code>에 있습니다. <code>loop_demo.py</code>, <code>test_loop_demo.py</code>, <code>evaluate.py</code>는 구매 검토서 사례에 사용하고, <code>form_regression.py</code>는 신청 양식의 코드 수정과 퇴행 검사에 사용합니다. 네 파일은 Python 표준 라이브러리만 사용합니다. <code>examples</code> 디렉터리에서 명령을 실행하세요. 체크포인트 파일 이름은 새 실행마다 다르게 지정합니다.</p>
 <pre><code class="language-sh">python loop_demo.py --checkpoint demo.json
-python -m unittest -v
+python -m unittest -v test_loop_demo
 python evaluate.py
 python form_regression.py
 </code></pre>
@@ -13,7 +13,7 @@ python form_regression.py
 python pr_loop.py pr-lab run
 python -m unittest -v
 </code></pre>
-<p>모델 연결은 11.5절에서 확인합니다. 기본 실습은 실제 제품의 정상 추론이나 원격 PR 생성에 대한 검증을 대신하지 않습니다.</p>
+<p>첫 번째 실습의 시험은 18건이고, Python과 Git을 모두 갖춘 환경에서 위 통합 시험 명령을 실행하면 11장 시험 5건을 포함한 전체 23건을 확인합니다. 모델 연결은 11.5절에서 확인합니다. 기본 실습은 실제 제품의 정상 추론이나 원격 PR 생성에 대한 검증을 대신하지 않습니다.</p>
 <h2 id="appendix-s02">목표 및 완료 조건 설계 양식</h2>
 <div class="table-wrap"><table>
 <caption><span class="table-number">표 부록-1.</span> 업무 목표 및 완료 조건 정의 양식</caption><thead>
