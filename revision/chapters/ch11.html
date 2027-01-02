@@ -1,173 +1,299 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>루프 엔지니어링 — 저자 검토용</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header><h1>루프 엔지니어링</h1><p>Loop Engineering</p><p>AI 에이전트의 반복 실행과 통제·검증 실무 가이드</p><p>저자 검토용</p></header><nav><strong>목차</strong><ul><li><a href="../chapters/author.html">저자 소개 — 인정우</a></li><li><a href="../chapters/prologue.html">시작하며 — 에이전트는 왜 일을 끝내지 못하는가</a></li><li><strong>Part 1. 이해</strong><ul><li><a href="../chapters/ch01.html">1장. 루프 엔지니어링이란 무엇인가</a></li><li><a href="../chapters/ch02.html">2장. 루프의 개념과 실행 체계</a></li><li><a href="../chapters/ch03.html">3장. 하네스 엔지니어링과 루프 엔지니어링 비교</a></li><li><a href="../chapters/ch04.html">4장. 실행 루프의 유형과 설계 패턴</a></li></ul></li><li><strong>Part 2. 설계</strong><ul><li><a href="../chapters/ch05.html">5장. 목표와 완료 조건의 설계</a></li><li><a href="../chapters/ch06.html">6장. 작업 상태와 실행의 연속성</a></li><li><a href="../chapters/ch07.html">7장. 검증과 피드백 루프의 설계</a></li><li><a href="../chapters/ch08.html">8장. 실패 분석과 복구 전략</a></li><li><a href="../chapters/ch09.html">9장. 반복의 제어와 종료</a></li></ul></li><li><strong>Part 3. 구현</strong><ul><li><a href="../chapters/ch10.html">10장. 루프 엔지니어링 구현과 실습</a></li><li><a href="../chapters/ch11.html">11장. 실행 루프의 평가와 최적화</a></li><li><a href="../chapters/ch12.html">12장. 루프 엔지니어링 실무 프로젝트</a></li><li><a href="../chapters/ch13.html">13장. 루프 시스템의 운영과 지속적 개선</a></li></ul></li><li><a href="../chapters/epilogue.html">마치며 — 목표를 달성하는 에이전트</a></li><li><a href="../appendix/appendix.html">부록. 실습 코드와 설계 템플릿</a></li><li><a href="../appendix/references.html">참고 문헌 및 기술 자료</a></li></ul></nav><p><a href="../index.html">전체 목차</a></p><section id="ch11"><h1>11장. 실행 루프의 평가와 최적화</h1>
-<p><strong>반복 제어의 도입 효과는 실행 횟수가 아니라 같은 품질 기준에서 실제로 수용한 결과와 그 결과를 얻는 데 사용한 자원으로 판단합니다.</strong></p>
-<p>기존 방식보다 빨리 결과가 반환되어도 잘못된 산출물이 늘거나 사람이 수정할 일이 많아졌다면 생산성이 높아졌다고 보기 어렵습니다. 비교할 때에는 업무 목표와 초기 자료, 검사 및 승인 조건을 유지하고 실패한 실행과 사람의 재작업까지 비용에 포함합니다.</p>
-<p>기준선과 평가지표를 정하면 어떤 제어 전략이나 실행 단계가 실제로 성과에 영향을 주는지 확인할 수 있습니다. 한 번의 성공 사례나 제한된 모의 시험의 결과를 실제 운영 환경 전체의 효과로 확대 해석하지 않습니다.</p>
-<h2 id="ch11-s01">11.1 실행 루프의 평가 목표와 기준선</h2>
-<p>기준선(Baseline)은 새로운 방식의 도입 효과를 비교하기 위한 기존 방식의 실행 조건과 측정 결과입니다. 구매 검토 모의 실습에서는 검사 피드백을 사용하지 않는 전략을 기준선으로 삼고, 피드백을 사용하는 전략과 비교합니다. 두 전략에는 동일한 견적, 구매 기준, 초기 상태, 검사 조건, 회차 한도와 정체 기준을 적용합니다.</p>
-<p>비교 실험은 동일한 입력 자료, 검사 기준과 실행 환경에서 평가할 설계 요소를 변경하는 방식으로 구성합니다. 독립 변수는 비교하려는 전략이나 정책으로 정하고 관찰 지표는 목표 달성률, 품질, 실행 시간 및 자원 사용량으로 정합니다. 실제 모델 실험에서는 모델과 버전, 입력, 도구 설정 및 실행 한도 등의 통제 조건을 기록합니다.</p>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>루프 엔지니어링 — 저자 검토용</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header><h1>루프 엔지니어링</h1><p>Loop Engineering</p><p>AI 에이전트의 반복 실행과 통제·검증 실무 가이드</p><p>저자 검토용</p></header><nav><strong>목차</strong><ul><li><a href="../chapters/author.html">저자 소개 — 인정우</a></li><li><a href="../chapters/prologue.html">시작하며 — 에이전트는 왜 일을 끝내지 못하는가</a></li><li><strong>Part 1. 이해</strong><ul><li><a href="../chapters/ch01.html">1장. 루프 엔지니어링이란 무엇인가</a></li><li><a href="../chapters/ch02.html">2장. 루프의 개념과 실행 체계</a></li><li><a href="../chapters/ch03.html">3장. 하네스 엔지니어링과 루프 엔지니어링 비교</a></li><li><a href="../chapters/ch04.html">4장. 실행 루프의 유형과 설계 패턴</a></li></ul></li><li><strong>Part 2. 설계</strong><ul><li><a href="../chapters/ch05.html">5장. 목표와 완료 조건의 설계</a></li><li><a href="../chapters/ch06.html">6장. 작업 상태와 실행의 연속성</a></li><li><a href="../chapters/ch07.html">7장. 검증과 피드백 루프의 설계</a></li><li><a href="../chapters/ch08.html">8장. 실패 분석과 복구 전략</a></li><li><a href="../chapters/ch09.html">9장. 반복의 제어와 종료</a></li></ul></li><li><strong>Part 3. 구현</strong><ul><li><a href="../chapters/ch10.html">10장. 루프 엔지니어링 구현과 실습</a></li><li><a href="../chapters/ch11.html">11장. 실무 프로젝트: 변경 요청을 검토 가능한 후보로 만들기</a></li><li><a href="../chapters/ch12.html">12장. 효과 측정과 확대: 나아졌는지 확인하고 넓히기</a></li></ul></li><li><a href="../chapters/epilogue.html">마치며 — 목표를 달성하는 에이전트</a></li><li><a href="../appendix/appendix.html">부록. 실습 코드와 설계 템플릿</a></li><li><a href="../appendix/references.html">참고 문헌 및 기술 자료</a></li></ul></nav><p><a href="../index.html">전체 목차</a></p><section id="ch11"><h1>11장. 실무 프로젝트: 변경 요청을 검토 가능한 후보로 만들기</h1>
+<p><strong>에이전트가 정책 변경 PR을 10초 만에 만들어 왔습니다. 그런데 앞선 변경은 아직 아무도 검토하지 않았습니다. 다음 작업을 시작해도 될까요?</strong></p>
 
-<p>평가 과제를 구성할 때는 정상적인 업무 입력 외에 실제로 자주 발생하는 실패 조건을 포함합니다. 입력이 누락된 경우, 도구 호출이 실패한 경우, 산출물 일부만 잘못된 경우, 이미 충족한 조건이 수정 과정에서 깨지는 경우를 구분하여 각각 기대되는 판정을 정할 수 있습니다. 다양한 업무의 성공 여부를 평가하려면 입력 유형과 오류 조건이 서로 다른 과제를 포함합니다.</p>
-<p>평가 실행마다 후보와 피드백, 체크포인트를 새로 초기화합니다. 실제 모델이나 제품을 비교할 때도 이전 대화나 저장 상태가 새로운 실행에 영향을 주지 않도록 독립된 평가 환경을 구성합니다. 다만 지속 상태 자체를 비교하는 실험이라면 보존할 이력을 평가 조건에 명시합니다.</p>
-<p>실제 업무에서는 새 루프를 구현하기 전에 현재 업무가 어느 단계에서 사람의 개입을 요구하는지 확인합니다. 예를 들어 신청 양식의 기능 변경 업무를 맡기고 테스트 실패가 발생할 때마다 사람이 수정 요청을 보내는 방식이라면, 그 전체 과정이 기준선입니다. 자동화 효과는 이 방식보다 동일한 품질의 결과를 적은 자원으로 얻을 수 있는지 평가함으로써 판단합니다.</p>
-<p>먼저 최근 처리한 업무 중 대표적인 요청과 실패 사례를 선정하고, 요청별 식별자와 입력 자료·초기 버전·허용 범위를 확정합니다. 업무별 수용 조건에는 새 요구와 보존할 기존 기능, 필요한 승인 조건을 함께 명시합니다. 기존 방식과 개선 방식 모두 이 조건을 만족해야 완료로 집계합니다.</p>
-<p>다음으로 업무 시작 시점부터 수용·중단 또는 평가 시점까지의 경과 시간을 기록합니다. 사람이 직접 자료를 준비하고, 지시하고, 검사와 수정 요청 또는 승인을 하는 시간은 별도로 합산합니다. 실행 횟수, 실패와 재시도, 검사 결과, 수용 여부, 실제 모델·도구 사용비도 업무 식별자에 연결합니다. 초기 자동화 구축과 정기 유지보수에 소요된 자원은 건별 운영 자원과 구분합니다.</p>
-<p>같은 표본을 개선 방식에서 처음부터 실행한 뒤 앞선 기록 항목과 수용 기준으로 결과를 비교합니다. 사람의 작업 시간이 줄었는지, 대기 시간이 옮겨 갔는지, 실패를 포함한 총비용이 줄었는지를 확인해야 합니다. 기존 방식의 기록이 없다면 우선 대표 업무를 측정하여 기준선을 확보하고, 측정할 수 없는 값은 미측정으로 남깁니다.</p>
+<p>리뷰어가 첫 번째 변경안을 열어보기도 전에 에이전트가 두 번째·세 번째 후보를 연달아 쌓아 올리면, 여러 변경분이 같은 설정 파일을 건드려 충돌이 나고 사람은 리뷰하다 지쳐 확인을 건너뛰게 됩니다.</p>
 
-<h3>업무 표본과 기준선 설계</h3>
-<p>평가 표본은 다루는 업무의 대표적인 입력 조건을 포함해야 합니다. 쉬운 입력만 선택하면 실행 루프의 장점을 과대평가할 수 있고 실패하기 어려운 업무에서는 반복이 추가 비용을 발생시키는지 놓칠 수 있습니다. 난이도와 위험, 관찰 가능한 기준이 다른 업무를 구분하여 결과를 비교합니다.</p>
-<p>평가 방식별로 같은 표본과 목표, 검사 기준 및 권한을 적용합니다. 외부 환경이나 제품 버전이 달라져 동일 조건을 만들 수 없다면 차이를 기록하고 비교 가능한 범위를 제한합니다.</p>
+<p>이 장에서는 가상 상점의 변경 요청 두 건(<code>BUG-101</code>, <code>BUG-102</code>)을 로컬 Git 환경에서 직접 통제해 봅니다. 요청마다 독립된 작업 공간(워크트리)을 나누고, 기계적 검사에 합격한 후보만 검토 대기로 보내며, <strong>담당자가 수용하기 전에는 다음 작업의 시작 자체를 막는 실행 흐름</strong>을 구현합니다. 원격 저장소와 실제 서비스는 변경하지 않으며, 기준 커밋·작업 디렉터리·변경분(diff)·검사 결과를 하나로 연결해 검토했던 후보가 수용 시점에도 그대로인지 검증합니다.</p>
 
+<h2 id="ch11-s01">11.1 요청과 수용 조건 정하기</h2>
 
+<p>온라인 상점의 무료 배송 기준과 할인율을 관리하는 개발팀을 가정합니다. 정책 변경 요청이 계속 들어올 때 작성 속도만 높이면 검토되지 않은 후보가 쌓이고 서로 다른 요청의 변경이 섞입니다. 따라서 이 프로젝트의 핵심 목표는 두 가지입니다. 첫째, 단일 요청의 올바른 변경 후보를 안전하게 생성합니다. 둘째, 검토되지 않은 후보가 허용량을 넘지 않도록 신규 업무의 시작을 제어합니다.</p>
 
-<p>비교 대상의 실행 조건이 다르면 결과의 차이가 개선한 기능 때문인지 환경의 차이 때문인지 설명하기 어렵습니다. 표 11-1은 두 실행 방식의 효과를 비교할 때 동일하게 유지할 조건과 일치하지 않는 조건을 해석하는 방법을 정리한 것입니다.</p>
+<p>가상 상점의 정책은 JSON 설정 파일(<code>policy.json</code>)에 저장됩니다. 실습에는 두 개의 요청이 주어집니다. <code>BUG-101</code>은 무료 배송 기준(<code>shipping_free_at</code>)을 100에서 50으로 낮추는 요청이고, <code>BUG-102</code>는 할인율(<code>discount_percent</code>)을 5에서 10으로 올리는 요청입니다. 두 요청 모두 같은 기준 커밋에서 출발해 승인된 필드 이외의 정책 값이 그대로 유지되는지 검사합니다.</p>
+
+<p>후보가 자동 검사를 통과하더라도 실제 병합을 결정하는 주체는 사람(검토자)입니다. 이 두 단계를 명확히 구분하기 위해 프로그램은 상태를 둘로 나눕니다. <code>review</code>는 독립 검사에 합격해 사람의 검토를 기다리는 상태이고, <code>accepted</code>는 담당자가 diff를 확인한 뒤 후보를 수용한 상태입니다. (로컬 실습에서 <code>accepted</code>는 수용 기록을 의미하며 실제 배포나 원격 병합 상태는 아닙니다.)</p>
+
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
-<caption>표 11-1. 비교 실험의 동일 조건</caption><thead><tr><th scope="col">조건</th><th scope="col">기록할 값</th><th scope="col">일치하지 않을 때</th></tr></thead><tbody>
-<tr><td>목표</td><td>같은 업무 결과와 기준</td><td>별도 실험으로 분리</td></tr>
-<tr><td>대상 자료</td><td>입력 식별자 및 버전</td><td>입력 차이 기록</td></tr>
-<tr><td>환경과 권한</td><td>실행 조건과 허용 범위</td><td>비교 범위 제한</td></tr>
-<tr><td>비용 산정</td><td>측정 범위 및 단가</td><td>동일 단위로 조정 또는 별도 보고</td></tr>
-</tbody></table></div>
+  <caption>표 11-1. 실습 요청과 수용 조건</caption><thead>
+    <tr>
+      <th scope="col">요청 ID</th>
+      <th scope="col">변경 조건 (목표 값)</th>
+      <th scope="col">보존 조건 (불변 범위)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>BUG-101</code></td>
+      <td>무료 배송 기준(<code>shipping_free_at</code>) → <code>50</code></td>
+      <td>할인율(<code>discount_percent</code>) <code>5</code> 유지</td>
+    </tr>
+    <tr>
+      <td><code>BUG-102</code></td>
+      <td>할인율(<code>discount_percent</code>) → <code>10</code></td>
+      <td>무료 배송 기준(<code>shipping_free_at</code>) <code>100</code> 유지</td>
+    </tr>
+    <tr>
+      <td><strong>공통 규칙</strong></td>
+      <td>0~100 사이의 정수 값 · 승인된 필드 1개만 변경</td>
+      <td>원본 기준 커밋의 자료 구조와 나머지 필드 보존</td>
+    </tr>
+  </tbody>
+</table>
 
-<p>표본은 평가 전에 확정하고 처리 불가능한 입력이나 실패하기 쉬운 업무를 결과에 따라 제외하지 않습니다. 표본 유형별 건수와 실패 원인을 기록합니다. 예를 들어 기존 방식은 단순한 요청을 많이 처리하고 개선 방식은 어려운 결함 수정에 주로 사용되었다면 평균 완료 시간이 달라지는 이유를 반복 정책의 효과라고 단정할 수 없습니다. 업무 유형별로 일치하는 표본을 비교하거나 달라진 표본의 영향을 따로 설명합니다.</p>
-<h2 id="ch11-s02">11.2 목표 달성 및 결과 품질 지표</h2>
-<p>목표 달성률(Goal Achievement Rate)은 전체 평가 대상 업무 중 사전에 정한 완료 조건을 실제로 충족한 업무의 비율입니다. 한 업무에 여러 에이전트 실행이나 재시도가 포함되어도 평가 단위는 하나의 업무로 유지합니다. 실패, 한도 도달 및 보류도 평가 대상이었다면 분모에 포함합니다. 제외 조건과 측정 시점은 평가 전에 정합니다.</p>
-<p>모의 구매 검토서는 품목, 견적 금액, 총액, 구매 기준에 따른 판정의 네 필수 검사를 통과해야 정상 완료입니다. 목표 달성 건수는 검토서 작성 업무의 완료 횟수를 의미하며 실제 구매 승인이나 집행 건수와 다릅니다.</p>
-<p>목표 달성률(%) = 100 × 실제 완료 조건을 충족한 업무 건수 ÷ 전체 평가 대상 업무 건수입니다. 열 건 중 여덟 건이 모든 필수 기준을 충족하면 목표 달성률은 80%입니다. 한 업무에서 두 회차가 필요했더라도 하나의 업무로 계산하며, 제어기의 완료 선언만으로 분자를 결정하지 않습니다.</p>
-<p>결과 품질과 실행 과정의 정책 준수 여부는 각각 평가합니다. 실행 주체가 허용 자료, 권한 및 외부 행동에 관한 필수 제약을 위반했다면 올바른 산출물을 만들었더라도 업무 완료 조건을 충족하지 않습니다. 실험 전에 품질 및 제약 조건을 정의하고 두 영역의 판정 근거를 종합합니다.</p>
-<p>업무별로 최초 회차 합격 여부, 첫 실패 유형, 후속 회차의 수정 결과와 최종 달성 여부를 기록합니다. 최초에 실패한 업무 중 추가 실행으로 합격한 비율을 따로 계산하면 작성기의 초기 정확성과 반복 제어의 기여를 구분할 수 있습니다.</p>
-<p>업무의 최종 상태는 정상 완료, 정체, 한도 도달, 실패, 보류 등 서로 중복되지 않는 상태로 기록합니다. 상태별 비율은 해당 상태의 업무 수를 전체 평가 대상 업무 수로 나누어 계산합니다. 업무 자동화율은 처리 과정에서 사람의 수정이나 판단·승인 개입 없이 필수 완료 조건을 충족한 업무의 비율로 정의합니다. 사전에 수행한 자동화 설계와 업무 요청은 개별 업무의 실행 중 개입과 구분하며, 측정할 개입의 범위를 먼저 정합니다.</p>
-<p>목표 달성률이 같더라도 잘못된 결과를 수용하는 빈도에 따라 운영 위험은 달라집니다. 따라서 목표 달성률뿐 아니라 제어기가 수용한 결과 중 독립적으로 확인한 필수 수용 조건을 만족하지 못한 결과가 얼마나 되는지도 확인해야 합니다.</p>
+</div><h2 id="ch11-s02">11.2 요청별 작업 공간 나누기</h2>
 
-<h3>검사 합격률과 수용 판정의 정확성</h3>
-<p>품질 검사, 제약 준수, 필수 승인으로 구성된 실제 수용 조건의 독립 판정과 제어기가 반환한 판정을 따로 보존하면 오류 유형을 확인할 수 있습니다. 기준을 충족한 결과를 수용한 경우와 미충족 결과를 거부한 경우는 올바른 판정입니다. 반대로 미충족 산출물을 수용하면 업무 위험이 발생하며, 합격한 산출물을 잘못 거부하면 불필요한 반복이나 사람의 확인이 늘어납니다.</p>
-<p>서로 다른 지표의 분모를 구분합니다. 목표 달성률은 평가 대상 전체를 사용하지만 산출물 검사 합격률은 실제 검사한 후보 또는 업무를 대상으로 할 수 있습니다. 여러 후보가 생성된 업무에서는 무엇을 한 건으로 셀지도 정합니다. 미검사나 확인하지 못한 업무를 합격으로 집계하지 않습니다.</p>
-<p>실제 검사 결과와 제어 주체의 판정을 비교하는 이유는 산출물의 정확성과 제어 정책의 정확성을 구분하기 위해서입니다. 표 11-2는 실제 결과를 잘못 수용한 경우뿐 아니라 올바른 결과를 불필요하게 거부한 경우도 식별할 수 있게 정리한 것입니다.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
-<caption>표 11-2. 실제 수용 조건과 제어 판정 비교</caption><thead><tr><th scope="col">독립 판정</th><th scope="col">제어 판정</th><th scope="col">해석</th></tr></thead><tbody>
-<tr><td>모든 수용 조건 충족</td><td>수용</td><td>올바른 수용</td></tr>
-<tr><td>필수 조건 미충족</td><td>미수용</td><td>올바른 거부</td></tr>
-<tr><td>필수 조건 미충족</td><td>수용</td><td>위험한 잘못된 수용</td></tr>
-<tr><td>모든 수용 조건 충족</td><td>미수용</td><td>불필요한 반복 또는 이관</td></tr>
-<tr><td>품질 합격·필수 승인 미확정</td><td>보류</td><td>올바른 승인 대기</td></tr>
-<tr><td>필수 조건 미확인</td><td>보류</td><td>근거 확보 후 판정 가능</td></tr>
-<tr><td>필수 조건 미확인</td><td>수용</td><td>근거 없는 수용</td></tr>
-</tbody></table></div>
-<p>가상의 열 건 평가에서 제어기가 아홉 건을 완료라고 선언하고 한 건을 미완료로 반환했다고 가정합니다. 독립 검사 결과, 완료를 선언한 아홉 건 중 여덟 건은 검사·제약·승인을 포함한 모든 필수 수용 조건을 충족했고 한 건은 미충족이었으며 나머지 미완료 업무도 미충족이었습니다. 이때 선언 완료율은 90%, 실제 목표 달성률은 80%, 선언 완료 중 잘못 수용한 비율은 1÷9로 약 11.1%입니다.</p>
-<p>합격한 여덟 건 중 여섯 건은 사람의 수정이나 판단·승인 개입 없이 완료했고 두 건은 사람이 개입하여 완료했다고 가정하면 업무 자동화율은 60%입니다. 완료 건수 중 자동 완료 비율인 6÷8(75%)과는 분모가 다릅니다. 목표 달성률만 보면 사람의 개입이 얼마나 필요했는지 알 수 없고, 선언 완료율만 보면 잘못 수용한 결과를 놓칠 수 있습니다.</p>
-<p>반대로 모든 수용 조건을 충족했는데 제어기가 미수용한 업무는 잘못된 거부로 기록합니다. 검사에 합격했더라도 필수 승인이 남아 있다면 잘못된 거부가 아닙니다. 일부 결과의 수용이 허용된 업무는 부분 달성 범위를 별도 지표로 정하고 전체 목표 달성과 구분합니다.</p>
-<p>여러 지표를 함께 볼 때는 먼저 필수 검사와 권한 준수 결과를 확인합니다. 위 사례에서 자동화율을 높이기 위해 검사를 생략한다면 완료 선언이 늘어날 수 있지만 잘못된 수용의 위험도 증가합니다. 우선 완료 오판의 원인을 조사하고 검증 오류를 해결한 뒤, 사람이 개입한 두 건에서 자동으로 처리할 수 있는 판단 범위가 있는지 확인하는 것이 적절합니다. 자동화율의 개선은 실제 품질과 안전 조건이 유지된 경우에만 성과로 해석합니다.</p>
-<h2 id="ch11-s03">11.3 반복 효율, 실행 시간과 비용</h2>
-<p>실행 효율(Execution Efficiency)은 동일한 품질과 완료 조건을 충족하는 결과를 얻는 데 필요한 회차, 시간, 비용을 기준으로 평가합니다. 검사를 건너뛰어 시간을 줄였더라도 잘못된 결과가 늘었다면 효율 향상으로 볼 수 없습니다. 반복 과정에서 실패에 사용한 회차와 자원, 사람의 재작업 비용까지 포함하여 수용한 결과 한 건당 자원 사용량을 비교합니다.</p>
-<p>실제 모델을 호출하는 업무에서는 입력·출력 토큰 수, 모델 호출비, 도구 사용료 및 실행 시간을 측정할 수 있습니다. 토큰(Token)은 모델이 처리하는 입력과 출력의 단위이며 모델과 토큰화 방식에 따라 달라집니다. Python 모의 실습은 외부 모델을 호출하지 않으므로 모델 토큰 및 호출비를 측정하지 않습니다.</p>
-<p>수용 결과 한 건당 비용은 전체 평가 업무에서 발생한 비용을 실제로 수용한 업무 건수로 나눈 값입니다. 정상 완료뿐 아니라 실패·보류 업무에 발생한 모델 호출비, 도구 사용료, 사람의 검토와 재작업 비용을 사전에 정한 범위에서 합산합니다. 시간이나 횟수는 단가에 따라 금액으로 환산할 수 있을 때만 더합니다. 수용 건수가 0이면 건당 비용을 계산할 수 없으므로 총비용과 실패·보류 건수를 함께 표시합니다.</p>
-<p>업무의 전체 경과 시간과 각 단계의 자원 사용 시간을 구분합니다. 순차 실행에서는 겹치지 않는 단계별 시간이 전체 경과 시간에 기여하지만, 동시 실행에서는 단계별 시간의 합이 업무 경과 시간보다 클 수 있습니다. 승인 대기와 사람의 실제 작업 시간도 구분해 기록합니다.</p>
-<p>지연의 편차가 큰 업무는 평균뿐 아니라 중앙값과 상위 백분위수, 지연 원인을 비교합니다. 표본이 적다면 개별 실행 시간도 제시하여 관찰 범위를 알 수 있게 합니다. 빠르게 끝난 성공 사례만 남기면 실패와 복구에 소비된 자원이 누락됩니다.</p>
-<p>도입 이후의 운영 비용에는 모델·도구·인력에 필요한 비용 외에 검증기 유지보수와 장애 대응도 포함될 수 있습니다. 기존 방식과 개선 방식에 동일한 범위와 단가를 적용합니다.</p>
-<p>비용을 비교하기 전에 집계 기간, 업무 집합, 단가와 포함할 비용 항목을 일치시킵니다. 예를 들어 한 방식의 사람 검토 비용만 제외하거나 평가 기간이 다른 결과를 비교하면 절감 효과를 정확하게 판단하기 어렵습니다. 실행 추적은 모델 호출과 도구 실행에서 발생한 비용을 구분하는 데 도움이 됩니다(<a href="https://openai.github.io/openai-agents-python/tracing/">OpenAI Agents SDK 실행 추적 문서</a>).</p>
-<p>예를 들어 동일한 비용으로 열 건을 실행하여 여덟 건의 결과를 수용했다면 수용 건당 비용은 개별 실행 비용의 1.25배입니다. 이는 실패한 두 건의 비용이 전체 산정에 포함되기 때문입니다.</p>
+<p>브랜치가 변경 이력의 갈래라면, <strong>워크트리(Git Worktree)</strong>는 같은 저장소 이력을 공유하면서 특정 기준 커밋을 별도 디렉터리에 체크아웃한 작업 공간입니다. 같은 디렉터리에서 여러 실행이 브랜치를 전환하면 저장하지 않은 변경이 서로 섞일 수 있습니다. 이 실습에서는 요청별로 기준 커밋을 독립 워크트리에 체크아웃하되, 별도 브랜치를 만들지 않는 <code>detached HEAD</code> 방식을 사용해 원본 작업 디렉터리를 수정하지 않고 별도 작업 공간에서 후보를 만듭니다.[<a href="../appendix/references.html#ref-25">25</a>]</p>
 
-<h3>자원 사용량을 분해하여 비교하기</h3>
+<p>또한 모델이 임의의 셸 명령이나 자유로운 파일 편집을 수행하도록 두지 않습니다. 모의 작성기와 실제 모델 연결 경로 모두에서 프로그램은 <strong>지정된 필드와 0부터 100까지의 정수 값으로 구성된 JSON 객체</strong>만 반환하도록 행동 범위를 좁힙니다.</p>
 
-<p>가격이나 사용량을 확인할 수 없는 환경에서는 실제 금액을 계산했다고 표현하지 않습니다. 관찰 가능한 호출 횟수, 토큰 수, 경과 시간 및 사람의 투입 시간을 별도로 보고하고, 비용을 추정할 때에는 사용한 단가와 가정을 명시합니다.</p>
-<p>표 11-3은 품질과 자원의 측정 범위를 정리합니다. 평가 결과를 비교할 때 집계 대상과 단위를 동일하게 유지합니다.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
-<caption>표 11-3. 효율 지표의 계산 기준</caption><thead><tr><th scope="col">지표</th><th scope="col">계산 방법</th><th scope="col">해석 주의</th></tr></thead><tbody>
-<tr><td>목표 달성률</td><td>독립 확인된 목표 충족 수 / 전체 평가 대상 수</td><td>보류와 실패 포함, 미확인 별도 집계</td></tr>
-<tr><td>수용 건당 비용</td><td>전체 평가 업무 비용 / 수용 완료 건수</td><td>수용 0건이면 정의하지 않음</td></tr>
-<tr><td>평균 실행 회차</td><td>전체 회차 / 시작한 업무 수</td><td>중복 집계 제외</td></tr>
-<tr><td>전체 경과 시간</td><td>종료 시각 - 시작 시각</td><td>승인 대기 포함 범위 유지</td></tr>
-</tbody></table></div>
+<aside class="summary">
+  <strong>워크트리의 한계와 주의점:</strong> 작업 디렉터리가 분리되어 있어도 운영체제 권한이나 파일 시스템 전체가 격리되는 것은 아니므로, 다른 디렉터리 접근은 실행 환경 권한으로 따로 막아야 합니다. 또한 두 작업이 같은 파일(<code>policy.json</code>)을 수정했다면 별도 워크트리에서 모두 합격했더라도 실제 병합 시 충돌하거나 정책 간 상호작용 오류가 날 수 있습니다. 따라서 작업 범위의 소유권을 먼저 정하고, 통합할 때 최신 기준에서 다시 검사해야 합니다.
+</aside>
 
-<h3>효율 지표의 계산과 표본 해석</h3>
-<p>가상의 순차 처리 시험에서 기존 방식은 10건 중 8건을 수용하는 데 전체 100분이 걸리고, 개선 방식은 10건 중 9건을 수용하는 데 108분이 걸렸다고 가정합니다. 수용률은 80%에서 90%로 증가하고 전체 처리 시간은 8분 늘었지만, 수용 건당 경과 시간은 12.5분에서 12분으로 감소합니다. 이 값만으로 사람의 실제 작업 시간이나 비용이 감소했다고 판단할 수는 없습니다. 동일한 품질 기준에서 실패와 재작업의 부담도 비교해야 합니다.</p>
-<p>건당 평균을 비교하려면 두 방식의 수용 조건이 같아야 합니다. 개선 방식이 기존 기능 검사를 생략하여 수용 건수를 늘렸다면 실제 품질이 유지되었는지 확인합니다. 업무별 난이도와 처리 시간의 편차를 고려하여 평균뿐 아니라 업무별 결과, 실패 유형에 따른 시간 소비와 담당자 개입도 기록합니다.</p>
-<p>자동화 도구 구축에 사용한 시간과 구축 이후의 실제 업무 수행 시간 및 유지보수 시간을 구분합니다. 초기 구축 비용을 회수할 수 있는지는 업무 빈도와 건당 순절감량으로 판단하며 11.5절에서 계산 사례를 살펴봅니다.</p>
+<p><code>git worktree list</code> 명령으로 생성된 작업 공간을 확인하고 각 공간의 변경분과 원본 저장소의 상태를 대조할 수 있습니다. 이 실습은 검토 대기 상한이 1건이고 수정 명령의 동시 실행을 로컬 잠금으로 막는 순차 실행기입니다. 병렬 구조로 확장할 때는 진행 중인 작업과 검토 대기 작업의 전체 상한, 그리고 작업별 잠금 정책을 함께 설계해야 합니다.</p>
 
-<h2 id="ch11-s04">11.4 병목 및 반복 오류의 분석</h2>
-<p>병목은 업무의 전체 처리량이나 소요 시간을 제한하는 단계입니다. 원인을 찾으려면 작성, 도구 실행, 검사, 재시도와 승인 대기에 사용한 시간을 개별 업무 기록과 연결합니다. 운영 관측성(Observability)은 실행 기록과 지표를 통해 시스템의 내부 상태와 이상 원인을 파악할 수 있는 성질입니다. 업무 식별자와 회차별 검사 결과, 실행을 마친 이유를 보존하면 지표에 드러난 문제를 실제 실행 기록으로 추적할 수 있습니다.</p>
-<p>두 모의 작성 전략은 모두 두 회차를 사용합니다. 피드백 미사용 전략은 두 오류를 유지하지만 활용 전략은 두 번째 회차에서 수정합니다. 회차 수만 기록했다면 이런 품질 차이를 알 수 없으므로 검사 결과와 중단 이유를 함께 기록합니다. 작성 오류는 작성 단계, 도구 오류는 실행 환경, 판정 오류는 검증 규칙, 기록 불일치는 저장·재개 로직에서 원인을 조사합니다.</p>
-<p>단계별 시간을 분석하려면 업무별 시작·완료 시각과 상태뿐 아니라 모델 호출, 도구 실행, 검사 및 승인 대기 시간을 구분해 기록합니다. 최소 모의 프로그램은 회차별 상태와 피드백을 저장하므로 세부 시간 측정은 실제 환경에서 추가해야 합니다.</p>
-<p>실행 기록을 분석할 때에는 업무 식별자 아래에 독립적인 회차와 행동을 연결하고, 행동마다 시작 및 완료 시점, 요청 종류, 반환 상태와 관련 산출물을 기록하는 방식을 적용할 수 있습니다. 이 기록으로 하나의 긴 업무에 실제로 몇 번의 모델 호출과 도구 실행이 있었는지 확인합니다. 같은 오류로 여러 실행이 발생했는지도 각각의 근거와 연결해 판단할 수 있습니다.</p>
+<h2 id="ch11-s03">11.3 후보를 만들고 검사하기</h2>
 
-<p>실행 기록을 분석할 때는 업무 전체 지연과 반복 경로를 연결합니다. 같은 오류에 대해 여러 호출이 발생했다면 먼저 그 호출의 입력과 반환값이 실제로 달라졌는지 비교합니다. 동일한 오류 출력이 전달된 경우 피드백을 해석하는 작성 전략이나 대체 전략의 부재를 조사할 수 있습니다. 반대로 도구 출력의 오류 유형이 빠졌다면 실행 인터페이스의 관찰 기능을 먼저 보완해야 합니다. 원인에 따라 변경할 하네스 설정, 검증기, 제어 정책을 분리하면 불필요한 모델 교체나 전체 시스템 재설계를 피할 수 있습니다.</p>
+<p>앞 절의 설계 요구를 <code>pr_loop.py</code>의 실제 함수 구조에 대응시키면 다음과 같습니다.</p>
 
-<h3>병목 원인과 개선 효과 검증</h3>
-<p>가장 지연이 큰 단계에 대해 지연 원인을 조사합니다. 검사가 느리다면 같은 검사를 불필요하게 반복하는지, 승인 대기가 길다면 승인 요청에 필요한 정보를 제때 제공하는지 확인합니다. 호출량만으로 모델의 성능이 원인이라고 판단하지 않습니다.</p>
-<p>한 번의 개선 실험에서는 가능한 한 변경 요인을 제한합니다. 검사 기준과 모델, 정책을 동시에 바꾸면 결과가 어떤 변경 때문에 달라졌는지 구분하기 어렵습니다. 다른 조건을 유지하고 새로운 정책을 적용한 결과를 이전 기준선과 비교하여 품질과 비용의 변화를 확인합니다.</p>
-<p>그림 11-1은 관찰된 병목에 대응하여 한 요소를 변경하고 동일한 조건에서 비교한 결과로 운영 정책을 선택하는 과정입니다.</p>
-<figure class="fig diagram" id="fig-11-2">
-<div class="svg-wrap"><svg xmlns="http://www.w3.org/2000/svg" width="960" height="690" viewBox="0 0 960 690" role="img" aria-label="병목 개선은 하나의 제어 요인을 바꾸어 검증합니다" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif"><title>병목 개선은 하나의 제어 요인을 바꾸어 검증합니다</title><defs><marker id="loop-11-2-arrow" markerWidth="10" markerHeight="10" refX="10" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5 L0 10 Z" fill="#475569"/></marker></defs><rect x="20" y="16" width="920" height="96" rx="14" fill="white" stroke="#0284C7" stroke-width="1.6"/><text x="480" y="53" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#0F172A">병목 개선은 하나의 제어 요인을 바꾸어 검증합니다</text><text x="480" y="88" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#475569">목표·실행·검사·승인 구간의 지연을 구분</text><rect x="70" y="155" width="330" height="145" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/><path d="M80 155 H390 Q400 155 400 165 V199 H70 V165 Q70 155 80 155 Z" fill="#0284C7"/><text x="235.0" y="184" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">실행 관찰</text><text x="235.0" y="226" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">품질·시간·실패 기록</text><rect x="560" y="155" width="330" height="145" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/><path d="M570 155 H880 Q890 155 890 165 V199 H560 V165 Q560 155 570 155 Z" fill="#0284C7"/><text x="725.0" y="184" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">병목 분석</text><text x="725.0" y="226" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">지연 구간·원인 후보</text><rect x="560" y="355" width="330" height="145" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/><path d="M570 355 H880 Q890 355 890 365 V399 H560 V365 Q560 355 570 355 Z" fill="#0284C7"/><text x="725.0" y="384" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">정책 변경 시험</text><text x="725.0" y="426" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">변경 요인 하나로 제한</text><rect x="70" y="355" width="330" height="145" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/><text x="235.0" y="423.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#0F172A">비교 평가</text><text x="235.0" y="451.5" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">기준선과 품질·비용 대조</text><path d="M400 227 L560 227" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#loop-11-2-arrow)"/><path d="M725 300 L725 355" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#loop-11-2-arrow)"/><path d="M560 427 L400 427" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#loop-11-2-arrow)"/><path d="M235 355 L235 300" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#loop-11-2-arrow)"/><text x="170" y="337" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#475569">반복</text><path d="M235 500 L235 535 L480 535 L480 568" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#loop-11-2-arrow)"/><text x="350" y="527" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#475569">반환</text><rect x="170" y="568" width="620" height="104" rx="10" fill="white" stroke="#78716C" stroke-width="1.6"/><path d="M180 568 H780 Q790 568 790 578 V612 H170 V578 Q170 568 180 568 Z" fill="#625D52"/><text x="480.0" y="597" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="white">운영 정책 결정</text><text x="480.0" y="639" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" text-anchor="middle" fill="#0F172A">승인된 개선 반영·불리하면 기존 유지</text></svg></div>
-<figcaption><span class="figure-number caption-number">그림 11-1.</span> <span class="caption-title">평가 근거로 개선하는 과정</span></figcaption>
-</figure>
-
-
-
-<p>지표를 통해 병목을 발견한 다음에는 그 원인과 대응하는 설계 요소를 찾아야 합니다. 예를 들어 검사에서 오래 걸린다는 사실만으로 검사 기준을 줄여서는 안 되며, 유효한 검사 근거를 재사용할 수 있는지 확인할 필요가 있습니다. 표 11-4는 관찰된 현상과 우선 조사할 위치를 연결하여 개선할 대상을 좁히는 데 활용할 수 있습니다.</p>
-<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
-<caption>표 11-4. 관찰된 병목과 변경 대상</caption><thead><tr><th scope="col">관찰 결과</th><th scope="col">점검 위치</th><th scope="col">변경 후보</th></tr></thead><tbody>
-<tr><td>같은 도구 입력 반복</td><td>피드백 및 상태</td><td>오류 위치와 근거 전달 보완</td></tr>
-<tr><td>검사 처리 시간 증가</td><td>검증 범위</td><td>유효 근거 재사용 검토</td></tr>
-<tr><td>승인 대기 증가</td><td>업무 인계</td><td>승인 요청 정보와 범위 명확화</td></tr>
-<tr><td>중복 변경 발생</td><td>위임 및 재개 정책</td><td>업무 식별과 독점 변경 범위</td></tr>
-</tbody></table></div>
-<p>순차 진행하는 업무의 전체 처리 시간 100분 중 모델 호출 25분, 도구 실행 15분, 검사 10분, 승인 대기 50분이 소요되었다고 가정합니다. 이 경우 승인 자료의 준비 및 전달 시간을 줄이는 것이 모델 응답 시간의 단축보다 효과적일 수 있습니다. 승인 자체를 생략하는 것은 개선 방법이 아닙니다.</p>
-<p>반복 오류를 분석할 때는 동일 검사 이름만 묶지 말고 실제 입력과 검사 대상, 후보의 변경 내용과 후속 행동을 함께 대조합니다. 같은 오류를 반복한 원인이 피드백 전달 누락이라면 그 전달 방식만 수정한 시험을 수행하고 다른 모델이나 검사 기준은 그대로 둡니다. 개선된 지표가 필수 조건의 품질을 유지하는지 확인한 후 운영 정책을 결정합니다.</p>
-<h2 id="ch11-s05">11.5 비교 실험 설계와 적용 한계</h2>
-<p>실제 언어 모델의 실행 전략을 비교할 때에는 동일한 조건에서 여러 차례 측정하여 결과와 변동을 함께 평가합니다. 모델은 같은 입력에서도 다른 결과를 반환할 수 있는 비결정성(Nondeterminism)을 갖습니다. 반복 측정(Repeated Measurement)은 한 번의 성공이나 실패를 전략 전체의 효과로 오해하지 않도록 하는 방법입니다. 모델 설정, 도구 환경과 입력 등 주요 조건을 함께 기록해야 비교 결과를 해석할 수 있습니다.</p>
-<p><code>evaluate.py</code>는 각 작성 전략으로 동일한 단일 가상 과제를 10회 반복 실행하여 같은 입력과 제어 조건에서 실행 결과가 일관되게 나타나는지 확인합니다. 매번 새 체크포인트로 시작하고 같은 기준 자료와 세 회차 한도를 적용하며 실패 및 한도 도달도 평가에 포함합니다. 실제 모델의 성공률을 추정하려면 다양한 업무와 충분한 평가 표본을 사용한 별도 실험이 필요합니다. <code>examples</code> 디렉터리에서 다음 명령을 실행합니다.</p>
-<pre><code class="language-sh">python evaluate.py
-</code></pre>
-<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
-<caption>표 11-5. 두 모의 작성 전략의 실제 비교 결과</caption>
-<thead><tr><th scope="col">지표</th><th scope="col">피드백 미사용</th><th scope="col">피드백 활용</th></tr></thead>
-<tbody>
-<tr><td>평가 실행</td><td>10건</td><td>10건</td></tr>
-<tr><td>정상 완료</td><td>0건</td><td>10건</td></tr>
-<tr><td>목표 달성률</td><td>0%</td><td>100%</td></tr>
-<tr><td>평균 회차</td><td>2.0회</td><td>2.0회</td></tr>
-<tr><td>평균 실행 시간</td><td>0.253ms</td><td>0.151ms</td></tr>
-</tbody></table>
-</div><p>평가 프로그램은 각 전략의 정상 완료 건수, 평균 회차 및 평균 시간을 출력합니다. 표의 실행 시간은 Python 3.12.16 환경의 참고 측정값으로 파일 저장 환경에 따라 달라집니다. 같은 입력에서 정해진 결과를 반환하는 모의 작성기이므로 목표 달성률과 회차 결과는 제어 정책의 재현 시험으로 해석합니다. 실제 모델의 호출 비용은 집계하지 않습니다.</p>
-
-<h3>같은 변경을 두 가지 검사 범위로 평가하기</h3>
-<p>10.5절 「실습 결과 분석과 실무 적용 조건」의 1차 수정은 제출 시 제목이 필수라는 새 조건을 충족하는 동시에 기존 임시 저장 기능에 퇴행을 발생시킵니다. 제출 관련 검사 범위에서는 두 건이 모두 통과하고, 기존 임시 저장 조건까지 포함한 범위에서는 세 건 중 두 건이 통과합니다. 동일한 변경을 대상으로 검사 범위에 따른 판정 차이를 비교합니다.</p>
-<p><code>examples</code> 디렉터리에서 다음 두 명령을 한 줄씩 실행합니다.</p>
-<pre><code class="language-sh">python form_regression.py --policy target-only
-python form_regression.py
-</code></pre>
-<p>첫 명령은 제출 검사만으로 1차 수정을 수용 후보로 분류한 뒤, 기존 기능을 포함한 교차 확인에서 임시 저장의 실패를 보여 줍니다. 이 명령의 종료 코드 1은 발견한 실패를 뜻합니다. 두 번째 명령은 전체 기준으로 1차 수정을 보류하고, 준비된 2차 수정에서 세 조건을 다시 검사합니다. 완료 시 종료 코드는 0입니다.</p>
-<p>2/2와 2/3은 같은 1차 수정에 서로 다른 검사 집합을 적용한 결과입니다. 두 결과의 차이는 기존 임시 저장 기능을 검사 범위에 포함해야 퇴행을 발견할 수 있다는 점을 보여 줍니다. 2차 수정의 3/3은 미리 준비한 코드가 세 기준을 충족했다는 근거이며, 실제 에이전트의 수정 성공률은 아닙니다.</p>
-<p>실제 모델의 개선 실험은 동일한 과제의 반복 측정과 여러 과제 유형의 비교로 구성합니다. 과제별 목표 달성률 및 자원 사용의 분포를 기록하고 실행 전략의 효과가 확인된 업무 유형과 범위를 명시합니다. 특정 오류에 대해 확인한 개선 효과를 다른 오류나 장시간 업무에 적용하려면 해당 조건에서 추가 평가합니다.</p>
-<p>에이전트 평가는 목적에 맞추어 산출물 확인과 실행 과정의 검사를 결합합니다. 실제 환경의 결과와 실행 기록을 구분하는 평가는 이러한 분석에 도움이 됩니다.[<a href="../appendix/references.html#ref-12">12</a>] 완료율, 실행 비용, 필수 제약 준수 여부를 같은 수용 기준에서 비교합니다. 확인된 품질과 자원 사용의 차이에 따라 적용할 실행 전략을 선택합니다.</p>
-
-<h3>기존 실행 방식과 개선 대안의 선택</h3>
-<p>도입 평가에서는 현재 방식에서 해결하지 못한 문제가 무엇인지 먼저 확인하고 그 문제를 해결할 대안과 비교합니다. 사람이 프롬프트를 보내고 직접 확인하는 업무라면 현재의 수동 실행을 기준선으로 삼습니다. 정해진 절차의 자동 실행이 필요한지, 검사 결과에 따라 후속 행동을 선택해야 하는지를 구분하면 비교할 대상을 좁힐 수 있습니다. 기존 방식과 선택한 대안에 동일한 업무 목표와 필수 제약을 적용하여 결과의 품질, 처리 시간, 비용 및 운영 위험을 비교합니다.</p>
-<p>처리 순서와 검사가 고정된 업무에서는 수동 실행과 일반 프로그램 또는 워크플로를 비교하여 반복적인 사람의 작업을 줄일 수 있는지 판단합니다. 검사 결과에 따라 모델이 다음 행동을 선택해야 하는 업무에서는 수동으로 수정 요청을 반복하는 방식과 제품의 내장 목표 기능을 비교합니다. 정기적으로 유입되는 업무의 분류가 문제라면 현재 분류 방식과 트리아지에 예약 기능을 결합한 방식을 비교합니다. 기존 제품 기능으로 여러 업무 시스템의 상태를 통합하거나 필요한 승인·복구 정책을 집행할 수 없다면 내장 기능만 활용한 구성과 별도의 상위 제어를 추가한 구성을 비교합니다. 이와 같이 비교 목적에 맞춰 대상을 선정해야 어느 기능에서 실제 개선이 발생했는지 확인할 수 있습니다. 내장 목표 기능과 자동화 활용 사례는 각 제품의 기술 자료에서 확인할 수 있으며, 도입 효과는 해당 업무에서 별도로 평가합니다.[<a href="../appendix/references.html#ref-14">14</a>, <a href="../appendix/references.html#ref-19">19</a>, <a href="../appendix/references.html#ref-21">21</a>]</p>
-<p>도입 결정을 내리기 전에 품질·비용·지연과 위험의 허용 기준을 정합니다. 모델을 연결하여 제어 정책이 잘 작동한다는 사실과 업무 전체의 운영 효과가 충분하다는 사실은 별개입니다. 동일한 평가 기준에서 성과를 확인한 후 검증 가능한 업무에 제한적으로 도입하고, 기대 효과가 나타나지 않는 업무에는 기존 방식을 유지합니다.</p>
-
-
-<h3>개선 방식의 적용 범위와 재평가 조건</h3>
-<p>같은 평가에서 더 나은 결과가 나타났다면 어떤 업무 유형에서 효과가 발생했는지 확인합니다. 정형화된 변경의 경우에는 효과가 있더라도 요구가 불명확하거나 검증하기 어려운 업무에서는 같은 효과가 나타나지 않을 수 있습니다. 따라서 확인된 표본 범위에만 정책을 적용하고 적용 범위 밖의 업무는 별도 평가합니다.</p>
-<p>운영 환경에 반영한 뒤에는 새 업무 유형과 변경된 제품 환경에서 결과가 동일하게 유지되는지 관찰합니다. 새로운 오류나 비용 증가가 발견되면 변경 전 정책으로 돌릴지, 일부 업무만 기존 방식으로 전환할지 담당자가 결정합니다. 반복적으로 평가한다는 이유로 기존 합격 기준을 임의로 바꾸지 않으며 기준 변경 시에는 비교 기록을 분리합니다.</p>
-
-<p>도입 후에는 기존 방식과 같은 업무 유형에서 실제 수용률, 완료 오판, 전체 비용과 권한 위반 여부를 비교합니다. 품질은 유지되지만 운영 비용이 증가한다면 증가분에 상응하는 편익이 있는지 판단하고, 근거가 없다면 도입 효과를 확정하지 않습니다.</p>
-
-<h3>개별 실행의 성과에서 운영 처리량으로</h3><p>개별 과제의 성공률과 회차를 비교했다면 운영 단계에서는 수용된 전체 작업 수와 검토 대기 시간, 변경 간 충돌, 배포 후 오류를 함께 비교합니다. 모델 호출 시간이 줄어도 사람이 검토할 수 있는 수보다 더 많은 후보를 만든다면 전체 성과가 개선되지 않을 수 있습니다.</p>
-<h3>첫 번째 자동화 업무의 선택과 비용 회수</h3>
-<p>루프 구축에는 목표와 검사 방법을 설계하고 실행 환경에 연결하는 비용이 듭니다. 도입을 검토할 때 작업 빈도뿐 아니라 한 건에 걸리는 시간, 현재 재작업 규모, 자동 검증의 가능성도 함께 살펴야 합니다. 드물게 수행하는 업무라도 규모가 크고 검사가 명확하다면 반복 제어의 가치가 있을 수 있습니다.</p>
-<p>자동화 도구를 만드는 데 8시간이 들고 기존 업무의 사람 투입 시간이 건당 60분에서 12분으로 줄었다고 가정합니다. 같은 품질을 유지하고 다른 비용이 변하지 않는다면 건당 48분을 절감하므로 480분의 초기 인력 투입 시간을 작업자 시간 기준으로 회수하려면 10건을 처리해야 합니다. 다만 시간의 절감만으로 실제 금액의 회수를 판단할 수는 없습니다.</p>
-<p>품질과 비용을 함께 판단하는 별도의 가상 사례를 살펴봅니다. 기존 방식과 개선 방식이 각각 같은 유형의 업무 100건을 처리하고, 독립 검사 및 권한 조건을 동일하게 충족한 95건을 수용했다고 가정합니다. 실패·보류 건의 자원까지 포함한 작업자 시간은 각각 100시간과 30시간이고, 같은 기간의 운영 비용은 각각 300만 원과 150만 원입니다. 수용 결과 한 건당 작업자 시간은 약 63.2분에서 18.9분으로 줄고, 수용 건당 운영 비용은 약 3만 1,579원에서 1만 5,789원으로 감소합니다.</p>
-<p>여기에 초기 구축 비용을 300만 원, 업무 100건을 처리할 때 추가 유지보수 비용을 30만 원으로 가정하면 기간당 순절감액은 120만 원입니다. 같은 업무량과 절감 효과가 지속된다는 전제에서 초기 비용을 회수하려면 250건에 해당하는 약 2.5개 평가 기간이 필요합니다(100건 단위로만 집계한다면 세 번째 기간에 회수). 실제 운영에서는 업무량과 유지보수비, 실패 유형이 달라질 수 있으므로 이 수치는 도입 판단의 계산 예시이며 실제 절감액이 아닙니다.</p>
-<p>수용 건수가 같다는 사실만으로 품질이 같다고 결론짓지 않습니다. 동일한 필수 기준의 위반이 없고 수용된 결과의 품질 수준이 유지되었는지 확인한 뒤 비용 절감을 평가합니다. 도입 효과가 양호하다면 제한된 범위에서 운영하며 기준선과 계속 비교합니다. 규정 준수 실패나 잘못된 수용이 증가하면 품질을 먼저 회복하고, 비용 상승의 이유가 해소되지 않으면 유지 또는 확대를 재검토합니다. 건당 순절감액이 없다면 처리량을 높이더라도 초기 비용을 회수할 수 없습니다.</p>
-<p>첫 업무로는 검사 기준이 명확한 CI 실패 분류, 테스트가 갖춰진 작은 변경 요청과 같은 작업이 적합합니다. 정해진 포맷만 바꾸면 되는 일은 일반 도구를 먼저 활용합니다. 업무의 요구를 기술할 수 없거나 변경 영향이 크다면 전면 위임보다 읽기 전용 분석, 수정 초안과 사람 검토의 결합으로 시작하는 것이 적절합니다.</p>
-<h2 id="ch11-summary">핵심 정리와 점검 질문</h2>
-<p>반복 제어가 업무를 개선했는지는 목표와 초기 자료, 검사 조건이 같은 기준선과 비교하여 판단합니다. 목표 달성률과 결과 품질을 확인하면서 정상 완료뿐 아니라 실패하거나 중단한 실행에 사용한 회차와 시간, 비용도 집계합니다.</p>
-<p>단계별 소요 시간과 실행 기록을 연결하면 어느 지점에서 병목이나 반복 오류가 발생하는지 조사할 수 있습니다. 개선 대상을 좁혀 반복 측정하고, 실제 효과를 확인한 조건과 아직 확인하지 못한 다른 환경을 구분합니다.</p>
 <ul>
-<li>개선 전후의 목표, 입력, 검증 기준과 집계 범위가 동일하게 설정되어 있습니까?</li>
-<li>환경 준비, 실제 실행, 대기, 검수·수정 시간을 분리하고 실패한 시도의 비용도 측정합니까?</li>
-<li>관찰된 병목을 해결한 변경이 품질을 유지하면서 효과를 냈는지, 그 결과의 적용 범위를 판단할 수 있습니까?</li>
+  <li><code>init()</code>: 기준 정책 파일을 저장소에 기록하고 기준 커밋과 초기 이슈 목록을 생성합니다.</li>
+  <li><code>run()</code>: 검토 대기 상한을 먼저 확인한 뒤 <code>queued</code> 상태인 요청을 선택하고, 기준 커밋에서 해당 요청의 독립 워크트리를 만듭니다.</li>
+  <li><code>candidate()</code>와 <code>validate_patch()</code>: 후보를 생성하는 <code>candidate()</code>와 반환 형식을 검사하는 <code>validate_patch()</code>를 분리합니다. 허용된 필드명과 0~100 정수 값만 통과시킨 뒤 프로그램이 직접 정책 파일에 적용합니다.</li>
+  <li><code>verify()</code>: 실제 파일을 읽어 요구 값, 자료 형식, 다른 필드의 보존 여부를 대조합니다. 검사 실패와 회차 사용량을 상태에 기록하고 최대 3회차 안에서 수정을 시도합니다.</li>
+  <li><code>approve()</code>: 검토 대기(<code>review</code>) 중인 후보의 실제 파일 내용과 diff를 다시 대조한 뒤 이상이 없을 때만 수용(<code>accepted</code>)을 기록합니다.</li>
 </ul>
+
+<p>Python 3와 Git이 설치된 환경에서 예제 디렉터리로 이동해 기준 저장소를 초기화하고 첫 번째 요청을 실행해 봅니다.</p>
+
+<pre><code>cd examples
+python pr_loop.py pr-lab init
+python pr_loop.py pr-lab run</code></pre>
+
+<p>첫 번째 <code>run</code>이 실행되면 <code>BUG-101</code>을 선택하고 전용 워크트리를 생성합니다. 1회차에서 모의 작성기는 기존 값 <code>100</code>을 그대로 반환하므로 검사기가 목표 값 <code>50</code>이 아니라는 오류(<code>verification_failed</code>)를 기록합니다. 제어 프로그램은 이 이전 오류를 다음 후보 요청의 입력으로 전달하고, 2회차 작성기가 <code>50</code>을 반환해 자료 형식과 보존 검사에 합격(<code>review_requested</code>)합니다.</p>
+
+<pre><code># 실행 결과 발췌 (실제 출력은 전체 상태를 JSON으로 반환)
+BUG-101  review  round=2
+BUG-102  queued  round=0
+-  "shipping_free_at": 100,
++  "shipping_free_at": 50,
+   "discount_percent": 5</code></pre>
+
+<p>검증 함수 <code>verify()</code>는 작성자의 "수정 완료" 주장 대신 기준 정책(<code>before</code>)과 변경 후보(<code>after</code>), 요구 값을 직접 대조합니다. 목표 값만 확인하면 배송 기준을 <code>50</code>으로 맞추면서 할인율까지 <code>10</code>으로 바꾼 잘못된 후보도 통과시킬 수 있기 때문에 조건별로 분리해 검사합니다.</p>
+
+<pre><code>def verify(before, after, key, expected):
+    errors = []
+    if set(before) != set(after) or any(
+            type(v) is not int or v &lt; 0 or v &gt; 100 for v in after.values()):
+        errors.append("invalid_policy")
+    if after.get(key) != expected:
+        errors.append(f"{key}: expected {expected}, got {after.get(key)}")
+    if any(after.get(k) != v for k, v in before.items() if k != key):
+        errors.append("unrelated_policy_changed")
+    return errors</code></pre>
+
+<h2 id="ch11-s04">11.4 검토 대기, 승인, 중단과 재개</h2>
+
+<p><code>BUG-101</code>이 아직 담당자의 승인을 기다리는 <code>review</code> 상태일 때 다음 요청이 어떻게 제어되는지 확인해 보겠습니다. 현재 <code>BUG-101</code>이 검토 슬롯 1건을 차지하고 있으므로, 이 상태에서 새 작업을 시작하면 사람이 감당할 수 있는 검토 대기량을 초과하게 됩니다.</p>
+
+<figure class="fig diagram" id="fig-11-1"><div class="svg-wrap"><svg width="100%" height="190" viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+      </marker>
+    </defs>
+    <!-- Step 1 -->
+    <rect x="15" y="65" width="130" height="52" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="80" y="88" font-size="12" font-weight="bold" text-anchor="middle" fill="#1e3a8a">신규 작업 요청</text>
+    <text x="80" y="105" font-size="10.5" text-anchor="middle" fill="#3b82f6">run 명령 호출</text>
+    <line x1="145" y1="91" x2="178" y2="91" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Step 2 -->
+    <rect x="180" y="65" width="150" height="52" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+    <text x="255" y="88" font-size="12" font-weight="bold" text-anchor="middle" fill="#0f172a">검토 대기 수 확인</text>
+    <text x="255" y="105" font-size="10.5" text-anchor="middle" fill="#475569">현재 대기 수 vs 상한 대조</text>
+    <line x1="330" y1="91" x2="365" y2="91" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Diamond -->
+    <polygon points="435,51 505,91 435,131 365,91" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+    <text x="435" y="88" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#854d0e">검토 슬롯</text>
+    <text x="435" y="103" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#854d0e">여유 있음?</text>
+
+    <!-- Branch No (Top) -->
+    <line x1="435" y1="51" x2="435" y2="26" stroke="#dc2626" stroke-width="1.5"/>
+    <line x1="435" y1="26" x2="545" y2="26" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="485" y="20" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#dc2626">아니오 (포화)</text>
+    <rect x="547" y="6" width="195" height="44" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="644" y="25" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#991b1b">신규 작업 보류 (Backpressure)</text>
+    <text x="644" y="41" font-size="10" text-anchor="middle" fill="#b91c1c">기존 후보 검토·승인 후 슬롯 확보</text>
+
+    <!-- Branch Yes (Bottom) -->
+    <line x1="435" y1="131" x2="435" y2="156" stroke="#16a34a" stroke-width="1.5"/>
+    <line x1="435" y1="156" x2="545" y2="156" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow)"/>
+    <text x="485" y="150" font-size="10.5" font-weight="bold" text-anchor="middle" fill="#16a34a">예 (여유)</text>
+    <rect x="547" y="134" width="195" height="46" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="644" y="154" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#166534">작업 시작 허용</text>
+    <text x="644" y="170" font-size="10" text-anchor="middle" fill="#15803d">전용 워크트리 생성 → 후보 작성·검증</text>
+  </svg>
+  </div><figcaption>그림 11-1. 배압에 따른 신규 작업의 시작 조건</figcaption></figure><p>첫 요청이 검토 대기 중일 때 <code>run</code>을 다시 호출하면 검토 대기 상한(1건)이 이미 찼으므로 두 번째 요청의 워크트리는 만들어지지 않고 마지막 사건에 <code>backpressure</code>가 기록됩니다. 각 요청의 최대 3회차는 상태 파일에 누적됩니다. 120초 제한은 <code>run</code>을 호출할 때마다 새로 적용되며 다음 회차에 진입할 수 있는지를 확인합니다. 실제 모델 호출에도 남은 시간과 90초 중 짧은 제한을 적용하지만, 전체 실행 시간을 강제로 120초에 맞추는 기능은 아닙니다.</p>
+
+<p>담당자는 <code>BUG-101</code>의 실제 diff를 읽고 적절하다고 판단한 경우에만 <code>approve</code> 명령을 실행합니다. 이때 프로그램은 현재 정책 내용, 검사 결과, 변경분이 검토 대기 시의 기록과 일치하는지 대조하며, 작업 공간에 예상 밖의 변경이 있으면 수용을 거부합니다. 승인이 완료되어 검토 슬롯이 비워지면 다음 <code>run</code>에서 <code>BUG-102</code>가 실행됩니다.</p>
+
+<pre><code>python pr_loop.py pr-lab run
+git -C pr-lab/BUG-101 diff -- policy.json
+python pr_loop.py pr-lab approve --issue BUG-101
+python pr_loop.py pr-lab run</code></pre>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
+  <caption>표 11-2. 검토 대기와 승인에 따른 실제 실행 결과</caption><thead>
+    <tr>
+      <th scope="col">실행 명령 순서</th>
+      <th scope="col">BUG-101 상태</th>
+      <th scope="col">BUG-102 상태</th>
+      <th scope="col">제어기 동작 요약</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1. 첫 번째 <code>run</code></td>
+      <td><code>review</code> · 2회</td>
+      <td><code>queued</code> · 0회</td>
+      <td>1회차 실패 후 2회차 수정·검증 통과, 검토 대기 진입</td>
+    </tr>
+    <tr>
+      <td>2. 두 번째 <code>run</code></td>
+      <td><code>review</code> · 2회</td>
+      <td><code>queued</code> · 0회</td>
+      <td>검토 슬롯 포화로 <code>backpressure</code> 기록 후 진입 보류</td>
+    </tr>
+    <tr>
+      <td>3. 첫 후보 <code>approve</code></td>
+      <td><code>accepted</code> · 2회</td>
+      <td><code>queued</code> · 0회</td>
+      <td>diff 재대조 후 수용 완료, 검토 슬롯 1건 해제</td>
+    </tr>
+    <tr>
+      <td>4. 세 번째 <code>run</code></td>
+      <td><code>accepted</code> · 2회</td>
+      <td><code>review</code> · 2회</td>
+      <td>빈 슬롯에 <code>BUG-102</code> 워크트리 생성 및 후보 검증 완료</td>
+    </tr>
+  </tbody>
+</table>
+
+</div><h3>긴급 일시 중단(STOP 파일)과 작업 공간 대조</h3>
+<p>실행을 잠시 중단하려면 실습 디렉터리에 <code>STOP</code>이라는 이름의 빈 파일을 만듭니다. 프로그램은 다음 <code>run</code> 호출 시 검토 대기량을 확인하기 전에 <code>STOP</code> 파일을 먼저 확인하고, 다음 회차 진입 직전에도 다시 확인합니다. 단, 이미 실행 중인 모델 호출을 즉시 끊거나 외부 효과를 취소하는 기능은 아니므로 파일을 제거한 뒤 <code>status</code>로 남은 회차와 상태를 확인해 이어가야 합니다.</p>
+
+<pre><code>python -c "from pathlib import Path; Path('pr-lab/STOP').touch()"
+python pr_loop.py pr-lab run
+python -c "from pathlib import Path; Path('pr-lab/STOP').unlink()"
+python pr_loop.py pr-lab status</code></pre>
+
+<p>상태는 <code>state.json</code>에 원자적 파일 교체로 기록합니다. 신규 실행은 <code>queued</code> 상태만 선택하므로 이미 수용된 작업을 다시 선택하지 않습니다. 파일 교체만으로 저장 장치 장애에 대한 내구성이나 외부 시스템의 중복 실행 방지까지 보장하지는 않습니다. 동시 실행 방지용 로컬 잠금 파일도 함께 사용하며, 프로세스 강제 종료로 잠금 파일이 남았다면 실행 중인 프로세스가 없는지 확인하고 상태 파일과 워크트리를 대조한 뒤 운영자가 복구합니다.</p>
+
+<p>세 번째 <code>run</code>까지 마친 뒤 아래 명령으로 원본 저장소와 두 워크트리를 대조하면, 원본 <code>status</code>는 비어 있고 각 diff에는 승인된 필드 하나의 변경만 남아 있음을 확인할 수 있습니다.</p>
+
+<pre><code>git -C pr-lab/repo worktree list
+git -C pr-lab/repo status --short
+git -C pr-lab/BUG-101 diff -- policy.json
+git -C pr-lab/BUG-102 diff -- policy.json</code></pre>
+
+<h2 id="ch11-s05">11.5 실제 환경에 연결하기</h2>
+
+<p>로컬 실습에서 검증한 제어 책임을 실제 에이전트 제품 기능에 연결할 때는, 제품이 기본 제공하는 기능과 팀이 코드로 통제해야 할 영역을 명확히 나누어야 합니다.</p>
+
+<div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
+  <caption>표 11-3. 제품 기능과 업무 제어 책임</caption><thead>
+    <tr>
+      <th scope="col">제품 기능</th>
+      <th scope="col">업무에서 담당하는 책임</th>
+      <th scope="col">도입 시 확인할 조건</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>예약 실행</td>
+      <td>일정이나 사건을 받아 신규 작업을 발견</td>
+      <td>중복 실행 방지 · 실행 환경 격리</td>
+    </tr>
+    <tr>
+      <td>워크트리</td>
+      <td>별도 체크아웃에서 변경 후보 생성</td>
+      <td>공통 코드 통합 시 병합 충돌 검증</td>
+    </tr>
+    <tr>
+      <td>스킬 (Skill)</td>
+      <td>반복 업무 지시와 실행 자료 패키지 제공</td>
+      <td>지시 버전 관리 · 적용 범위 제한</td>
+    </tr>
+    <tr>
+      <td>MCP · 커넥터</td>
+      <td>외부 이슈 조회와 승인된 행동 연결</td>
+      <td>읽기 전용 조회와 쓰기 권한 분리</td>
+    </tr>
+    <tr>
+      <td>하위 에이전트</td>
+      <td>탐색 · 수행 · 검토의 역할 분리</td>
+      <td>반환 근거 검증 · 최종 승인 책임</td>
+    </tr>
+    <tr>
+      <td>지속 상태</td>
+      <td>이전 실행 기록과 미처리 작업 저장</td>
+      <td>기준 커밋 버전 · 안전 재개 조건</td>
+    </tr>
+  </tbody>
+</table>
+
+</div><h3>스킬과 실행 권한 분리 및 읽기 전용 트리아지</h3>
+<p>스킬은 반복 업무의 절차와 참조 자료를 패키지로 묶는 훌륭한 수단이지만, 스킬 문서에 "자동 병합하지 마라"고 적어두는 것만으로 쓰기 권한이 차단되지는 않습니다.[<a href="../appendix/references.html#ref-24">24</a>, <a href="../appendix/references.html#ref-27">27</a>] 데이터 조회 권한과 변경 권한은 반드시 실행 환경(하네스)에서 별도로 제어해야 합니다.</p>
+
+<pre><code># 스킬 정의 예시: policy-issue-triage
+---
+name: policy-issue-triage
+description: 정책 변경 요청을 분류하고 검토 후보를 준비한다.
+---
+1. 요청 번호와 현재 정책 버전을 비교한다.
+2. 승인된 변경 필드와 목표 값을 확인한다.
+3. 작업 중인 후보와 검토 대기 수를 확인한다.
+4. 허용 범위의 변경만 검사하고 diff를 반환한다.
+5. 합격 후보는 사람 검토 대상으로 남긴다. 외부 저장소에 push하거나 자동 병합하지 않는다.</code></pre>
+
+<p>정기적으로 신규 이슈를 탐색할 때도 조회 단계와 수정 단계를 분리합니다. 예를 들어 Claude Code 세션 예약(<code>/loop</code>)이나 Codex 예약 작업으로 1시간마다 저장소를 점검하더라도, 조회 단계에서는 읽기 전용 권한만 부여해 우선순위와 요약만 생성합니다.[<a href="../appendix/references.html#ref-16">16</a>, <a href="../appendix/references.html#ref-20">20</a>] 이후 상태 기록에 등록된 이슈 중 <strong>변경 권한과 목표가 정의되고 검토 슬롯에 여유가 있는 건만</strong> 작성 루프로 넘깁니다.</p>
+
+<pre><code># 읽기 전용 트리아지 예약 프롬프트 예시 (Claude Code /loop)
+/loop 1h 연결된 저장소의 신규 이슈와 CI 실패 상태를 읽기 전용으로 확인한다. 이미 처리한 이슈는 제외하고 긴급도, 재현 가능성, 추가로 필요한 정보와 담당자 검토가 필요한 항목을 요약한다. 저장소를 수정하거나 이슈를 닫지 않는다.</code></pre>
+
+<h3>실제 모델(Codex CLI) 연결과 실무 확장</h3>
+<p>모의 작성기를 실제 에이전트로 교체할 때도 기존의 값 검증과 승인 정책은 그대로 둔 채 후보 생성 기능만 바꿉니다. <code>pr_loop.py</code>의 <code>--mode codex</code> 옵션은 <code>codex exec</code>를 읽기 전용 샌드박스 설정으로 호출해 구조화된 JSON 후보만 받아오도록 요청합니다. 반환 형식은 프로그램이 별도로 검사합니다.[<a href="../appendix/references.html#ref-26">26</a>] 만약 로컬 상태 디렉터리 쓰기 권한 오류나 네트워크 장애 등 공급자 호출 실패가 발생하면 <code>provider_blocked</code> 사건과 <code>blocked</code> 상태를 기록하고 추가 호출을 즉시 중단합니다.</p>
+
+<pre><code>codex --version
+codex exec --help
+python pr_loop.py pr-lab-agent init
+python pr_loop.py pr-lab-agent run --mode codex</code></pre>
+
+<p>실제 이슈 트래커와 운영 환경까지 넓힐 때는 아래 3단계를 순서대로 밟아 나갑니다.</p>
+<ol>
+  <li><strong>1단계 (모델 연결):</strong> 모의 작성기 대신 실제 모델을 연결하되, 동일한 JSON 출력 형식 검사와 사람의 수용 조건을 유지한 채 정상 응답·오류 응답·범위 초과 요청을 시험합니다.</li>
+  <li><strong>2단계 (조회 및 상태 연동):</strong> 실제 이슈 트래커 조회(읽기 전용)와 지속 상태 기록을 연결하고, 중복 요청 차단과 <code>STOP</code> 중단 기능을 검증합니다.</li>
+  <li><strong>3단계 (원격 변경 및 통합):</strong> 원격 PR 생성이 필요한 업무에서 최소 권한, 최신 기준 대조, 통합 시험, 병합 승인 및 외부 효과 복구 절차를 검증합니다.</li>
+</ol>
+
+<pre><code># 실무 요청 단위 명세 템플릿 예시 (BUG-101)
+역할: 정책 설정 변경 담당자
+목표: 무료 배송 기준을 100에서 50으로 변경
+자료: 현재 기준 커밋의 policy.json, 요청 BUG-101
+범위: 해당 요청의 작업 공간, policy.json 한 필드
+보존: 할인율 5, 기존 자료 구조 및 원본 저장소
+검사: 요구 값, 자료 형식, 다른 필드의 불변 여부
+반환: 후보 변경분, 검사 결과 및 남은 문제
+한도: 최대 3회, 120초 진입 제한
+수용: 독립 검사 합격 후 사람의 검토 대기</code></pre>
+
+<h2 id="ch11-summary">핵심 정리와 점검 질문</h2><p>이 실습은 두 변경 요청의 작업 공간을 분리하고, 자동 검사에 합격한 후보만 검토 대기로 보내며, 한 개의 검토 슬롯에 맞춰 신규 작업의 시작을 제한하는 구조를 확인합니다. 실제 모델 연결과 원격 병합은 별도 시험이 필요합니다.</p><ul>
+    <li>후보가 자동 검사에 합격한 상태(<code>review</code>)와 담당자가 diff를 확인해 수용한 상태(<code>accepted</code>)를 구분합니까?</li>
+    <li>검토 대기 슬롯이 가득 찼을 때 신규 작업의 시작을 막아(<code>backpressure</code>) 후보가 쌓이는 것을 방지합니까?</li>
+    <li>검토했던 후보가 실제 수용 시점에도 변경되지 않고 그대로인지 재대조합니까?</li>
+  </ul>
 </section><script>(()=>{
 function metrics(c){const r=document.createRange();r.selectNodeContents(c);let rs=[...r.getClientRects()].filter(x=>x.width>0&&x.height>0);return {lines:new Set(rs.map(x=>Math.round(x.top/3))).size,overflow:c.scrollWidth>c.clientWidth+1};}
 function measure(c){const old=c.style.whiteSpace;c.style.whiteSpace='nowrap';const probe=document.createElement('span');probe.style.cssText='position:absolute;visibility:hidden;white-space:nowrap;width:max-content';probe.innerHTML=c.innerHTML;c.append(probe);const s=getComputedStyle(c),w=probe.getBoundingClientRect().width+parseFloat(s.paddingLeft)+parseFloat(s.paddingRight)+2;probe.remove();c.style.whiteSpace=old;return Math.ceil(w);}

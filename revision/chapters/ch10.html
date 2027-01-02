@@ -1,16 +1,16 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>루프 엔지니어링 — 저자 검토용</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header><h1>루프 엔지니어링</h1><p>Loop Engineering</p><p>AI 에이전트의 반복 실행과 통제·검증 실무 가이드</p><p>저자 검토용</p></header><nav><strong>목차</strong><ul><li><a href="../chapters/author.html">저자 소개 — 인정우</a></li><li><a href="../chapters/prologue.html">시작하며 — 에이전트는 왜 일을 끝내지 못하는가</a></li><li><strong>Part 1. 이해</strong><ul><li><a href="../chapters/ch01.html">1장. 루프 엔지니어링이란 무엇인가</a></li><li><a href="../chapters/ch02.html">2장. 루프의 개념과 실행 체계</a></li><li><a href="../chapters/ch03.html">3장. 하네스 엔지니어링과 루프 엔지니어링 비교</a></li><li><a href="../chapters/ch04.html">4장. 실행 루프의 유형과 설계 패턴</a></li></ul></li><li><strong>Part 2. 설계</strong><ul><li><a href="../chapters/ch05.html">5장. 목표와 완료 조건의 설계</a></li><li><a href="../chapters/ch06.html">6장. 작업 상태와 실행의 연속성</a></li><li><a href="../chapters/ch07.html">7장. 검증과 피드백 루프의 설계</a></li><li><a href="../chapters/ch08.html">8장. 실패 분석과 복구 전략</a></li><li><a href="../chapters/ch09.html">9장. 반복의 제어와 종료</a></li></ul></li><li><strong>Part 3. 구현</strong><ul><li><a href="../chapters/ch10.html">10장. 루프 엔지니어링 구현과 실습</a></li><li><a href="../chapters/ch11.html">11장. 실행 루프의 평가와 최적화</a></li><li><a href="../chapters/ch12.html">12장. 루프 엔지니어링 실무 프로젝트</a></li><li><a href="../chapters/ch13.html">13장. 루프 시스템의 운영과 지속적 개선</a></li></ul></li><li><a href="../chapters/epilogue.html">마치며 — 목표를 달성하는 에이전트</a></li><li><a href="../appendix/appendix.html">부록. 실습 코드와 설계 템플릿</a></li><li><a href="../appendix/references.html">참고 문헌 및 기술 자료</a></li></ul></nav><p><a href="../index.html">전체 목차</a></p><section id="ch10"><h1>10장. 루프 엔지니어링 구현과 실습</h1>
-<p>구매 검토서 총액이 어긋나거나, 제출 검사를 고치려다 멀쩡하던 임시 저장이 막히는 일은 현장에서 흔합니다. <strong>하지만 에이전트 루프는 프롬프트를 다듬는다고 완성되지 않습니다. 실패를 걸러 내는 검증 함수, 다음 전이를 결정하는 제어 함수, 그리고 중단과 재개를 지탱하는 상태 저장이 코드로 분리되어야 비로소 시스템이 됩니다.</strong></p>
-<p>실제 언어 모델을 붙인 상태로 루프를 실험하면 무엇이 문제인지 흐려집니다. 모델이 우연히 한 번 고쳤는지, 제어기가 오판정을 막았는지, 체크포인트가 깨진 채 재개됐는지 분리하기 어렵기 때문입니다. 이 장은 <strong>제어 루프의 코어 구현(<code>loop_demo.py</code>)</strong>과 <strong>테스트 게이트 기반의 회귀 보존(<code>form_regression.py</code>)</strong>을 통해 <strong>검증 피드백의 전달, 정체·한도·실패의 분기, 원자적 체크포인트 복구, 기존 기능 회귀 차단</strong>을 코드 수준에서 차례로 증명합니다. 이어서 이 통제 요소들이 실제 에이전트 제품(Claude Code, Codex 등)의 어떤 기능과 한계에 대응되는지 연결합니다.</p>
-<p>장의 흐름은 다음과 같습니다. 먼저 10.1절에서 모의 실습이 필요한 이유와 실행 환경을 세우고, 10.2~10.4절에서 최소 루프·검증 피드백·체크포인트 복구라는 세 층의 제어 구조를 쌓아 올립니다. 10.5절에서 실행 결과를 정량 검증한 뒤, 10.6절에서 코드 수정과 회귀 보존으로 범위를 넓히고, 10.7절에서 실제 제품 환경으로의 이식 경계를 정리합니다.</p>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>루프 엔지니어링 — 저자 검토용</title><link rel="stylesheet" href="../../assets/style.css"></head><body><header><h1>루프 엔지니어링</h1><p>Loop Engineering</p><p>AI 에이전트의 반복 실행과 통제·검증 실무 가이드</p><p>저자 검토용</p></header><nav><strong>목차</strong><ul><li><a href="../chapters/author.html">저자 소개 — 인정우</a></li><li><a href="../chapters/prologue.html">시작하며 — 에이전트는 왜 일을 끝내지 못하는가</a></li><li><strong>Part 1. 이해</strong><ul><li><a href="../chapters/ch01.html">1장. 루프 엔지니어링이란 무엇인가</a></li><li><a href="../chapters/ch02.html">2장. 루프의 개념과 실행 체계</a></li><li><a href="../chapters/ch03.html">3장. 하네스 엔지니어링과 루프 엔지니어링 비교</a></li><li><a href="../chapters/ch04.html">4장. 실행 루프의 유형과 설계 패턴</a></li></ul></li><li><strong>Part 2. 설계</strong><ul><li><a href="../chapters/ch05.html">5장. 목표와 완료 조건의 설계</a></li><li><a href="../chapters/ch06.html">6장. 작업 상태와 실행의 연속성</a></li><li><a href="../chapters/ch07.html">7장. 검증과 피드백 루프의 설계</a></li><li><a href="../chapters/ch08.html">8장. 실패 분석과 복구 전략</a></li><li><a href="../chapters/ch09.html">9장. 반복의 제어와 종료</a></li></ul></li><li><strong>Part 3. 구현</strong><ul><li><a href="../chapters/ch10.html">10장. 루프 엔지니어링 구현과 실습</a></li><li><a href="../chapters/ch11.html">11장. 실무 프로젝트: 변경 요청을 검토 가능한 후보로 만들기</a></li><li><a href="../chapters/ch12.html">12장. 효과 측정과 확대: 나아졌는지 확인하고 넓히기</a></li></ul></li><li><a href="../chapters/epilogue.html">마치며 — 목표를 달성하는 에이전트</a></li><li><a href="../appendix/appendix.html">부록. 실습 코드와 설계 템플릿</a></li><li><a href="../appendix/references.html">참고 문헌 및 기술 자료</a></li></ul></nav><p><a href="../index.html">전체 목차</a></p><section id="ch10"><h1>10장. 루프 엔지니어링 구현과 실습</h1>
+<p>구매 검토서 총액이 어긋나거나, 제출 검사를 고치려다 멀쩡하던 임시 저장이 막히는 일은 현장에서 흔합니다. <strong>하지만 에이전트 루프는 프롬프트를 다듬는다고 완성되지 않습니다. 실패를 걸러 내는 검증 함수, 다음 실행 단계를 결정하는 제어 함수, 그리고 중단과 재개를 지탱하는 상태 저장이 코드로 분리되어야 비로소 시스템이 됩니다.</strong></p>
+<p>실제 언어 모델을 붙인 상태로 루프를 실험하면 무엇이 문제인지 흐려집니다. 모델이 우연히 한 번 고쳤는지, 제어기가 오판정을 막았는지, 체크포인트가 깨진 채 재개됐는지 분리하기 어렵기 때문입니다. 이 장은 <strong>제어 루프의 코어 구현(<code>loop_demo.py</code>)</strong>과 <strong>테스트 게이트 기반의 기존 기능 보존(<code>form_regression.py</code>)</strong>을 통해 <strong>검증 피드백의 전달, 정체·한도·실패의 분기, 원자적 파일 교체와 체크포인트 재개, 기존 기능 훼손 방지</strong>을 코드 수준에서 차례로 증명합니다. 이어서 이 통제 요소들이 실제 에이전트 제품(Claude Code, Codex 등)의 어떤 기능과 한계에 대응되는지 연결합니다.</p>
+<p>장의 흐름은 다음과 같습니다. 먼저 10.1절에서 모의 실습이 필요한 이유와 실행 환경을 세우고, 10.2~10.4절에서 최소 루프·검증 피드백·체크포인트 복구라는 세 층의 제어 구조를 쌓아 올립니다. 10.5절에서 실행 결과를 정량 검증한 뒤, 10.6절에서 코드 수정과 기존 기능 보존으로 범위를 넓히고, 10.7절에서 실제 제품 환경으로의 이식 경계를 정리합니다.</p>
 
 <h2 id="ch10-s01">10.1 실습 목표, 제어 구조 및 실행 환경</h2>
-<p>이 장의 핵심 주장은 세 가지입니다. 첫째, 생성 함수(언어 모델이나 모의기)는 언제든 틀릴 수 있으므로 수용 여부는 독립된 검증 함수와 제어 함수가 결정해야 합니다. 둘째, 반복 횟수가 아니라 상태 전이의 정당성과 체크포인트 무결성이 완결성을 만듭니다. 셋째, 신규 요구 충족은 절반일 뿐이며 기존 기능의 회귀 보존과 재개 안전성까지 검증해야 구현이 끝납니다.</p>
+<p>이 장의 핵심 주장은 세 가지입니다. 첫째, 생성 함수(언어 모델이나 모의기)는 언제든 틀릴 수 있으므로 수용 여부는 독립된 검증 함수와 제어 함수가 결정해야 합니다. 둘째, 반복 횟수가 아니라 올바른 상태 판정과 저장 기록의 일관성이 중요합니다. 셋째, 신규 요구 충족은 절반일 뿐이며 기존 기능의 기존 기능 보존과 재개 안전성까지 검증해야 구현이 끝납니다.</p>
 <p>이 장에서 생성기를 모의(Mock) 함수로 두는 이유는 API 키를 아끼기 위해서가 아닙니다. <strong>확률적 출력을 걷어 내야만 오판정·정체·재개 버그를 결정적으로 재현하고 검증·제어 코드의 결함을 테스트할 수 있기 때문</strong>입니다. 실습에는 외부 패키지와 API 인증 키가 필요 없는 Python 3 표준 환경(Linux, Python 3.12.16 확인)만 사용합니다. <code>examples</code> 디렉터리의 네 파일은 장의 논리 순서에 따라 각기 다른 역할을 맡습니다.</p>
 <ul>
 <li><code>loop_demo.py</code>: 구매 검토서 최소 실행 루프 및 체크포인트 제어 (10.2~10.4절, 코어 예제)</li>
 <li><code>test_loop_demo.py</code>: 제어 정책·체크포인트 검증 단위 테스트 (10.5절)</li>
-<li><code>evaluate.py</code>: 작성 전략 비교 스크립트 (10.5절 참고)</li>
-<li><code>form_regression.py</code>: 테스트 스위트 기반 회귀 보존 게이트 실습 (10.6절, 보조 예제)</li>
+<li><code>evaluate.py</code>: 작성 전략 비교 스크립트 (12.1절 비교 평가)</li>
+<li><code>form_regression.py</code>: 테스트 스위트 기반 기존 기능 보존 게이트 실습 (10.6절, 보조 예제)</li>
 </ul>
 <p>5장에서 설정한 가상 구매 검토 사례를 사용합니다. 견적은 모니터 12만 원, 키보드 8만 원, 도킹 스테이션 5만 원이며, 예산은 30만 원이고 총액이 20만 원 이상이면 추가 승인이 필요합니다. 프로그램은 보고서와 실행 기록을 JSON(JavaScript Object Notation) 형식의 체크포인트에 저장합니다. <code>examples</code> 디렉터리에서 이전에 사용하지 않은 파일 이름을 지정하여 다음 명령을 실행합니다.</p>
 <div class="book-example" id="example-10-1">
@@ -32,7 +32,7 @@
 </tbody></table>
 </div>
 <p>출력은 두 번째 회차에서 정상 완료되었음을 보여 줍니다. 체크포인트 파일을 열어 <code>report</code>, <code>feedback</code>, <code>events</code>를 확인하면 최종 검토서와 회차별 판정 기록을 비교할 수 있습니다. 고정 원자료와 확정된 처리 규칙으로 정확한 보고서를 작성하는 실제 업무는 일반 프로그램으로 충분하며, 에이전트 적용의 타당성은 해당 업무 조건에서 별도로 평가합니다. 시험마다 별도의 체크포인트 경로를 사용하고, 기존 파일을 새 실행에서 덮어쓰는 요청은 거부하며 재개 옵션을 사용할 때만 이어서 실행합니다.</p>
-<p>모의 작성 함수는 입력의 의미를 새롭게 해석하는 모델이 아니라 지정된 전략에 따라 값을 반환하므로, 같은 시험 입력에서 작성 결과의 변동을 통제하고 검사와 상태 전환의 정확성을 확인할 수 있습니다. 실제 에이전트 제품(Claude Code, Codex 등)과 연결할 때 달라지는 범위는 표 10-2와 같습니다. 모의 실습은 제어 정확성을, 제품 시험은 실제 산출물 품질과 권한 통제를 확인합니다.</p>
+<p>모의 작성 함수는 입력의 의미를 새롭게 해석하는 모델이 아니라 지정된 전략에 따라 값을 반환하므로, 같은 시험 입력에서 작성 결과의 변동을 통제하고 검사와 상태 판정의 정확성을 확인할 수 있습니다. 실제 에이전트 제품(Claude Code, Codex 등)과 연결할 때 달라지는 범위는 표 10-2와 같습니다. 모의 실습은 제어 정확성을, 제품 시험은 실제 산출물 품질과 권한 통제를 확인합니다.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
 <caption>표 10-2. 모의 실행과 실제 제품의 비교</caption><thead><tr><th scope="col">설계 항목</th><th scope="col">Python 모의 실습</th><th scope="col">실제 제품 시험</th></tr></thead><tbody>
 <tr><td>생성 주체</td><td>정해진 작성 함수</td><td>선택한 모델과 에이전트</td></tr>
@@ -44,16 +44,11 @@
 <h2 id="ch10-s02">10.2 최소 실행 루프 구현</h2>
 <p><strong>핵심 명제: 검증 없는 자기평가는 합격이 아니다.</strong></p>
 <p>10.1절에서 실행 환경을 갖추었으니, 이제 가장 얇은 제어 루프를 세웁니다. 구매 검토서 실습의 목표는 정확한 검토서를 반환하는 일입니다. 작성 함수가 스스로 합격을 선언하면 오답이 그대로 수용될 수 있으므로, 검증 함수는 기준 견적과 구매 조건을 독립적으로 읽고 제어 함수(<code>loop_demo.py</code>의 <code>run</code> 함수)가 다음 실행 여부를 결정합니다.</p>
-<p>첫 회차에 총액 24만 원과 승인 불필요라는 오답이 나오면 검증 함수가 <code>total</code>과 <code>decision</code>을 오류 목록(<code>feedback</code>)에 기록합니다. 아래는 피드백 키에 따라 해당 오류의 수정 핸들러를 호출하는 모의 작성기 구조입니다. 여기서 <strong>모의 작성기가 검증 결과를 받아 분기하는 것은 실제 LLM의 추론을 흉내 내는 것이 아니라, 제어기가 전달한 피드백을 다음 회차에 주입하는 인터페이스(계약)를 검증하기 위한 것</strong>입니다.</p>
-<pre><code class="language-python">REPAIR_HANDLERS = {
-    "total": lambda report: report.__setitem__("total", sum(SOURCE.values())),
-    "decision": lambda report: report.__setitem__("decision", expected_decision()),
-}
-
-if mode == "repair":
-    for err_key in feedback:
-        if err_key in REPAIR_HANDLERS:
-            REPAIR_HANDLERS[err_key](report)
+<p>첫 회차에 총액 24만 원과 승인 불필요라는 오답이 나오면 검증 함수가 <code>total</code>과 <code>decision</code>을 오류 목록(<code>feedback</code>)에 기록합니다. 아래는 실제 모의 작성 함수가 피드백에 따라 총액과 승인 판정을 각각 수정하는 부분입니다. 여기서 <strong>모의 작성기가 검증 결과를 받아 분기하는 것은 실제 대규모 언어 모델(LLM)의 추론을 흉내 내는 것이 아니라, 제어기가 전달한 피드백을 다음 회차에 주입하는 인터페이스(계약)를 검증하기 위한 것</strong>입니다.</p>
+<pre><code class="language-python">if mode == "repair" and "total" in feedback:
+    report["total"] = sum(SOURCE.values())
+if mode == "repair" and "decision" in feedback:
+    report["decision"] = expected_decision()
 return report
 </code></pre>
 <p>제어 프로그램의 핵심 처리 부분은 다음과 같습니다. <code>state</code>는 현재 상태를 담은 사전 자료 구조이며, 그 안의 <code>report</code>는 보고서, <code>feedback</code>은 오류 목록, <code>round</code>는 회차 번호입니다. <code>prior_errors</code>는 이전 검증 오류 목록, <code>previous</code>는 이전 보고서이며 <code>errors</code>에는 이번 검증의 오류 목록을 저장합니다.</p>
@@ -88,19 +83,19 @@ state.update(report=report, feedback=errors)
 <p><strong>핵심 명제: 합계가 맞아도 세부 항목과 정책 판정은 별도로 검증해야 한다.</strong></p>
 <p>10.2절에서 루프의 골격을 세웠다면, 이제 그 루프가 어떤 기준으로 오답을 걸러 내고 다음 회차에 넘기는지 구체화합니다. <code>verify</code> 함수는 먼저 보고서가 사전 자료 구조인지, <code>items</code>가 목록인지, 각 항목이 문자열 <code>id</code>와 <code>amount</code>를 갖고 있는지, <code>total</code>과 <code>decision</code>이 있는지 확인합니다. 필수 구조가 맞지 않으면 <code>format</code>만 반환합니다. 이후 품목 목록(<code>items</code>), 개별 견적 금액(<code>amounts</code>), 총액(<code>total</code>), 예산·승인 기준 판정(<code>decision</code>)을 원자료와 독립적으로 대조합니다.</p>
 <p>첫 회차의 피드백은 <code>["total", "decision"]</code>입니다. 세 품목의 견적 금액이 12, 7, 6만 원으로 잘못 기록되면 총액 25만 원과 승인 필요 판정이 맞더라도 <code>amounts</code> 오류가 발생합니다. 반대로 모든 금액이 맞지만 승인 불필요라고 표시하면 <code>decision</code> 오류가 반환됩니다. 도킹 스테이션을 누락하고 총액을 20만 원으로 기록하면 <code>items</code>와 <code>total</code> 오류가 발생합니다.</p>
-<p><strong>왜 검증 범위가 수정 핸들러 범위보다 넓은가?</strong> 실무에서 검증기는 모든 알려진 결함을 탐지해야 하지만, 자동 수정기는 안전하게 복구 가능한 오류만 처리해야 하기 때문입니다. <code>loop_demo.py</code>의 <code>REPAIR_HANDLERS</code>가 <code>total</code>과 <code>decision</code>만 다루는 것도 의도된 경계입니다. 만약 <code>items</code> 누락이나 <code>amounts</code> 불일치가 발생하면 자동 수정 핸들러가 없으므로 후보가 변하지 않고 <code>stalled</code>로 멈춰 사람에게 넘겨집니다. 이것이 "자동화할 수 없는 오류는 조용히 덮지 않고 정체로 드러낸다"는 설계 원칙입니다.</p>
+<p>검증 범위가 자동 수정 범위보다 넓은 이유는, 검증기는 알려진 오류를 발견해야 하지만 작성 함수는 안전하게 수정할 수 있는 오류만 처리해야 하기 때문입니다. 현재 <code>write_report</code>는 <code>total</code>과 <code>decision</code>만 수정합니다. 품목 누락이나 금액 오류가 남고 직전 후보와 오류 목록이 모두 같으면 <code>stalled</code>로 반환합니다. 그 전에 한도가 소진되면 <code>budget_exhausted</code>로 반환합니다. 프로그램은 상태와 오류를 저장하며, 실제 담당자에게 인계하는 기능은 별도로 구현해야 합니다.</p>
 <p>검사 기능을 확장할 때는 기존 합격 예와 새 오류 예를 함께 시험하고, 외부 모델 출력에는 형식 검사와 업무 검사를 거치며 호출 자체의 실행 오류는 별도 상태로 관리해야 합니다. 검토서 합격이 실제 구매 승인을 의미하지 않는다는 점도 함께 구분합니다.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="표 내용"><table class="book-table-grid">
 <caption>표 10-4. 구매 검토서의 오류 검출 범위</caption><thead><tr><th scope="col">오류 유형</th><th scope="col">확인 항목</th><th scope="col">자동 수정 가능 여부</th><th scope="col">합계 검사만의 한계</th></tr></thead><tbody>
-<tr><td>항목 누락</td><td>원자료와 후보의 정렬된 식별자 목록</td><td>불가 (정체·에스컬레이션)</td><td>값의 상쇄 가능</td></tr>
-<tr><td>항목 중복</td><td>식별자 개별 발생 횟수</td><td>불가 (정체·에스컬레이션)</td><td>합계만으로 구별 불가</td></tr>
-<tr><td>품목별 견적 금액 오류</td><td>항목별 원자료 대조</td><td>불가 (정체·에스컬레이션)</td><td>합계가 같을 수 있음</td></tr>
+<tr><td>항목 누락</td><td>원자료와 후보의 정렬된 식별자 목록</td><td>불가 (정체 또는 한도 도달)</td><td>값의 상쇄 가능</td></tr>
+<tr><td>항목 중복</td><td>식별자 개별 발생 횟수</td><td>불가 (정체 또는 한도 도달)</td><td>합계만으로 구별 불가</td></tr>
+<tr><td>품목별 견적 금액 오류</td><td>항목별 원자료 대조</td><td>불가 (정체 또는 한도 도달)</td><td>합계가 같을 수 있음</td></tr>
 <tr><td>총액 오류</td><td>견적 금액을 독립 합산하여 기재 총액과 대조</td><td>가능 (<code>total</code> 핸들러)</td><td>개별 금액의 정확성은 보장하지 않음</td></tr>
 <tr><td>승인 판정 오류</td><td>예산 및 추가 승인 기준과 대조</td><td>가능 (<code>decision</code> 핸들러)</td><td>총액이 맞아도 승인 판정은 틀릴 수 있음</td></tr>
 </tbody></table></div>
 
 <h2 id="ch10-s04">10.4 체크포인트 복구, 재개 및 실행 한도 적용</h2>
-<p><strong>핵심 명제: 재개는 파일 존재가 아니라 조건·무결성 증명의 문제다.</strong></p>
+<p><strong>핵심 명제: 재개는 파일 존재가 아니라 재개 조건과 기록의 일관성을 확인하는 일이다.</strong></p>
 <p>검증과 피드백 루프가 완성되었더라도, 중간에 멈춘 실행을 안전하게 이어 받지 못하면 긴 작업은 다시 원점으로 돌아갑니다. 상태 파일을 직접 덮어쓰는 중 프로그램이 멈추면 이전 상태와 새 상태를 모두 잃을 수 있습니다. 제어 프로그램은 새 상태와 기록을 임시 파일에 먼저 쓴 뒤 Python의 <code>os.replace</code>로 원자적으로 교체합니다.[<a href="../appendix/references.html#ref-10">10</a>] 이 방식은 단일 실행 프로세스의 파일 교체 위험을 줄이지만, 저장 장치 장애 내구성과 동시 갱신은 별도 설계가 필요합니다. 실행 추적(Execution Tracing)은 체크포인트의 <code>events</code>에서 실행 식별자(<code>run_id</code>), 회차(<code>round</code>), 상태(<code>status</code>), 오류 목록(<code>feedback</code>)을 연결해 중단 직전의 진행 지점을 확인하는 근거가 됩니다.</p>
 <p>이 실습의 프로세스 종료 코드는 <code>0</code>(정상 완료), <code>1</code>(정체·한도 도달·실패), <code>2</code>(의도된 일시 중단)로 구분됩니다. <code>--checkpoint</code>는 저장 경로, <code>--pause-after</code>는 중단 회차, <code>--resume</code>은 재개 옵션입니다. 첫 회차 후 중단하고 재개하는 명령은 다음과 같습니다.</p>
 <pre><code class="language-sh">python loop_demo.py --checkpoint resume.json --pause-after 1
@@ -153,15 +148,15 @@ python loop_demo.py --checkpoint fail.json --mode error
 <p>다음 명령으로 단위 테스트를 실행합니다.</p>
 <pre><code class="language-sh">python -m unittest -v
 </code></pre>
-<p><code>test_loop_demo.py</code>에 포함된 구매 검토 모의 프로그램의 단위 테스트는 18건입니다. 정상 완료, 정체, 한도, 일시 중단과 재개, 오류 발생, 중복 품목 및 견적 오류, 승인 판정 오류, 원자료 보존, 형식 오류와 완료 후 재개 제한을 확인합니다. 참고로 <code>examples</code> 디렉터리에서 위 명령을 실행하면 12장의 Git 작업 실습 시험 5건이 통합 실행되어 총 23건이 출력됩니다. 이 결과는 모델의 수정 성능이 아니라 제어 규칙의 정확성에 대한 근거입니다.</p>
+<p><code>test_loop_demo.py</code>에 포함된 구매 검토 모의 프로그램의 단위 테스트는 18건입니다. 정상 완료, 정체, 한도, 일시 중단과 재개, 오류 발생, 중복 품목 및 견적 오류, 승인 판정 오류, 원자료 보존, 형식 오류와 완료 후 재개 제한을 확인합니다. 참고로 <code>examples</code> 디렉터리에서 위 명령을 실행하면 11장의 Git 작업 실습 시험 5건이 통합 실행되어 총 23건이 출력됩니다. 이 결과는 모델의 수정 성능이 아니라 제어 규칙의 정확성에 대한 근거입니다.</p>
 
-<h2 id="ch10-s06">10.6 테스트 게이트 기반 회귀 보존 실습</h2>
+<h2 id="ch10-s06">10.6 테스트 게이트 기반 기존 기능 보존 실습</h2>
 <p><strong>핵심 명제: 신규 요구 충족과 기존 기능 보존은 다른 검사이므로 분리 판정해야 한다.</strong></p>
 <p><code>loop_demo.py</code>가 단일 산출물의 검증·복구·체크포인트 제어를 증명했다면, 10.6절은 그 제어 원리를 코드 수정으로 확장합니다. <code>form_regression.py</code>는 <strong>실패한 테스트의 이름을 다음 회차의 수정 조건으로 삼는 게이트(Test Gate) 구조</strong>를 보여 주는 보조 예제입니다. 규칙은 두 가지입니다. <strong>제출할 때는 제목이 필수이고, 임시 저장할 때는 제목을 비워 둘 수 있습니다.</strong></p>
 <pre><code class="language-sh">python form_regression.py
 </code></pre>
 <p>초기 코드는 <code>test_submit_rejects_empty_title</code>에서 실패합니다. 1차 후보(<code>first_patch</code>)는 공통 경로에 <code>validate_required(fields)</code>를 넣어 신규 요구는 통과하지만 기존 임시 저장 검사(<code>test_draft_allows_empty_title</code>)를 깨뜨립니다. 수정 전과 1차 후보 모두 3건 중 2건만 통과하므로, 단순 합격 개수만 비교하면 변화가 없는 것처럼 보입니다.</p>
-<p>이 예제의 핵심은 미리 짜 둔 함수를 차례로 실행하는 데 있지 않고, <strong>게이트 정책(<code>--policy</code>)에 따라 수용·반려 판정이 어떻게 달라지는지</strong>에 있습니다. <code>target-only</code> 정책은 신규 제출 테스트만 보고 1차 후보를 합격으로 오판정하지만, 기본 정책(<code>full-suite</code>)은 회귀 테스트 실패 목록을 근거로 1차 후보를 반려하고 “제목 검사는 제출 경로(<code>if submit:</code>)에만 적용”이라는 피드백을 다음 수정 단계로 넘깁니다. 실제 코드 수정 루프에서도 신규 테스트와 회귀 테스트를 같은 게이트 안에 두어야 조용한 퇴행을 막을 수 있습니다.</p>
+<p>이 예제의 핵심은 미리 짜 둔 함수를 차례로 실행하는 데 있지 않고, <strong>게이트 정책(<code>--policy</code>)에 따라 수용·반려 판정이 어떻게 달라지는지</strong>에 있습니다. <code>target-only</code> 정책은 신규 제출 테스트만 보고 1차 후보를 수용 후보로 분류한 뒤 전체 검사에서 기존 기능의 실패를 발견하지만, 기본 정책(<code>full</code>)은 회귀 테스트 실패 목록을 근거로 1차 후보를 반려하고 “제목 검사는 제출 경로(<code>if submit:</code>)에만 적용”이라는 피드백을 다음 수정 단계로 넘깁니다. 실제 코드 수정 루프에서도 신규 테스트와 회귀 테스트를 같은 게이트 안에 두어야 조용한 퇴행을 막을 수 있습니다.</p>
 
 <h2 id="ch10-s07">10.7 모의 루프와 실제 에이전트 제품 기능 대응</h2>
 <p>코드 수준의 통제 원리를 확인했으니, 이제 이를 실제 에이전트 제품(Claude Code, Codex 등)의 기능과 연결합니다. 제품의 목표 기능은 이 장에서 구현한 루프의 제어·검증 구조를 대체하는 것이 아니라, 그중 일부를 제품 수준에서 제공하는 것입니다. 표 10-8은 10.2~10.6절의 모의 루프 요소가 실제 제품의 어떤 기능과 설정에 대응되는지 매핑한 것입니다. Codex Goal 안내는 0.128.0 이상 빌드를 전제로 하며, Claude Code는 설치본의 <code>/goal</code>·<code>/loop</code> 지원을 확인해야 합니다.[<a href="../appendix/references.html#ref-15">15</a>, <a href="../appendix/references.html#ref-16">16</a>, <a href="../appendix/references.html#ref-19">19</a>]</p>
@@ -171,19 +166,19 @@ python loop_demo.py --checkpoint fail.json --mode error
 </thead><tbody>
 <tr><td><code>write_report</code></td><td>후보 생성·수정</td><td>모델 및 에이전트 턴 실행</td><td>파일 변경 범위 제한</td></tr>
 <tr><td><code>verify</code> / 테스트 게이트</td><td>독립 검증·회귀 검사</td><td>셸 테스트 실행 및 결과 확인</td><td>테스트 삭제·기준 완화 금지</td></tr>
-<tr><td><code>run</code> (<code>stalled</code>/<code>budget</code>)</td><td>종료·한도 제어</td><td><code>/goal</code> 턴 한도 및 예산 정책</td><td>제품별 한도 옵션 차이 확인</td></tr>
-<tr><td><code>pause</code> / <code>resume</code></td><td>중단·재개</td><td><code>/goal pause</code>·<code>/goal resume</code>·<code>/goal clear</code></td><td>재개 전 변경 파일 및 상태 검토</td></tr>
+<tr><td><code>run</code> (<code>stalled</code>/<code>budget</code>)</td><td>종료·한도 제어</td><td>Claude Code: 목표에 지정한 턴 한도<br>Codex: 목표 예산 정책</td><td>제품별 한도 옵션 차이 확인</td></tr>
+<tr><td><code>pause</code> / <code>resume</code></td><td>중단·재개</td><td>Codex: <code>/goal pause</code>·<code>/goal resume</code>·<code>/goal clear</code><br>Claude Code: <code>/goal clear</code>는 목표 제거</td><td>재개 전 변경 파일 및 상태 검토</td></tr>
 <tr><td>체크포인트·<code>events</code></td><td>실행 추적·복구</td><td>세션 기록·Git 커밋 상태</td><td>외부 시스템 부작용 조회·중복 방지</td></tr>
 </tbody></table></div>
 <p>실제 제품에 목표를 전달할 때는 프롬프트 길이를 늘리기보다 네 가지 경계(변경 범위, 필수 테스트 명령, 테스트 기준 완화 금지, 권한·예산 초과 시 중단 및 보고)를 고정해야 합니다. 또한 모의 프로그램에는 실제 프롬프트가 없지만, 실제 연결 시에는 프롬프트로 목표·형식을 지시하고 컨텍스트로 후보·기준·검사 결과를 제공하며, 하네스가 도구 권한과 기록을 맡고 루프가 재실행·중단을 판단합니다. 제품이 완료를 보고하더라도 대화 속 요약문이 아니라 실제 테스트 출력과 변경 파일 목록으로 수용 여부를 최종 확정합니다.</p>
 <p>실무에 옮길 때는 최근 두 번 이상 수정 요청을 했던 작업 하나를 골라 원자료·기준 버전·작성·검사·제어 반환 규칙을 대응시켜 봅니다. 작은 고정 사례로 정상 완료·회귀·정체·재개를 확인한 뒤에도 근거가 부족하면 자동 수용을 제한하고 담당자 판단 후보로만 반환합니다.</p>
 
 <h2 id="ch10-summary">핵심 정리와 점검 질문</h2>
-<p>이 장은 작성·검증·제어 함수를 분리해 오류 피드백 전달, 상태 전이(완료·정체·한도·실패), 원자적 체크포인트 복구, 그리고 테스트 게이트 기반의 회귀 보존을 코드 수준에서 확인했습니다. 실제 제품에 이식할 때도 같은 검증 게이트와 종료 조건을 유지하되 권한·비용·외부 효과 조회는 별도로 설계해야 합니다.</p>
+<p>이 장은 작성·검증·제어 함수를 분리해 오류 피드백 전달, 상태 판정(완료·정체·한도·실패), 원자적 파일 교체와 체크포인트 재개, 그리고 테스트 게이트 기반의 기존 기능 보존을 코드 수준에서 확인했습니다. 실제 제품에 이식할 때도 같은 검증 게이트와 종료 조건을 유지하되 권한·비용·외부 효과 조회는 별도로 설계해야 합니다.</p>
 <ol>
 <li><strong>제어 루프:</strong> 작성·검증·제어 함수의 책임이 분리되지 않았을 때 어떤 오판정이 발생하는지 설명할 수 있습니까?</li>
 <li><strong>체크포인트와 복구:</strong> <code>stalled</code>, <code>budget_exhausted</code>, <code>failed</code>가 모두 종료 코드 <code>1</code>임에도 복구 행동이 달라야 하는 이유는 무엇입니까?</li>
-<li><strong>회귀 보존과 제품 적용:</strong> 신규 요구 통과와 기존 기능 보존을 분리 판정해야 하는 이유와, 실제 에이전트 환경에서 추가해야 할 통제 항목은 무엇입니까?</li>
+<li><strong>기존 기능 보존과 제품 적용:</strong> 신규 요구 통과와 기존 기능 보존을 분리 판정해야 하는 이유와, 실제 에이전트 환경에서 추가해야 할 통제 항목은 무엇입니까?</li>
 </ol>
 </section><script>(()=>{
 function metrics(c){const r=document.createRange();r.selectNodeContents(c);let rs=[...r.getClientRects()].filter(x=>x.width>0&&x.height>0);return {lines:new Set(rs.map(x=>Math.round(x.top/3))).size,overflow:c.scrollWidth>c.clientWidth+1};}
